@@ -1,0 +1,20 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  preproc: /libraries/preprocessed_field.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/design.yml
+displayName: StatusPage Design
+description: |
+  Design update form.
+type: core.Form
+properties:
+  css_preprocessor?: core.DESIGN_CSS_PREPROCESSOR
+  html_preprocessor?: core.DESIGN_HTML_PREPROCESSOR
+  css?: preproc.PreprocessedField/Form | nil
+  html_head?: preproc.PreprocessedField/Form | nil
+  html_header?: preproc.PreprocessedField/Form | nil
+  html_footer?: preproc.PreprocessedField/Form | nil

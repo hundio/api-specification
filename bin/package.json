@@ -1,9 +1,9 @@
 {
   "dependencies": {
-    "amf-client-js": "^5.4.8",
+    "amf-client-js": "^5.7.2",
     "colors": "^1.4.0"
   },
   "devDependencies": {
-    "openapi-typescript": "^7.0.0-next.5"
+    "openapi-typescript": "^7.8.0"
   }
 }

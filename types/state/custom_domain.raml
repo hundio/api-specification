@@ -1,0 +1,27 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/custom_domain.yml
+displayName: CustomDomain
+description: |
+  An object representing a Context's FQDN, from where the context can be reached,
+  usually a StatusPage. Each CustomDomain requires an appropriate DNS record to
+  validate and secure the domain with an HTTPS certificate.
+type: [core.TypedObject, core.Timestamps, core.HAL/Linkable]
+properties:
+  id: core.ObjectId
+  type:
+    enum: [custom_domain]
+  domain: core.domain
+  secured: boolean
+  secure_in_progress: boolean
+  job: core.ObjectId | nil
+  redirect_type: core.CUSTOM_DOMAIN_REDIRECT_TYPE | nil
+  _links?:
+    properties:
+      self?: core.HAL/Link
+      action:retry_secure?: core.HAL/Link

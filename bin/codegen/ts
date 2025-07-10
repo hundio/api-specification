@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 
+INFILE=${1:-"core.raml"}
 SPECFILE=/tmp/api-specification-codegen-ts-$(date +%s).json
 
 mkdir -p dist/codegen
 
-bin/openapi3 core.raml > $SPECFILE
+bin/openapi3 $INFILE > $SPECFILE
 
 cd bin
 

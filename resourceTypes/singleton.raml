@@ -1,0 +1,43 @@
+#%RAML 1.0 ResourceType
+
+description: Singleton <<resourcePathName|!uppercamelcase>> resource with Read/Update capabilities.
+get:
+  displayName: Retrieve a <<resourcePathName|!uppercamelcase>>
+  description: |
+    Retrieve the current <<resourcePathName|!uppercamelcase>>.
+  responses:
+    200:
+      description: |
+        Successfully retrieved <<resourcePathName|!uppercamelcase>>.
+      body:
+        application/hal+json:
+          examples:
+            "GET <<resourcePath>> (200)": <<getResponseExample>>
+          type: <<itemType>>
+put:
+  is:
+  - core.not-authorized-failable:
+      permissionLevel: write
+      errorNotAuthorizedExample: <<errorNotAuthorizedExample>>
+  - core.validation-failable:
+      errorExample: <<putErrorExample>>
+  displayName: Update a <<resourcePathName|!uppercamelcase>>
+  description: |
+    Update the current <<resourcePathName|!uppercamelcase>>.
+  body:
+    application/json:
+      examples:
+        "PUT <<resourcePath>>": <<putRequestExample>>
+      type: <<putParamsType>>
+  responses:
+    200:
+      description: |
+        Successfully updated <<resourcePathName|!uppercamelcase>>.
+      body:
+        application/hal+json:
+          examples:
+            "PUT <<resourcePath>> (200)": <<putResponseExample>>
+          type: <<itemType>>
+    400:
+      description: |
+        Failed to update <<resourcePathName|!uppercamelcase>>.

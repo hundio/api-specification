@@ -1,0 +1,19 @@
+{
+  "id": "687008c48fbb6542c3447821",
+  "type": "custom_domain",
+  "created_at": 1752172740,
+  "updated_at": 1752172740,
+  "secured": false,
+  "secure_in_progress": false,
+  "domain": "status.example.org",
+  "redirect_type": null,
+  "job": "687008c48fbb6542c3447822",
+  "_links": {
+    "self": {
+      "href": "https://status.example.com/api/v1/context/domain"
+    },
+    "action:retry_secure": {
+      "href": "https://status.example.com/api/v1/context/domain/retry_secure"
+    }
+  }
+}

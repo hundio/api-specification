@@ -1,0 +1,19 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  localeable: /libraries/localeable.raml
+  domainable: /libraries/domainable.raml
+  options: /libraries/status_page/options.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/status_page.yml
+displayName: StatusPage
+description: |
+  StatusPage update form.
+type: [core.Form, localeable.Localeable/Form/Update, domainable.Domainable/Form/Update]
+properties:
+  name?: string
+  status_page_options?: options.StatusPage/Options/Form/Update
+  website?: string

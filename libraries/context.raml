@@ -1,0 +1,61 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines Context types.
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  client: /libraries/client.raml
+  status_page: /libraries/status_page.raml
+
+types:
+  Context/Switch:
+    (prelude.common):
+    type: [core.TypedObject, core.HAL/Linkable]
+    additionalProperties: false
+    properties:
+      type:
+        enum: [context/switch]
+      token: string
+      _links?:
+        properties:
+          redirect: core.HAL/Link
+
+  CONTEXT_ID_GLOBAL:
+    (prelude.common):
+    type: string
+    enum: [global]
+
+  Context/Switch/Form:
+    (prelude.common):
+    type: core.Form
+    properties:
+      path?:
+        type: string
+        description: |
+          An optional path to redirect to on the given Context.
+      context_id:
+        type: core.ObjectId | CONTEXT_ID_GLOBAL
+        description: |
+          The ID of the Context to generate a JWT for. Use the string "global" to
+          generate a JWT for the Client (global dashboard).
+
+  Context:
+    (prelude.common):
+    description: |
+      An API Context represents the target environment of an API request. This
+      object is either a [StatusPage](#tag/status_page), representing a specific
+      StatusPage on your account; or a Client, representing your entire Hund
+      account at-large.
+
+      Usually, the API Context is determined by the domain from which an API call
+      is being made. If the API domain is that of a [StatusPage](#section/Base-URL/Status-Page-Domain),
+      then the Context will be a StatusPage. Similarly, if the [Global Dashboard Domain](#section/Base-URL/Global-Dashboard-Domain)
+      is called, then the Context will be a Client.
+
+      Furthermore, using the [generic api.hund.io domain](#section/Base-URL/Generic-Domain-(api.hund.io)) allows an API caller to choose any
+      Context on their account by setting the `Hund-Context` header.
+    type: status_page.StatusPage | client.Client
+
+  Context/Form/Update: status_page.StatusPage/Form/Update | client.Client/Form/Update

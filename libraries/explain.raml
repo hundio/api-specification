@@ -1,0 +1,37 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines Explain types and mixin.
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+types:
+  Explain/DelegableFields/Explanation:
+    (prelude.common):
+    type: object
+    additionalProperties: false
+    properties:
+      value: any
+      delegated: boolean
+      delegated_value: any
+
+  Explain/DelegableFields:
+    (prelude.common):
+    type: object
+    properties:
+      //: Explain/DelegableFields/Explanation
+
+  Explain:
+    (prelude.common):
+    type: object
+    additionalProperties: false
+    properties:
+      delegable_fields?: Explain/DelegableFields
+
+  Explainable:
+    type: object
+    additionalProperties: false
+    properties:
+      _explain?: Explain

@@ -20,7 +20,7 @@ types:
         type: core.ObjectId
       group?:
         (core.expandable):
-        type: core.ObjectId
+        type: core.ObjectId | nil
 
   Component/Form/Create: !include /types/state/component/form/create.raml
   Component/Form/Update: !include /types/state/component/form/update.raml

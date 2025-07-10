@@ -1,0 +1,25 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  localeable: /libraries/localeable.raml
+  domainable: /libraries/domainable.raml
+  options: /libraries/status_page/options.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/client.yml
+displayName: Client
+description: |
+  Client update form.
+type: [core.Form, localeable.Localeable/Form/Update, domainable.Domainable/Form/Update]
+properties:
+  name?: string
+  website?: string
+  status_page_options?: options.StatusPage/Options/Form/Update
+  invitations_default_roles?: core.ObjectId[]
+  users_create_redirection_location?: core.maybe-string
+  user_notification_mailer_expands_context?: boolean
+  users_create_default_listens_to?: core.NotificationEvents
+  users_create_default_listens_to_level?: core.NOTIFICATION_LISTEN_LEVEL
+  users_create_default_notification_exclusions?: core.ObjectId[]

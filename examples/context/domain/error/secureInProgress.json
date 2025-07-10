@@ -1,0 +1,5 @@
+{
+  "type": "custom_domain/error/secure_in_progress",
+  "logref": "0197f5a7-b61f-77a9-ae4b-e302785cee48",
+  "message": "A Job to secure this CustomDomain is already in progress."
+}

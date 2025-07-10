@@ -1,0 +1,17 @@
+{
+  "type": "api/error/validation_failed",
+  "logref": "0197f5d3-bf4d-78fd-a077-ed89510231c5",
+  "message": "Validation failed.",
+  "errors": [
+    {
+      "type": "api/error/validation_failed/embedded",
+      "path": "/slug",
+      "message": "`slug` can't be blank"
+    },
+    {
+      "type": "api/error/validation_failed/embedded",
+      "path": "/slug",
+      "message": "`slug` is invalid"
+    }
+  ]
+}

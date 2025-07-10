@@ -1,0 +1,100 @@
+id: |
+  The ObjectId of this Options object.
+description: |
+  A description of this StatusPage, potentially with markdown formatting.
+description_html: |
+  An HTML rendering of the markdown-formatted `description`. This content is
+  displayed near the top of the StatusPage.
+email: |
+  The default email address for this StatusPage. This address will be used as
+  the "Reply-To" address in notifications from this page's Email Notifier, in
+  conjunction with the "From" address set by the Notifier.
+state_bar_time_mode: |
+  The display mode for this StatusPage's status bar "updated at" time, displayed
+  at the very top of the page. `last_component_event` is preferred when mostly
+  manual Components are displayed on the page.
+components_create_default_opt_in_notifiables: |
+  The default value for opting-in new notifiables upon component creation. This
+  default can be overridden when individually creating components.
+resolved_issue_burst_span: |
+  The duration (in seconds) for which issues will be displayed within issue bursts
+  (i.e. ongoing, upcoming, and recent issues displayed beneath components on the
+  homepage) after being resolved.
+
+  When 0, resolved issues will never appear in bursts.
+upcoming_issue_burst_span: |
+  A duration (in seconds) indicating how soon to display upcoming scheduled
+  issues within issue bursts (as displayed beneath components on the homepage).
+
+  For example, a span of *2 weeks* indicates that scheduled issues should be
+  shown in bursts once they are no more than 2 weeks from beginning.
+
+  When 0, scheduled issues will not be shown in bursts until they actually begin.
+issue_burst_collapse_component_minimum: |
+  Collapses component issue bursts (i.e. ongoing, upcoming, and recent issues
+  displayed beneath components on the homepage) when an issue spans *n* components.
+
+  When 0, bursts will always be shown.
+
+  When 1, bursts will always collapse.
+issue_notice_component_minimum: |
+  When an issue spans *n* components, an issue notice will be shown at the top
+  of your status page's homepage.
+
+  When 0, issue notices will never be shown.
+
+  When 1, issue notices will always be shown regardless of how many components
+  they span.
+display_percent_uptime_global: |
+  When true, displays the combined percent uptime from components in history.
+display_percent_uptime_component: |
+  When true, displays a component's percent uptime on component pages.
+display_history_timeline_global: |
+  When true, displays the combined historical timeline of all components on the
+  status page.
+display_history_timeline_component: |
+  When true, displays a component's historical timeline on component pages.
+notifications_degraded_timeout: |
+  The number of seconds to wait before sending notifications for automated
+  "Degraded" notifications.
+
+  If a "Restored" event is triggered during this period, the "Degraded"
+  notification will be cancelled.
+notifications_restored_timeout: |
+  The number of seconds to wait before sending notifications for automated
+  "Restored" notifications.
+
+  If a "Degraded" event is triggered during this period, the "Restored"
+  notification will be cancelled.
+notifiers_create_default_listens_to: |
+  A list of notification events that new Notifiers will listen for, when created
+  on this StatusPage. Each Notifier can set its own values for this field once
+  created.
+
+  Prefixing an event name with `-` (e.g. `-issue_reopened`) denotes that the
+  event should be explicitly suppressed (useful when including superevents like
+  `issue_updated` which implicitly includes events like `issue_reopened`).
+
+  To read more about the various notification event types encountered within Hund,
+  please [read this article](https://hund.io/help/documentation/notifications).
+notifiers_create_default_listens_to_level: |
+  A string representation of the `listens_to` array, when it matches a specific
+  preset. This field can also be used to set `listens_to` according to a preset
+  in forms.
+
+  * `all`: listen to all event types.
+  * `normal`: listen to most event types, except for generic `issue_updated`
+  (listens only for `issue_resolved` instead)
+  * `custom`: the current `listens_to` array does not match one of the above
+  presets
+notifiers_create_default_notification_exclusions: |
+  A list of Component ObjectIds that new Notifiers will either ignore notifications
+  regarding (when `subscribable` is false), or set as the Subscription
+  `notification_exclusions` default (when `subscribable` is true).
+
+  This field is a default for Notifiers created on this StatusPage. Each Notifier
+  may still set its own value for this field.
+
+  A specific notification is suppressed exactly when all of the Event's
+  `component` context is excluded by this list. If any of an Event's `component`
+  context remains unexcluded by the Subscription, then a notification will be sent.

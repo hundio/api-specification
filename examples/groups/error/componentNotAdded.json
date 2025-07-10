@@ -1,0 +1,5 @@
+{
+  "type": "group/error/component_not_added",
+  "logref": "0197c2f5-bbfe-7f6b-9896-fc0909ff233b",
+  "message": "Given Component does not exist within this Group."
+}

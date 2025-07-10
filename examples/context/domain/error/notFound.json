@@ -1,0 +1,5 @@
+{
+  "type": "api/error/not_found",
+  "logref": "0197f597-db45-7967-948d-0aba8b86f163",
+  "message": "CustomDomain not found."
+}

@@ -28,6 +28,15 @@ types:
       altText?: string
       href?: string
 
+  Badge:
+    type: object
+    properties:
+      name: string
+      position?:
+        type: string
+        enum: [before, after]
+      color?: string
+
   # Constants
 
   METRIC_AXIS_TYPE:
@@ -205,6 +214,32 @@ types:
     type: string
     enum: [issue, maintenance, informational, scheduled, state_override, semantic_override, status, semantic, degraded, outage, pending]
 
+  DESIGN_CSS_PREPROCESSOR:
+    (prelude.common):
+    type: string
+    enum: [css, sass, scss]
+  DESIGN_HTML_PREPROCESSOR:
+    (prelude.common):
+    type: string
+    enum: [html, liquid]
+
+  DESIGN_MODULE_SCOPE_GLOBAL:
+    (prelude.common):
+    type: string
+    enum: [global]
+  DESIGN_MODULE_SCOPE:
+    (prelude.common):
+    type: DESIGN_MODULE_SCOPE_GLOBAL | ObjectId[]
+  DESIGN_MODULE_SLUG:
+    (prelude.common):
+    type: string
+    pattern: ^[a-z][a-z0-9_\-\.]+$
+
+  CUSTOM_DOMAIN_REDIRECT_TYPE:
+    (prelude.common):
+    type: string
+    enum: [www_to_apex, apex_to_www]
+
   PERMISSION_LEVEL:
     (prelude.common):
     type: string
@@ -218,6 +253,11 @@ types:
     (prelude.common):
     type: ROLE_SCOPE_GLOBAL | ObjectId
 
+  STATUS_PAGE_OPTIONS_STATE_BAR_TIME_MODE:
+    (prelude.common):
+    type: string
+    enum: [last_job_run, last_component_event]
+
   REQUEST_LOG_SOURCE:
     (prelude.common):
     type: string
@@ -230,6 +270,9 @@ types:
 
   # Primitives
 
+  maybe-string-list:
+    (prelude.common):
+    type: nil | string[]
   maybe-string:
     (prelude.common):
     type: nil | string
@@ -320,6 +363,14 @@ types:
     (prelude.common):
     type: string
     pattern: ^[0-9a-f]{6}$
+  subdomain:
+    (prelude.common):
+    type: string
+    pattern: ^[a-z][a-z0-9\-]*$
+  domain:
+    (prelude.common):
+    type: string
+    pattern: ^(([a-z0-9][a-z0-9\-]*[a-z0-9])|[a-z0-9]+\.)*([a-z]+|xn\-\-[a-z0-9]+)\.?$
 
   json-object:
     (prelude.common):
@@ -414,6 +465,9 @@ resourceTypes:
   read-collection-item: !include /resourceTypes/read-collection-item.raml
   simple-action: !include /resourceTypes/simple-action.raml
   action: !include /resourceTypes/action.raml
+  singleton: !include /resourceTypes/singleton.raml
+  optional-singleton: !include /resourceTypes/optional-singleton.raml
+  optional-singleton-asset: !include /resourceTypes/optional-singleton-asset.raml
 
 traits:
   bad-request-failable: !include /traits/bad-request-failable.raml
@@ -426,18 +480,35 @@ annotationTypes:
     description: Flag denoting that this field can be expanded in responses via `expand[]` query parameter.
     allowedTargets: TypeDeclaration
     type: nil
+  delegable:
+    description: |
+      Flag denoting that this field is delegable, and thus will inherit its value
+      from a parent Context (usually a Client), when the field is null.
+    allowedTargets: TypeDeclaration
+    type: nil
+  delegableFields:
+    description: |
+      A list of fields within this type that should be flagged as `delegable`.
+      Useful for non-scalar fields wherein the `delegable` annotation would
+      override other annotations from the referenced type.
+    allowedTargets: TypeDeclaration
+    type: string[]
   logo:
     description: A logo image associated with this API.
     allowedTargets: API
     type: Logo
   tags:
     description: Either a definition of tags or application of them on resource types.
-    allowedTargets: [API, Resource]
+    allowedTargets: [Extension, API, Resource]
     type: string[] | Tag[]
   tagGroups:
     description: A grouping of tags.
-    allowedTargets: API
+    allowedTargets: [Extension, API]
     type: TagGroup[]
+  badges:
+    description: Either a definition of badges, or application of them on resources.
+    allowedTargets: [Extension, API, Resource]
+    type: string[] | Badge[]
   fieldDescriptions:
     description: |
       A field->string mapping of descriptions for a set of fields. Alternatively,

@@ -73,9 +73,11 @@ function normalizeOpenApi3(spec) {
   return normalizeLogo(removeAnnotations(normalizeSecuritySchemes(spec)))
     .replace(/x-amf-union/g, "anyOf")
     .replace(/x-core\.tags/g, "tags")
+    .replace(/x-core\.badges/g, "x-badges")
     .replace(/x-core\.tagGroups/g, "x-tagGroups")
     .replace(/x-core\.expandable/g, "x-expandable")
-    .replace(/("x-expandable":)null/g, "$1true")
+    .replace(/x-core\.delegable/g, "x-delegable")
+    .replace(/("x-(expandable|delegable)":)null/g, "$1true")
     .replace(/x-prelude\.discriminatorJunction/g, "discriminator")
     .replace(/,"anyOf":\[{"\$ref":"[^"]+"}]/g, "")
     // FIXME: the following shouldn't be necessary, but something causes the

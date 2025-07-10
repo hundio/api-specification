@@ -28,5 +28,13 @@ module.exports = {
   },
   principalType: (shape) => {
     return shape.graph().types()[0].split("#")[1]
+  },
+  extractNamedArgv: (argv, name) => {
+    const argPrefix = `--${name}=`,
+          argIdx = argv.findIndex(arg => arg.startsWith(argPrefix))
+
+    if (argIdx < 0) return
+
+    return argv.splice(argIdx, 1)[0].replace(argPrefix, "")
   }
 }

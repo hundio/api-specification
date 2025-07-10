@@ -1,0 +1,43 @@
+{
+  "id": "5c4b892d8fbb6522132b18f8",
+  "type": "design",
+  "context": "5ad4fcb08fbb650f596df4a4",
+  "css_preprocessor": "scss",
+  "html_preprocessor": "html",
+  "css": {
+    "id": "661078238fbb6553328625d2",
+    "type": "preprocessed_field",
+    "raw": "body {\r\n  color: indigo;\r\n\r\n  &:hover {\r\n  \tbackground-color: aliceblue;\r\n  }\r\n}",
+    "staging": "body {\n  color: indigo; }\n  body:hover {\n    background-color: aliceblue; }\n",
+    "published": "body{color:indigo}body:hover{background-color:aliceblue}"
+  },
+  "html_head": {
+    "id": "61b7dae28fbb656bc76e18d5",
+    "type": "preprocessed_field",
+    "raw": "<meta name=\"robots\" content=\"noindex nofollow\">",
+    "staging": "<meta name=\"robots\" content=\"noindex nofollow\">",
+    "published": "<meta name=\"robots\" content=\"noindex nofollow\">"
+  },
+  "html_header": {
+    "id": "5d425d498fbb65a3899371c8",
+    "type": "preprocessed_field",
+    "raw": "",
+    "staging": "",
+    "published": ""
+  },
+  "html_footer": {
+    "id": "67c794078fbb65fb17f217aa",
+    "type": "preprocessed_field",
+    "raw": "",
+    "staging": "",
+    "published": ""
+  },
+  "_links": {
+    "self": {
+      "href": "https://status.example.com/api/v1/context/design"
+    },
+    "context": {
+      "href": "https://status.example.com/api/v1/context"
+    }
+  }
+}

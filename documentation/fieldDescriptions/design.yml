@@ -1,0 +1,31 @@
+id: |
+  The ObjectId of this Design object.
+context: |
+  The associated Context that this Design applies to.
+css_preprocessor: |
+  A CSS preprocessor that will compile the `css.raw` field into pure CSS. It is
+  expected that the styles contained in `css.raw` conform to the selected preprocessor.
+
+  The default preprocessor value `css` performs no processing on the raw field.
+html_preprocessor: |
+  An HTML preprocessor that will compile the various HTML fields into pure HTML.
+
+  The default preprocessor value `html` performs no processing on the raw fields.
+css: |
+  A CSS stylesheet that will be included in the associated `context`.
+html_head: |
+  An HTML fragment that will be included in the `<head>` of any served documents from
+  the associated `context`.
+html_header: |
+  An HTML fragment that will be included at the top of the associated StatusPage.
+  The content of this field will replace the default header of the associated StatusPage,
+  which features the Logo if uploaded.
+
+  Setting content for this field is usually only necessary if you'd like to add
+  a custom banner or other content to your status page, in place of the default
+  status page header content.
+html_footer: |
+  An HTML fragment that will be included at the bottom of the associated StatusPage.
+
+  This field can be used to set footer content for your status page, as well as
+  inject custom `<script>` tags to further modify or extend the status page.

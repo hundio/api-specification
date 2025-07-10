@@ -1,0 +1,16 @@
+id: |
+  The ObjectId of this BrandingAsset.
+created_at: |
+  The UNIX timestamp at which this BrandingAsset was created.
+updated_at: |
+  The UNIX timestamp at which this BrandingAsset was last updated.
+width: |
+  The width of this asset in pixels.
+height: |
+  The height of this asset in pixels.
+version: |
+  The version of this MonochromeBadge to use, particularly when it has been
+  generated from a SquareLogo.
+
+  This field is null when the MonochromeBadge is an asset that has been uploaded
+  directly.

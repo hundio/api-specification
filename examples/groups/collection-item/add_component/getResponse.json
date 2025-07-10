@@ -1,0 +1,209 @@
+{
+  "type": "paged_array",
+  "total_count": 5,
+  "data": [
+    {
+      "id": "6704530b8fbb65928ee1f0de",
+      "type": "component",
+      "created_at": 1728336651,
+      "updated_at": 1750110340,
+      "name": "testy test",
+      "description": null,
+      "description_html": "",
+      "exclude_from_global_history": false,
+      "exclude_from_global_uptime": false,
+      "last_event_at": 1750110340,
+      "watchdog": "6704530b8fbb65928ee1f0df",
+      "percent_uptime": 100,
+      "_links": {
+        "self": {
+          "href": "https://dashboard.status.example.com/api/v1/components/6704530b8fbb65928ee1f0de"
+        },
+        "self-view": {
+          "href": "https://dashboard.status.example.com/components/6704530b8fbb65928ee1f0de"
+        },
+        "update-form": {
+          "href": "https://dashboard.status.example.com/dashboard/components/6704530b8fbb65928ee1f0de/edit"
+        },
+        "events": {
+          "href": "https://dashboard.status.example.com/api/v1/events?eventable=6704530b8fbb65928ee1f0de"
+        },
+        "events:by-context": {
+          "href": "https://dashboard.status.example.com/api/v1/events?context.component=6704530b8fbb65928ee1f0de"
+        },
+        "timeline": {
+          "href": "https://dashboard.status.example.com/api/v1/timeline?component=6704530b8fbb65928ee1f0de"
+        },
+        "watchdog": {
+          "href": "https://dashboard.status.example.com/api/v1/watchdogs/6704530b8fbb65928ee1f0df"
+        }
+      }
+    },
+    {
+      "id": "66eb42f68fbb65c6c481e1db",
+      "type": "component",
+      "created_at": 1726694134,
+      "updated_at": 1750110340,
+      "name": "up and down",
+      "description": null,
+      "description_html": "",
+      "exclude_from_global_history": false,
+      "exclude_from_global_uptime": false,
+      "last_event_at": 1750110340,
+      "watchdog": "66eb42f68fbb65c6c481e1dc",
+      "percent_uptime": 100,
+      "_links": {
+        "self": {
+          "href": "https://dashboard.status.example.com/api/v1/components/66eb42f68fbb65c6c481e1db"
+        },
+        "self-view": {
+          "href": "https://dashboard.status.example.com/components/66eb42f68fbb65c6c481e1db"
+        },
+        "update-form": {
+          "href": "https://dashboard.status.example.com/dashboard/components/66eb42f68fbb65c6c481e1db/edit"
+        },
+        "events": {
+          "href": "https://dashboard.status.example.com/api/v1/events?eventable=66eb42f68fbb65c6c481e1db"
+        },
+        "events:by-context": {
+          "href": "https://dashboard.status.example.com/api/v1/events?context.component=66eb42f68fbb65c6c481e1db"
+        },
+        "timeline": {
+          "href": "https://dashboard.status.example.com/api/v1/timeline?component=66eb42f68fbb65c6c481e1db"
+        },
+        "watchdog": {
+          "href": "https://dashboard.status.example.com/api/v1/watchdogs/66eb42f68fbb65c6c481e1dc"
+        }
+      }
+    },
+    {
+      "id": "656e624f8fbb65049112ea7e",
+      "type": "component",
+      "created_at": 1701732943,
+      "updated_at": 1750110340,
+      "name": "Terraform Component",
+      "description": "Created by Terraform",
+      "description_html": "<p>Created by Terraform</p>\n",
+      "exclude_from_global_history": false,
+      "exclude_from_global_uptime": false,
+      "last_event_at": 1750110340,
+      "watchdog": "656e624f8fbb65049112ea7f",
+      "percent_uptime": 100,
+      "_links": {
+        "self": {
+          "href": "https://dashboard.status.example.com/api/v1/components/656e624f8fbb65049112ea7e"
+        },
+        "self-view": {
+          "href": "https://dashboard.status.example.com/components/656e624f8fbb65049112ea7e"
+        },
+        "update-form": {
+          "href": "https://dashboard.status.example.com/dashboard/components/656e624f8fbb65049112ea7e/edit"
+        },
+        "events": {
+          "href": "https://dashboard.status.example.com/api/v1/events?eventable=656e624f8fbb65049112ea7e"
+        },
+        "events:by-context": {
+          "href": "https://dashboard.status.example.com/api/v1/events?context.component=656e624f8fbb65049112ea7e"
+        },
+        "timeline": {
+          "href": "https://dashboard.status.example.com/api/v1/timeline?component=656e624f8fbb65049112ea7e"
+        },
+        "watchdog": {
+          "href": "https://dashboard.status.example.com/api/v1/watchdogs/656e624f8fbb65049112ea7f"
+        }
+      }
+    },
+    {
+      "id": "656e5d038fbb65049112ea70",
+      "type": "component",
+      "created_at": 1701731587,
+      "updated_at": 1750110340,
+      "name": "Terraform Component",
+      "description": "Created by Terraform",
+      "description_html": "<p>Created by Terraform</p>\n",
+      "exclude_from_global_history": false,
+      "exclude_from_global_uptime": false,
+      "last_event_at": 1750110340,
+      "watchdog": "656e5d038fbb65049112ea71",
+      "percent_uptime": 100,
+      "_links": {
+        "self": {
+          "href": "https://dashboard.status.example.com/api/v1/components/656e5d038fbb65049112ea70"
+        },
+        "self-view": {
+          "href": "https://dashboard.status.example.com/components/656e5d038fbb65049112ea70"
+        },
+        "update-form": {
+          "href": "https://dashboard.status.example.com/dashboard/components/656e5d038fbb65049112ea70/edit"
+        },
+        "events": {
+          "href": "https://dashboard.status.example.com/api/v1/events?eventable=656e5d038fbb65049112ea70"
+        },
+        "events:by-context": {
+          "href": "https://dashboard.status.example.com/api/v1/events?context.component=656e5d038fbb65049112ea70"
+        },
+        "timeline": {
+          "href": "https://dashboard.status.example.com/api/v1/timeline?component=656e5d038fbb65049112ea70"
+        },
+        "watchdog": {
+          "href": "https://dashboard.status.example.com/api/v1/watchdogs/656e5d038fbb65049112ea71"
+        }
+      }
+    },
+    {
+      "id": "654e887e8fbb6594c4ccd91a",
+      "type": "component",
+      "created_at": 1699645566,
+      "updated_at": 1750188596,
+      "name": "Gamma",
+      "description": "Created by Terraform",
+      "description_html": "<p>Created by Terraform</p>\n",
+      "exclude_from_global_history": false,
+      "exclude_from_global_uptime": false,
+      "last_event_at": 1750188596,
+      "watchdog": "654e887e8fbb6594c4ccd91b",
+      "percent_uptime": 100,
+      "_links": {
+        "self": {
+          "href": "https://dashboard.status.example.com/api/v1/components/654e887e8fbb6594c4ccd91a"
+        },
+        "self-view": {
+          "href": "https://dashboard.status.example.com/components/654e887e8fbb6594c4ccd91a"
+        },
+        "update-form": {
+          "href": "https://dashboard.status.example.com/dashboard/components/654e887e8fbb6594c4ccd91a/edit"
+        },
+        "events": {
+          "href": "https://dashboard.status.example.com/api/v1/events?eventable=654e887e8fbb6594c4ccd91a"
+        },
+        "events:by-context": {
+          "href": "https://dashboard.status.example.com/api/v1/events?context.component=654e887e8fbb6594c4ccd91a"
+        },
+        "timeline": {
+          "href": "https://dashboard.status.example.com/api/v1/timeline?component=654e887e8fbb6594c4ccd91a"
+        },
+        "watchdog": {
+          "href": "https://dashboard.status.example.com/api/v1/watchdogs/654e887e8fbb6594c4ccd91b"
+        }
+      }
+    }
+  ],
+  "has_more": true,
+  "_links": {
+    "self": {
+      "href": "https://dashboard.status.example.com/api/v1/groups/68000b638fbb651ff49bcbea/add_component?limit=5"
+    },
+    "create-form": {
+      "href": "https://dashboard.status.example.com/dashboard/components/new"
+    },
+    "next": {
+      "href": "https://dashboard.status.example.com/api/v1/groups/68000b638fbb651ff49bcbea/add_component?limit=5&starting_after=654e887e8fbb6594c4ccd91a"
+    },
+    "prev": {
+      "href": "https://dashboard.status.example.com/api/v1/groups/68000b638fbb651ff49bcbea/add_component?ending_before=6704530b8fbb65928ee1f0de&limit=5"
+    },
+    "beginning": {
+      "href": "https://dashboard.status.example.com/api/v1/groups/68000b638fbb651ff49bcbea/add_component?limit=5"
+    }
+  }
+}

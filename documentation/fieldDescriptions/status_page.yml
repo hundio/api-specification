@@ -1,0 +1,61 @@
+id: |
+  The ObjectId of this StatusPage.
+created_at: |
+  The UNIX timestamp at which this StatusPage was created.
+updated_at: |
+  The UNIX timestamp at which this StatusPage was last updated.
+name: |
+  The name of this StatusPage.
+favicon: |
+  A BrandingAsset representing the current favicon for this StatusPage.
+logo: |
+  A BrandingAsset representing the current logo for this StatusPage, usually
+  displayed at the top of the page.
+square_logo: |
+  A BrandingAsset representing the current "square logo" for this StatusPage.
+  This asset is always perfectly square, and is used for both the `icon` and
+  `apple-touch-icon-precomposed` `<link>`s in your StatusPage's `<head>`, and
+  other icons that demand a square asset (like WebPush).
+
+  This asset can also be used to automatically generate a MonochromeBadge via
+  the [Generate a MonochromeBadge](#tag/assets/operation/Generate%20a%20MonochromeBadge) endpoint.
+monochrome_badge: |
+  A BrandingAsset representing the current "monochrome badge" for this StatusPage.
+  This asset is always perfectly square, as well as monochromatic.
+
+  This asset is often used in mobile contexts via WebPush, such as Android. When
+  a push notification is sent to such a device, the MonochromeBadge would appear
+  in the upper status-bar of the screen, along with other notification badges.
+prefer_browser_locale: |
+  When true, prefers the user-agent's language preference, rather than using the
+  default `locale` of the StatusPage.
+time_zone: |
+  The default time zone of this StatusPage.
+locale: |
+  The default language of this StatusPage. Alternative locales can be supplied via
+  `available_locales`.
+available_locales: |
+  A list of languages that will be offered to visitors of this StatusPage. When
+  this field is blank/empty, all languages supported by Hund will be offered.
+subdomain: |
+  The `hund.io` subdomain from which this StatusPage may be accessed. If, for
+  example, the value of this field were `example`, then the StatusPage would be
+  accessed from `example.hund.io`.
+
+  **Note:** This subdomain is *always* accessible, even when a `custom_domain` is set.
+custom_domain: |
+  An optional CustomDomain object, representing a custom FQDN of your choice, from
+  which this StatusPage may be accessed. The domain must have a CNAME DNS record
+  pointing to your Hund subdomain, so that the domain can be validated for a
+  mandatory HTTPS certificate.
+status_page_options: |
+  An object with various display and behavior options that further configure
+  this StatusPage.
+website: |
+  A URL that will be linked at the top of this StatusPage. If a logo asset has
+  been uploaded, then the logo itself will become the link.
+keep_components: |
+  When true, orphans any non-shared Components on this StatusPage, rather than
+  destroying them. The orphaned Components are accessible from the Global Dashboard.
+
+  When false, destroys any non-shared Components on this StatusPage.

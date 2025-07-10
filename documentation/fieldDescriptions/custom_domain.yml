@@ -1,0 +1,39 @@
+id: |
+  The ObjectId of this CustomDomain.
+created_at: |
+  The UNIX timestamp at which this CustomDomain was created.
+updated_at: |
+  The UNIX timestamp at which this CustomDomain was last updated.
+domain: |
+  The FQDN of this CustomDomain. It is expected that this domain has a DNS `CNAME`
+  record pointing to your Hund subdomain.
+
+  **Note:** if you are using an apex or "root" domain (e.g. `example.com`), a
+  DNS `CNAME` cannot be set, and so it is expected that you either use a DNS `ALIAS`
+  (`CNAME` flattening record) pointing to your Hund subdomain, or explicit DNS `A`
+  records that point to the underlying `A` records of your Hund subdomain.
+
+  **Note:** see `redirect_type` for more information on configuring *both* an apex
+  and a `www` domain, with redirect support.
+secured: |
+  When true, indicates that the `domain` has been validated, and successfully
+  issued an HTTPS certificate. Once secured, the `domain` can be used to access
+  the associated Context (usually a StatusPage).
+secure_in_progress: |
+  When true, indicates that the `domain` is currently being validated by Hund
+  in order to issue an HTTPS certificate.
+job: |
+  When non-null, indicates the ID of a Job, which can be used to track the status
+  of the domain certification job. This ID may change if the certification job is
+  retried due to failure.
+redirect_type: |
+  When non-null, sets the redirect direction when using either an apex
+  (e.g. `example.com`) or `www` domain. It is expected that the appropriate DNS
+  records are set for both domains, and Hund will automatically handle certification
+  of both domains, as well as redirection.
+
+  * `www_to_apex`: redirect `www` to apex (e.g. `www.example.com` -> `example.com`)
+  * `apex_to_www`: redirect apex to `www` (e.g. `example.com` -> `www.example.com`)
+
+  **Note:** depending on the choice of redirect, `domain` may be altered to reflect
+  the domain (either `www` or apex) that will ultimately host the status page.

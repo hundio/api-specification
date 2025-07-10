@@ -9,6 +9,17 @@ types:
     enum: [op_create, create]
 
 annotationTypes:
+  authStrategy:
+    description: |
+      A string that sets the authentication strategy that will be used for this
+      spec. The values `session` and `api_key` are accepted. By default, the
+      `api_key` strategy is used, which provides an API key to the `Authorization`
+      header. When set to `session`, uses a User session and the `Authorization: Session`
+      header.
+    allowedTargets: Response
+    type: string
+    enum: [api_key, session]
+    default: api_key
   apiKeyPermissionLevel:
     description: |
       A string that sets the overall permission level of the API key for this
@@ -76,6 +87,21 @@ annotationTypes:
       excludeBaseCase?:
         type: boolean
         default: false
+  baseContext:
+    description: |
+      The default context to use for test cases for this resource or response. This
+      feature requires `--target=website`, as it changes the `host!` of the RSpec
+      request to match that of the chosen context.
+    allowedTargets: [Resource, Response]
+    type: string
+  contextualRequestBodies:
+    description: |
+      A list of additional contexts that should generate test cases. This feature
+      requires `--target=website`, as it changes the `host!` of the RSpec request
+      to match that of the chosen context. This is useful for testing Client contexts
+      where an endpoint can deal with multiple contextual objects.
+    allowedTargets: [Resource, Response]
+    type: string[]
   createModels:
     description: |
       An object with model name keys and object values. By default, uses the

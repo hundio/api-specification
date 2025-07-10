@@ -1,0 +1,16 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  preproc: /libraries/preprocessed_field.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/design_module.yml
+displayName: StatusPage DesignModule
+description: |
+  DesignModule update form.
+type: core.Form
+properties:
+  scope?: core.DESIGN_MODULE_SCOPE
+  code?: preproc.PreprocessedField/Form

@@ -1,0 +1,12 @@
+{
+  "type": "api/error/validation_failed",
+  "logref": "0197f5b7-8981-7917-87f2-0552a82f100c",
+  "message": "Validation failed.",
+  "errors": [
+    {
+      "type": "api/error/validation_failed/embedded",
+      "path": "/css/raw",
+      "message": "`raw` Invalid CSS after \".oops {\": expected \"}\", was \"\" (line 1)"
+    }
+  ]
+}

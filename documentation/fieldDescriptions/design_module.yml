@@ -1,0 +1,17 @@
+id: |
+  The ObjectId of this DesignModule.
+slug: |
+  The unique alphanumeric slug for identifying this module.
+scope: |
+  The context(s) that this DesignModule pertains to.
+
+  When `global`, denotes that this DesignModule can be accessed/modified from
+  any StatusPage context.
+
+  When a list of ObjectIds, denotes that this DesignModule may only be accessed
+  or modified from the given StatusPage contexts. DesignModules can always be
+  modified from the global Context.
+code: |
+  A PreprocessedField containing the underlying JavaScript code for this
+  DesignModule. The `published` version will be minified, and served directly
+  from the `_links.code.href` URL.

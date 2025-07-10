@@ -1,0 +1,143 @@
+{
+  "id": "68000b638fbb651ff49bcbea",
+  "type": "group",
+  "created_at": 1744833379,
+  "updated_at": 1744833379,
+  "name": "External",
+  "description": null,
+  "description_html": "",
+  "collapsed": false,
+  "position": 0,
+  "components": {
+    "type": "paged_array",
+    "total_count": 3,
+    "data": [
+      {
+        "id": "670d95518fbb658c5bd007d8",
+        "type": "component",
+        "created_at": 1728943441,
+        "updated_at": 1750110341,
+        "name": "testy test 2",
+        "description": null,
+        "description_html": "",
+        "exclude_from_global_history": false,
+        "exclude_from_global_uptime": false,
+        "last_event_at": 1750110341,
+        "watchdog": "670d95518fbb658c5bd007d9",
+        "percent_uptime": 100,
+        "_links": {
+          "self": {
+            "href": "https://dashboard.status.example.com/api/v1/components/670d95518fbb658c5bd007d8"
+          },
+          "self-view": {
+            "href": "https://dashboard.status.example.com/components/670d95518fbb658c5bd007d8"
+          },
+          "update-form": {
+            "href": "https://dashboard.status.example.com/dashboard/components/670d95518fbb658c5bd007d8/edit"
+          },
+          "events": {
+            "href": "https://dashboard.status.example.com/api/v1/events?eventable=670d95518fbb658c5bd007d8"
+          },
+          "events:by-context": {
+            "href": "https://dashboard.status.example.com/api/v1/events?context.component=670d95518fbb658c5bd007d8"
+          },
+          "timeline": {
+            "href": "https://dashboard.status.example.com/api/v1/timeline?component=670d95518fbb658c5bd007d8"
+          },
+          "watchdog": {
+            "href": "https://dashboard.status.example.com/api/v1/watchdogs/670d95518fbb658c5bd007d9"
+          }
+        }
+      },
+      {
+        "id": "6704530b8fbb65928ee1f0de",
+        "type": "component",
+        "created_at": 1728336651,
+        "updated_at": 1750110340,
+        "name": "testy test",
+        "description": null,
+        "description_html": "",
+        "exclude_from_global_history": false,
+        "exclude_from_global_uptime": false,
+        "last_event_at": 1750110340,
+        "watchdog": "6704530b8fbb65928ee1f0df",
+        "percent_uptime": 100,
+        "_links": {
+          "self": {
+            "href": "https://dashboard.status.example.com/api/v1/components/6704530b8fbb65928ee1f0de"
+          },
+          "self-view": {
+            "href": "https://dashboard.status.example.com/components/6704530b8fbb65928ee1f0de"
+          },
+          "update-form": {
+            "href": "https://dashboard.status.example.com/dashboard/components/6704530b8fbb65928ee1f0de/edit"
+          },
+          "events": {
+            "href": "https://dashboard.status.example.com/api/v1/events?eventable=6704530b8fbb65928ee1f0de"
+          },
+          "events:by-context": {
+            "href": "https://dashboard.status.example.com/api/v1/events?context.component=6704530b8fbb65928ee1f0de"
+          },
+          "timeline": {
+            "href": "https://dashboard.status.example.com/api/v1/timeline?component=6704530b8fbb65928ee1f0de"
+          },
+          "watchdog": {
+            "href": "https://dashboard.status.example.com/api/v1/watchdogs/6704530b8fbb65928ee1f0df"
+          }
+        }
+      },
+      {
+        "id": "5ad566898fbb654577715322",
+        "type": "component",
+        "created_at": 1523934857,
+        "updated_at": 1750110337,
+        "name": "syno",
+        "description": null,
+        "description_html": "",
+        "exclude_from_global_history": false,
+        "exclude_from_global_uptime": false,
+        "last_event_at": 1750110337,
+        "watchdog": "5ad566898fbb654577715320",
+        "percent_uptime": 100,
+        "_links": {
+          "self": {
+            "href": "https://dashboard.status.example.com/api/v1/components/5ad566898fbb654577715322"
+          },
+          "self-view": {
+            "href": "https://dashboard.status.example.com/components/5ad566898fbb654577715322"
+          },
+          "update-form": {
+            "href": "https://dashboard.status.example.com/dashboard/components/5ad566898fbb654577715322/edit"
+          },
+          "events": {
+            "href": "https://dashboard.status.example.com/api/v1/events?eventable=5ad566898fbb654577715322"
+          },
+          "events:by-context": {
+            "href": "https://dashboard.status.example.com/api/v1/events?context.component=5ad566898fbb654577715322"
+          },
+          "timeline": {
+            "href": "https://dashboard.status.example.com/api/v1/timeline?component=5ad566898fbb654577715322"
+          },
+          "watchdog": {
+            "href": "https://dashboard.status.example.com/api/v1/watchdogs/5ad566898fbb654577715320"
+          }
+        }
+      }
+    ],
+    "has_more": false,
+    "_links": {
+      "self": {
+        "href": "https://dashboard.status.example.com/api/v1/components?group=68000b638fbb651ff49bcbea&limit=10"
+      },
+      "create-form": {
+        "href": "https://dashboard.status.example.com/dashboard/components/new"
+      },
+      "prev": {
+        "href": "https://dashboard.status.example.com/api/v1/components?ending_before=670d95518fbb658c5bd007d8&group=68000b638fbb651ff49bcbea&limit=10"
+      },
+      "beginning": {
+        "href": "https://dashboard.status.example.com/api/v1/components?group=68000b638fbb651ff49bcbea&limit=10"
+      }
+    }
+  }
+}

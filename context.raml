@@ -1,0 +1,602 @@
+#%RAML 1.0 Extension
+
+usage: Add Contextual endpoints.
+extends: /core.raml
+
+uses:
+  core: /libraries/core.raml
+  component: /libraries/component.raml
+  group: /libraries/group.raml
+  context: /libraries/context.raml
+  design: /libraries/design.raml
+  brandable: /libraries/brandable.raml
+  domainable: /libraries/domainable.raml
+  status_page: /libraries/status_page.raml
+
+(core.tags):
+  - name: context
+    x-displayName: Context
+  - name: domain
+    description: |
+      An object representing a Context's FQDN, from where the context can be reached,
+      usually a StatusPage. Each CustomDomain requires an appropriate DNS record to
+      validate and secure the domain with an HTTPS certificate.
+    x-displayName: CustomDomain
+  - name: design
+    x-displayName: Design
+  - name: design_module
+    x-displayName: DesignModules
+  - name: asset
+    description: |
+      A Context may contain a number of different uploaded assets that will be
+      displayed either on a StatusPage, or in notifications.
+    x-displayName: Assets
+  - name: status_page
+    x-displayName: StatusPages
+  - name: internal
+    x-displayName: Internal Endpoints
+
+(core.tagGroups):
+  - name: Context Management
+    tags: [context, domain, design, asset]
+  - name: Design Modules
+    tags: [design_module]
+  - name: Global Status Page Management
+    tags: [status_page]
+
+(core.badges):
+  - name: Global
+    position: before
+    color: "#555"
+
+/:
+  get:
+    responses:
+      200:
+        body:
+          application/hal+json:
+            properties:
+              _links:
+                properties:
+                  context: core.HAL/Link
+                  design_modules: core.HAL/Link
+                  status_pages?: core.HAL/Link
+
+/groups:
+  /{group_id}:
+    /add_component:
+      (core.tags): [group, group_add_remove_components]
+      type:
+        core.action:
+          displayName: Add an Existing Component
+          description: |
+            Add an existing component, from another Context, to the given Group.
+            The Component must not already be in a Group in the same Context.
+          idPrefix: group
+          itemType: group.Group
+          paramsType: group.Group/Form/AddOrRemoveComponent
+          successDescription: |
+            Successfully added Component to Group.
+          notFoundDescription: |
+            Group not found.
+          requestExample: !include /examples/groups/collection-item/add_component/putRequest.json
+          responseExample: !include /examples/groups/collection-item/add_component/putResponse.json
+          errorNotFoundExample: !include /examples/groups/error/notFound.json
+          errorNotAuthorizedExample: !include /examples/groups/error/notAuthorized.json
+      get:
+        is:
+        - core.not-found-failable:
+            errorNotFoundExample: !include /examples/groups/error/notFound.json
+        displayName: Get All Addable Components
+        description: |
+          Index of Components that have not been added to any Group in the current
+          Context. Returns a PagedArray.
+        queryParameters:
+          limit?:
+            description: |
+              The number of Components to return per page.
+            default: 10
+            type: integer
+            minimum: 1
+            maximum: 100
+            example: 3
+          starting_after?:
+            description: |
+              A Component ObjectId after which the returned array of Components
+              will begin in descending order. Typically, this is used to
+              retrieve the next page of Components in descending order.
+            type: core.ObjectId
+          ending_before?:
+            description: |
+              A Component ObjectId before which the returned array of Components
+              will end in descending order. Typically, this is used to retrieve
+              the previous page of Components in descending order.
+            type: core.ObjectId
+        responses:
+          200:
+            (specs.bindIds):
+              group: '#{State::Context.with_context(@primary_status_page) { op_create :group }.id}'
+            (specs.beforeHook): |
+              State::Context.with_context(@secondary_status_page) { op_create_list :component, 5 }
+            description: |
+              Successfully retrieved index.
+            body:
+              application/hal+json:
+                examples:
+                  "GET /groups/{group_id}/add_component (200)":
+                type: core.PagedArray
+                properties:
+                  data: component.Component[]
+          404:
+            (specs.bindIds):
+              group: nonexistent
+            description: |
+              Group not found.
+      put:
+        is:
+        - core.bad-request-failable:
+            description: |
+              Component already used in current Context.
+            errorBadRequestExample: !include /examples/groups/error/componentAlreadyAdded.json
+        responses:
+          200:
+            (specs.bindIds):
+              component: auto
+            (specs.beforeHook): |
+              State::Context.with_context(@client) do
+                State::Group.find(group_id).set status_page_id: @primary_status_page.id
+              end
+            (specs.requestBody): '{ component: component_id }'
+          400:
+            (specs.bindIds):
+              group: '#{State::Context.with_context(@primary_status_page) { op_create :group }.id}'
+              component: auto
+            (specs.beforeHook): |
+              State::Group.unscoped.find(group_id).tap do |group|
+                group.add_to_set component_ids: BSON::ObjectId.from_string(component_id)
+              end
+            (specs.requestBody): '{ component: component_id }'
+          403:
+            description: |
+              Not authorized to write Groups.
+    /remove_component:
+      (core.tags): [group, group_add_remove_components]
+      type:
+        core.action:
+          displayName: Remove a Component
+          description: |
+            Remove a Component from the given Group. If the Component is not part
+            of any other Groups after removal, then it will be orphaned.
+          idPrefix: group
+          itemType: group.Group
+          paramsType: group.Group/Form/AddOrRemoveComponent
+          successDescription: |
+            Successfully removed Component from Group.
+          notFoundDescription: |
+            Group not found.
+          requestExample: !include /examples/groups/collection-item/remove_component/putRequest.json
+          responseExample: !include /examples/groups/collection-item/remove_component/putResponse.json
+          errorNotFoundExample: !include /examples/groups/error/notFound.json
+          errorNotAuthorizedExample: !include /examples/groups/error/notAuthorized.json
+      put:
+        is:
+        - core.bad-request-failable:
+            description: |
+              Component not already added to Group.
+            errorBadRequestExample: !include /examples/groups/error/componentNotAdded.json
+        responses:
+          200:
+            (specs.bindIds):
+              group: '#{State::Context.with_context(@primary_status_page) { op_create(:group, :nonempty) }.id}'
+              component: '#{State::Group.unscoped.find(group_id).component_ids.first}'
+            (specs.requestBody): '{ component: component_id }'
+          400:
+            (specs.baseContext): "@client"
+            (specs.bindIds):
+              group: '#{State::Context.with_context(@primary_status_page) { op_create :group }.id}'
+              component: auto
+            (specs.requestBody): '{ component: component_id }'
+          403:
+            description: |
+              Not authorized to write Groups.
+
+/context:
+  (core.tags): [context]
+  (specs.contextualRequestBodies): ["@client"]
+  type:
+    core.singleton:
+      itemType: context.Context
+      getResponseExample: !include /examples/context/singleton.json
+      errorNotAuthorizedExample: !include /examples/context/error/notAuthorized.json
+      putParamsType: context.Context/Form/Update
+      putRequestExample: !include /examples/context/singleton/putRequest.json
+      putErrorExample: !include /examples/context/error/validation.json
+      putResponseExample: !include /examples/context/singleton/putResponse.json
+  put:
+    responses:
+      400:
+        (specs.requestBody): '{ "name": "" }'
+  /switch:
+    (core.tags): [internal]
+    type:
+      core.read-collection:
+        getResponseExample:
+        itemType: status_page.StatusPage
+    get:
+      is:
+      - core.not-authorized-failable:
+          permissionLevel: read
+          errorNotAuthorizedExample:
+      displayName: Get All Switchable StatusPages
+      description: |
+        Index of StatusPages that can be switched to from the current Context.
+        Returns a PagedArray. The PagedArray will be empty if this account has
+        only a single status page.
+
+        The Client context is not included in this index for simplicity. Client
+        switching is possible when the index is non-empty, and is done by passing
+        the string "global" instead of an ID to the POST operation.
+      responses:
+        200:
+          (specs.authStrategy): session
+          (specs.createModels):
+            switch:
+              count: 0
+            status_page:
+              count: 2
+        403:
+          description: |
+            Not authorized to access context switching.
+    post:
+      is:
+      - core.not-found-failable:
+          errorNotFoundExample:
+      - core.not-authorized-failable:
+          permissionLevel: write
+          errorNotAuthorizedExample:
+      displayName: Generate a Context-switching JWT
+      description: |
+        Returns a JWT that can be used in cross-domain context switching,
+        particularly useful when switching dashboards across domains with
+        authentication.
+      body:
+        application/json:
+          type: context.Context/Switch/Form
+      responses:
+        201:
+          (specs.authStrategy): session
+          (specs.requestBody): "{context_id: @secondary_status_page.id.to_s}"
+          description: |
+            Successfully generated a Context-switching JWT.
+          body:
+            application/hal+json:
+              type: context.Context/Switch
+        403:
+          description: |
+            Not authorized to access context switching.
+        404:
+          (specs.authStrategy): session
+          (specs.bindIds):
+            context: nonexistent
+          description: |
+            Context not found.
+  /domain:
+    (core.tags): [domain]
+    type:
+      core.optional-singleton:
+        itemType: domainable.CustomDomain
+        getResponseExample: !include /examples/context/domain/singleton.json
+        errorNotAuthorizedExample: !include /examples/context/error/notAuthorized.json
+        errorNotFoundExample: !include /examples/context/domain/error/notFound.json
+        postParamsType: domainable.CustomDomain/Form/Create
+        postRequestExample: !include /examples/context/domain/singleton/postRequest.json
+        postErrorExample: !include /examples/context/domain/error/alreadySet.json
+        postResponseExample: !include /examples/context/domain/singleton/postResponse.json
+    get:
+      responses:
+        200:
+          (specs.beforeHook): |
+            State::Context.with_context(context) do
+              State::CustomDomain::Operations::Create.(domainable: context.reload, params: attributes_for(:custom_domain))
+            end
+        404:
+          (specs.beforeHook): 'State::CustomDomain::Operations::Destroy.(domainable: context.reload)'
+    post:
+      responses:
+        201:
+          (specs.beforeHook): 'State::CustomDomain::Operations::Destroy.(domainable: context.reload)'
+          (specs.requestBody): auto:custom_domain
+        400:
+          (specs.requestBody): '{ domain: "not-a-domain" }'
+    delete:
+      responses:
+        204:
+          (specs.beforeHook): |
+            State::Context.with_context(context) do
+              State::CustomDomain::Operations::Create.(domainable: context.reload, params: attributes_for(:custom_domain))
+            end
+        404:
+          (specs.beforeHook): 'State::CustomDomain::Operations::Destroy.(domainable: context.reload)'
+    /retry_secure:
+      (core.tags): [domain]
+      put:
+        is:
+        - core.bad-request-failable:
+            description: |
+              CustomDomain already secured or in-progress.
+            errorBadRequestExample: !include /examples/context/domain/error/secureInProgress.json
+        - core.not-authorized-failable:
+            permissionLevel: write
+            errorNotAuthorizedExample: !include /examples/context/error/notAuthorized.json
+        - core.not-found-failable:
+            errorNotFoundExample: !include /examples/context/domain/error/notFound.json
+        displayName: Retry Domain Secure
+        description: |
+          If a CustomDomain failed to secure, due to an error during certificate
+          issuance (e.g. incorrect DNS records, etc.), and all initial retries
+          have been exhausted, then this action may be used to retry issuance
+          once again.
+
+          **Note:** there cannot be any ongoing secure jobs (`secure_in_progress` true)
+          to use this action.
+        responses:
+          200:
+            (specs.requestBody): "{}"
+            (specs.beforeHook): |
+              context.custom_domain = build(:custom_domain)
+            description: Successfully requested domain secure retry.
+            body:
+              application/hal+json:
+                examples:
+                  "PUT /context/domain/retry_secure (200)": !include /examples/context/domain/singleton/postResponse.json
+                type: domainable.CustomDomain
+          400:
+            (specs.beforeHook): |
+              context.custom_domain = build(:custom_domain, :secured)
+          403:
+            description: Not authorized to write Domain.
+          404:
+            (specs.beforeHook): |
+              State::CustomDomain::Operations::Destroy.(domainable: context.reload)
+            (specs.requestBody): "{}"
+            description: CustomDomain not set.
+  /design:
+    (core.tags): [design]
+    type:
+      core.singleton:
+        itemType: design.Design
+        getResponseExample: !include /examples/context/design/singleton.json
+        errorNotAuthorizedExample: !include /examples/context/error/notAuthorized.json
+        putParamsType: design.Design/Form/Update
+        putRequestExample: !include /examples/context/design/singleton/putRequest.json
+        putErrorExample: !include /examples/context/design/error/validation.json
+        putResponseExample: !include /examples/context/design/singleton/putResponse.json
+    get:
+      responses:
+        200:
+          (specs.beforeHook): 'State::Style::Operations::Update.(params: { css: { raw: AssetHelpers.css, publish: true } }, styleable: @client)'
+    put:
+      responses:
+        200:
+          (specs.requestBody): "{ css: { raw: AssetHelpers.css } }"
+        400:
+          (specs.requestBody): '{ html_preprocessor: "liquid", html_footer: { raw: AssetHelpers.invalid_liquid } }'
+  /assets:
+    /logo:
+      (core.tags): [asset]
+      type:
+        core.optional-singleton-asset:
+          itemType: brandable.BrandingAsset/Logo
+          getResponseExample:
+          errorNotAuthorizedExample:
+          errorNotFoundExample:
+          postRequestExample:
+          postErrorExample:
+          postResponseExample:
+    /favicon:
+      (core.tags): [asset]
+      type:
+        core.optional-singleton-asset:
+          itemType: brandable.BrandingAsset/Favicon
+          getResponseExample:
+          errorNotAuthorizedExample:
+          errorNotFoundExample:
+          postRequestExample:
+          postErrorExample:
+          postResponseExample:
+    /square_logo:
+      (core.tags): [asset]
+      type:
+        core.optional-singleton-asset:
+          itemType: brandable.BrandingAsset/SquareLogo
+          getResponseExample:
+          errorNotAuthorizedExample:
+          errorNotFoundExample:
+          postRequestExample:
+          postErrorExample:
+          postResponseExample:
+    /monochrome_badge:
+      (core.tags): [asset]
+      type:
+        core.optional-singleton-asset:
+          itemType: brandable.BrandingAsset/MonochromeBadge
+          getResponseExample:
+          errorNotAuthorizedExample:
+          errorNotFoundExample:
+          postRequestExample:
+          postErrorExample:
+          postResponseExample:
+      put:
+        is:
+        - core.not-authorized-failable:
+            permissionLevel: write
+            errorNotAuthorizedExample:
+        - core.validation-failable:
+            errorExample:
+        displayName: Update MonochromeBadge Version
+        description: |
+          Change the generated version of the MonochromeBadge, when generated
+          from the SquareLogo.
+        body:
+          application/json:
+            type: brandable.BrandingAsset/MonochromeBadge/Form/Update
+        responses:
+          200:
+            (specs.beforeHook): |
+              State::BrandingAsset::Operations::Create.(brandable: context.reload, type: :square_logo, params: { asset: AssetHelpers.image(:logo) })
+              State::BrandingAsset::MonochromeBadge::Operations::Generate.(brandable: context.reload)
+            description: |
+              Successfully updated MonochromeBadge.
+            body:
+              application/hal+json:
+                examples:
+                  "PUT /context/assets/monochrome-badge (200)":
+                type: brandable.BrandingAsset/MonochromeBadge
+          400:
+            (specs.beforeHook): |
+              State::BrandingAsset::Operations::Create.(brandable: context.reload, type: :monochrome_badge, params: { asset: AssetHelpers.image(:logo) })
+            description: |
+              Failed to update MonochromeBadge.
+      /generate:
+        (core.tags): [asset]
+        post:
+          is:
+          - core.bad-request-failable:
+              description: |
+                Failed to generate MonochromeBadge.
+              errorBadRequestExample:
+          - core.not-authorized-failable:
+              permissionLevel: write
+              errorNotAuthorizedExample:
+          displayName: Generate a MonochromeBadge
+          description: |
+            Generates a MonochromeBadge from the existing SquareLogo in this
+            context. This action requires that the SquareLogo exists.
+          responses:
+            201:
+              (specs.beforeHook): |
+                State::BrandingAsset::Operations::Create.(brandable: context.reload, type: :square_logo, params: { asset: AssetHelpers.image(:logo) })
+              description: |
+                Successfully generated MonochromeBadge.
+              body:
+                application/hal+json:
+                  examples:
+                    "POST /context/assets/monochrome-badge/generate (201)":
+                  type: brandable.BrandingAsset/MonochromeBadge
+            400:
+              (specs.beforeHook): |
+                State::BrandingAsset::Operations::Destroy.(brandable: context.reload, type: :square_logo)
+
+/design_modules:
+  (core.tags): [design_module]
+  type:
+    core.collection:
+      itemType: design.DesignModule
+      postParamsType: design.DesignModule/Form/Create
+      getResponseExample: !include /examples/design_modules/collection.json
+      postRequestExample: !include /examples/design_modules/collection/postRequest.json
+      postResponseExample: !include /examples/design_modules/collection/postResponse.json
+      postErrorExample: !include /examples/design_modules/error/validation.json
+      errorNotAuthorizedExample: !include /examples/design_modules/error/notAuthorized.json
+  get:
+    is:
+    - core.not-authorized-failable:
+        permissionLevel: read
+        errorNotAuthorizedExample:
+    queryParameters:
+      slug?:
+        description: |
+          Return only DesignModules that start with the given *slug prefix*.
+
+          To exactly match a DesignModule by slug, use `slug!` instead. This field
+          is ignored if `slug!` is given.
+        type: string
+      slug!?:
+        description: |
+          Return the single DesignModule whose slug matches the given one *exactly*.
+          The PagedArray will be empty if no DesignModules are found.
+        type: core.DESIGN_MODULE_SLUG
+  post:
+    responses:
+      400:
+        (specs.requestBody): '{ slug: "invalid~" }'
+  /{design_module_id}:
+    (core.tags): [design_module]
+    type:
+      core.collection-item:
+        idPrefix: design_module
+        itemType: design.DesignModule
+        putParamsType: design.DesignModule/Form/Update
+        getResponseExample: !include /examples/design_modules/collection-item.json
+        putRequestExample: !include /examples/design_modules/collection-item/putRequest.json
+        putResponseExample: !include /examples/design_modules/collection-item/putResponse.json
+        errorNotFoundExample: !include /examples/design_modules/error/notFound.json
+        putErrorExample: !include /examples/design_modules/error/validation.json
+        errorNotAuthorizedExample: !include /examples/design_modules/error/notAuthorized.json
+    get:
+      is:
+      - core.not-authorized-failable:
+          permissionLevel: read
+          errorNotAuthorizedExample: !include /examples/design_modules/error/notAuthorized.json
+      responses:
+        403:
+          (specs.bindIds):
+            design_module: auto
+    put:
+      responses:
+        400:
+          (specs.requestBody): '{ code: { raw: AssetHelpers.invalid_js, publish: true } }'
+    delete:
+
+/status_pages:
+  (core.tags): [status_page]
+  (core.badges): [Global]
+  (specs.baseContext): "@client"
+  type:
+    core.collection:
+      itemType: status_page.StatusPage
+      postParamsType: status_page.StatusPage/Form/Create
+      getResponseExample: !include /examples/status_pages/collection.json
+      postRequestExample: !include /examples/status_pages/collection/postRequest.json
+      postResponseExample: !include /examples/status_pages/collection/postResponse.json
+      postErrorExample: !include /examples/status_pages/error/validation.json
+      errorNotAuthorizedExample: !include /examples/status_pages/error/notAuthorized.json
+  get:
+    is:
+    - core.not-authorized-failable:
+        permissionLevel: read
+        errorNotAuthorizedExample:
+  /{status_page_id}:
+    (core.tags): [status_page]
+    (core.badges): [Global]
+    (specs.baseContext): "@client"
+    type:
+      core.collection-item:
+        idPrefix: status_page
+        itemType: status_page.StatusPage
+        putParamsType: status_page.StatusPage/Form/Update
+        getResponseExample: !include /examples/status_pages/collection-item.json
+        putRequestExample: !include /examples/status_pages/collection-item/putRequest.json
+        putResponseExample: !include /examples/status_pages/collection-item/putResponse.json
+        errorNotFoundExample: !include /examples/status_pages/error/notFound.json
+        putErrorExample: !include /examples/status_pages/error/validation.json
+        errorNotAuthorizedExample: !include /examples/status_pages/error/notAuthorized.json
+    get:
+      is:
+      - core.not-authorized-failable:
+          permissionLevel: read
+          errorNotAuthorizedExample: !include /examples/status_pages/error/notAuthorized.json
+      responses:
+        403:
+          (specs.bindIds):
+            status_page: auto
+    put:
+      responses:
+        400:
+          (specs.requestBody): '{ "name": "" }'
+    delete:
+      body:
+        application/json:
+          examples:
+            "DELETE /status_pages/{status_page_id}": !include /examples/status_pages/collection-item/deleteRequest.json
+          type: status_page.StatusPage/Form/Delete

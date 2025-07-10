@@ -1,0 +1,34 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines Localeable mixin and forms.
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+types:
+  Localeable:
+    type: object
+    additionalProperties: false
+    properties:
+      prefer_browser_locale: boolean
+      time_zone: string
+      locale: string
+      available_locales: core.maybe-string-list
+
+  Localeable/Form/Create:
+    type: core.Form
+    properties:
+      prefer_browser_locale?: boolean
+      time_zone?: string
+      locale?: string
+      available_locales?: core.maybe-string-list
+
+  Localeable/Form/Update:
+    type: core.Form
+    properties:
+      prefer_browser_locale?: boolean
+      time_zone?: string
+      locale?: string
+      available_locales?: core.maybe-string-list

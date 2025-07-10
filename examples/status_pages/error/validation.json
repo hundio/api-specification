@@ -1,0 +1,12 @@
+{
+  "type": "api/error/validation_failed",
+  "logref": "0197f5e7-0995-75c8-a659-644e2286135c",
+  "message": "Validation failed.",
+  "errors": [
+    {
+      "type": "api/error/validation_failed/embedded",
+      "path": "/subdomain",
+      "message": "`subdomain` is invalid"
+    }
+  ]
+}

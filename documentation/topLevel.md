@@ -34,7 +34,7 @@ Hund uses API keys to facilitate authentication. These keys can be given in a co
 
 # Internationalization (I18n)
 
-Some fields in this API can be displayed differently on your status page based on the language requested by the user. These fields are marked with type `i18n-string`, and as such can be either a `string` or `object` (with [IETF BCP 47 language tag](https://tools.ietf.org/rfc/bcp/bcp47.html) keys and string values; e.g. `{"en": "Hello!", "de": "Hallo!", "pt-BR": "Olá!"}`), depending on the value of the `Accept-Language` header.
+Some fields in this API can be displayed differently on your status page based on the language requested by the user. These fields are marked with type `i18n-string`, and as such can be either a `string` or `object` (with [IETF BCP 47 language tag](https://en.wikipedia.org/wiki/IETF_language_tag) keys and string values; e.g. `{"en": "Hello!", "de": "Hallo!", "pt-BR": "Olá!"}`), depending on the value of the `Accept-Language` header.
 
 Given an `Accept-Language` header value of `*`, values of type `i18n-string` will be the full object of translations. If a translation does not exist for the requested language, the Status Page *Default Language* is used as a fallback.
 
@@ -62,6 +62,21 @@ If a resource returns a specific success/error code for some reason, it will be 
 
 Every request made against the Hund API is logged with a unique request ID, which is returned in the response header `Request-Id`. **When making a support request concerning a specific API request, this ID should be supplied for fastest possible resolution.**
 
+# Index Counting
+
+Any index (such as `GET /timeline`) can be counted by appending `.count` onto the path, e.g. `GET /timeline.count`. Any indexing query parameters given will be taken into account to produce a full count of the query, *without respect* to `limit`.
+
+Cursor parameters (i.e. `starting_after` or `ending_before`) will be taken into account when given. This can be used to count the *remaining number of documents* in a query from a specific page.
+
+The following document will be returned from any `.count` request:
+
+```jsonc
+{
+  "type": "index_counter",
+  "total_count": 149 // the total number of documents in the entire query
+}
+```
+
 # Expandable Fields
 
 Certain ID fields returned in API objects may be expanded to the full referenced object in the response by requesting expansion as part of the request query parameters. These fields are marked in this documentation as "expandable: `true`."
@@ -85,6 +100,39 @@ For example, to request only the `name` and `components.data.name` fields from t
 The resulting response will contain a PagedArray of Groups with only `id`, `type`, and `name` fields, as well as the PagedArray of `components`, each also containing only `id`, `type`, and `name` fields.
 
 **Note:** Certain essential fields, like the properties of PagedArrays (`has_more`, `total_count`, `data`, etc.), and fields like `id` and `type`, are always projected into responses, and cannot be suppressed.
+
+# Delegable Fields
+
+Certain fields, particularly fields of a [StatusPage](#tag/status_page), may be marked as `delegable`, implying that the StatusPage will delegate field values to its parent Client object when the StatusPage's field is set to `null`.
+
+By default, field delegation is performed transparently to an API caller. For example, if a StatusPage's `name` field is `null`, then retrieving the StatusPage from the API will result in a `name` value that is inherited from the Client (the "global" Context object). If an API call sets `name` on the StatusPage to a non-null value, then that new value will take precedence over the inherited value from the Client, and will thus be reflected in the StatusPage object on retrieval.
+
+## Hund-Explain Header
+
+To retrieve an exhaustive explanation of any delegated fields within an object, provide the `Hund-Explain` header with a value of `delegable_fields`.
+
+Fields that are marked `delegable: true` in this documentation will provide respective explanation objects via the `_explain.delegable_fields` object. Consider the following example:
+
+```jsonc
+{
+  "type": "status_page",
+  "name": "Example Client Value",
+  // other fields omitted
+  "_explain": {
+    "delegable_fields": {
+      "name": {
+        "value": null,
+        "delegated": true,
+        "delegated_value": "Example Client Value"
+      }
+    }
+  }
+}
+```
+
+* **`value`**: is the current value of this field in the provided object, which will either be of the underlying field's type, or `null`.
+* **`delegated`**: is a boolean that denotes whether this field is currently being delegated to the Client. Thus, when `delegated` is true, `delegated_value` is the *effective* value of this field. When `delegated` is false, `value` is the *effective* value.
+* **`delegated_value`**: is the current value of this field in the Client.
 
 # Hypermedia (HAL) Support
 

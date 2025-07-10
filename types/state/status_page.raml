@@ -1,0 +1,48 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  brandable: /libraries/brandable.raml
+  domainable: /libraries/domainable.raml
+  localeable: /libraries/localeable.raml
+  options: /libraries/status_page/options.raml
+  explain: /libraries/explain.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/status_page.yml
+(core.delegableFields): [
+    prefer_browser_locale, time_zone, locale, available_locales, logo, favicon,
+    square_logo, monochrome_badge, name, website
+  ]
+displayName: StatusPage
+description: |
+  An object representing a specific status page on your account. Each status page
+  has its own set of Groups, each with their own components, which may be shared
+  in other status pages. Each page also has its own subdomain, and an optional
+  custom domain. Each page also has a group of associated branding assets, plus
+  custom CSS/HTML.
+
+  **Note:** All StatusPage endpoints are available only through **Global** contexts,
+  and are marked as such with the "Global" badge. To access these endpoints, use
+  either your [Global Dashboard Domain](#section/Base-URL/Global-Dashboard-Domain),
+  or the [generic api.hund.io domain](#section/Base-URL/Generic-Domain-(api.hund.io))
+type: [core.TypedObject, core.Timestamps, localeable.Localeable, domainable.Domainable, brandable.Brandable, explain.Explainable, core.HAL/Linkable]
+properties:
+  id: core.ObjectId
+  type:
+    enum: [status_page]
+  name: string
+  website: core.maybe-string
+  status_page_options: options.StatusPage/Options
+  _links?:
+    properties:
+      self: core.HAL/Link
+      self-view: core.HAL/Link
+      subdomain: core.HAL/Link
+      design?: core.HAL/Link
+      favicon?: core.HAL/Link
+      logo?: core.HAL/Link
+      square_logo?: core.HAL/Link
+      monochrome_badge?: core.HAL/Link
+      custom_domain?: core.HAL/Link

@@ -1,0 +1,136 @@
+{
+  "id": "67b51c408fbb658570b79e95",
+  "type": "status_page",
+  "created_at": 1739922496,
+  "updated_at": 1747687715,
+  "prefer_browser_locale": true,
+  "time_zone": "America/Puerto_Rico",
+  "locale": "en",
+  "available_locales": [
+    "en",
+    "de",
+    "pt-BR",
+    "sv"
+  ],
+  "name": "Example Page 2",
+  "status_page_options": {
+    "id": "67b51c408fbb658570b79e92",
+    "type": "status_page/options",
+    "email": "status@example.com",
+    "description": "**porbo don't go**",
+    "description_html": "<p><strong>porbo don’t go</strong></p>\n",
+    "state_bar_time_mode": "last_job_run",
+    "components_create_default_opt_in_notifiables": true,
+    "resolved_issue_burst_span": 86400,
+    "upcoming_issue_burst_span": 604800,
+    "issue_burst_collapse_component_minimum": 3,
+    "issue_notice_component_minimum": 3,
+    "display_percent_uptime_global": true,
+    "display_percent_uptime_component": true,
+    "display_history_timeline_global": true,
+    "display_history_timeline_component": true,
+    "notifications_degraded_timeout": null,
+    "notifications_restored_timeout": 550,
+    "notifiers_create_default_listens_to": [
+      "degraded",
+      "restored",
+      "informational_issue_created",
+      "issue_retrospectively_created"
+    ],
+    "notifiers_create_default_listens_to_level": "custom",
+    "notifiers_create_default_notification_exclusions": [
+      "5ad566898fbb654577715322",
+      "5c993c4c8fbb652a1e53f19e",
+      "5c993c478fbb652a1e53f196",
+      "5c993c358fbb652a1e53f18e",
+      "5c993c2a8fbb652a1e53f186",
+      "5c993c298fbb652a1e53f17e",
+      "5c993c248fbb652a1e53f176",
+      "5c993c208fbb652a1e53f16e",
+      "5c993c178fbb652a1e53f166",
+      "5c993c168fbb652a1e53f15e",
+      "5c993c0d8fbb652a1e53f152",
+      "5c9588038fbb657c95d929e9",
+      "5c9583858fbb6575d664cf96",
+      "5d5c577c8fbb6552137cb5cb",
+      "5c9588038fbb657c95d929e9",
+      "5c9583858fbb6575d664cf96",
+      "5ad566898fbb654577715322",
+      "6091ee508fbb653b2287025e",
+      "5c993b1f8fbb652a1e53f09c",
+      "5ad566898fbb654577715322"
+    ]
+  },
+  "logo": {
+    "id": "67eb37378fbb6571fb23f82e",
+    "type": "branding_asset/logo",
+    "created_at": 1743468343,
+    "updated_at": 1743468343,
+    "_links": {
+      "self": {
+        "href": "https://dashboard.status.example.com/api/v1/context/assets/logo"
+      },
+      "asset": {
+        "href": "/uploads/5ad4fcb08fbb650f596df4a5-bb589ce1-8b5a-4854-b90a-4362470ae4c8.png"
+      }
+    },
+    "height": 100,
+    "width": 100
+  },
+  "favicon": null,
+  "square_logo": {
+    "id": "67eb3e018fbb6571fb23f832",
+    "type": "branding_asset/square_logo",
+    "created_at": 1743470081,
+    "updated_at": 1743470081,
+    "_links": {
+      "self": {
+        "href": "https://dashboard.status.example.com/api/v1/context/assets/square_logo"
+      },
+      "asset": {
+        "href": "/uploads/square-67b51c408fbb658570b79e95-08141977-ec77-469b-bf9c-3152d8208146.png"
+      }
+    }
+  },
+  "monochrome_badge": {
+    "id": "5d437a368fbb655f78161ed1",
+    "type": "branding_asset/monochrome_badge",
+    "created_at": 1564703288,
+    "updated_at": 1564703296,
+    "_links": {
+      "self": {
+        "href": "https://dashboard.status.example.com/api/v1/context/assets/monochrome_badge"
+      },
+      "asset": {
+        "href": "/uploads/monochrome-porbo-labs-cb6ef691-6473-4798-9150-6572bb664b53.png"
+      },
+      "gray_to_alpha": {
+        "href": "/uploads/preview_gray_to_alpha_monochrome-porbo-labs-cb6ef691-6473-4798-9150-6572bb664b53.png"
+      },
+      "gray_to_alpha_negated": {
+        "href": "/uploads/negated_preview_gray_to_alpha_monochrome-porbo-labs-cb6ef691-6473-4798-9150-6572bb664b53.png"
+      },
+      "gray_and_alpha": {
+        "href": "/uploads/preview_gray_and_alpha_monochrome-porbo-labs-cb6ef691-6473-4798-9150-6572bb664b53.png"
+      },
+      "gray_and_alpha_negated": {
+        "href": "/uploads/negated_preview_gray_and_alpha_monochrome-porbo-labs-cb6ef691-6473-4798-9150-6572bb664b53.png"
+      }
+    },
+    "version": "gray_and_alpha"
+  },
+  "_links": {
+    "self": {
+      "href": "https://dashboard.status.example.com/api/v1/status_pages/67b51c408fbb658570b79e95"
+    },
+    "self-view": {
+      "href": "https://status2.example.com"
+    },
+    "subdomain": {
+      "href": "https://status2.example.com"
+    }
+  },
+  "subdomain": "example2",
+  "custom_domain": null,
+  "website": "https://example.com"
+}

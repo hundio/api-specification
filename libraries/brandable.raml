@@ -1,0 +1,90 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines Brandable mixin, types, and forms.
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+types:
+  BrandingAsset/Form/Create:
+    (prelude.common):
+    type: core.Form
+    properties:
+      asset:
+        type: file
+        fileTypes: [image/png, image/jpeg, image/gif, image/x-icon]
+
+  BrandingAsset/MonochromeBadge/VERSION:
+    (prelude.common):
+    type: string
+    enum: [gray_to_alpha, gray_and_alpha]
+
+  BrandingAsset:
+    type: [core.TypedObject, core.Timestamps, core.HAL/Linkable]
+    additionalProperties: false
+    properties:
+      id: core.ObjectId
+      _links?:
+        properties:
+          self: core.HAL/Link
+          asset: core.HAL/Link
+
+  BrandingAsset/Logo:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/branding_asset.yml
+    type: BrandingAsset
+    properties:
+      type:
+        enum: [branding_asset/logo]
+      width: integer
+      height: integer
+
+  BrandingAsset/Favicon:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/branding_asset.yml
+    type: BrandingAsset
+    properties:
+      type:
+        enum: [branding_asset/favicon]
+
+  BrandingAsset/SquareLogo:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/branding_asset.yml
+    type: BrandingAsset
+    properties:
+      type:
+        enum: [branding_asset/square_logo]
+
+  BrandingAsset/MonochromeBadge:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/branding_asset.yml
+    type: BrandingAsset
+    properties:
+      type:
+        enum: [branding_asset/monochrome_badge]
+      version: BrandingAsset/MonochromeBadge/VERSION | nil
+      _links?:
+        properties:
+          asset_negated?: core.HAL/Link
+          gray_to_alpha?: core.HAL/Link
+          gray_to_alpha_negated?: core.HAL/Link
+          gray_and_alpha?: core.HAL/Link
+          gray_and_alpha_negated?: core.HAL/Link
+
+  BrandingAsset/MonochromeBadge/Form/Update:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/branding_asset.yml
+    type: core.Form
+    properties:
+      version?: BrandingAsset/MonochromeBadge/VERSION
+
+  Brandable:
+    type: object
+    additionalProperties: false
+    properties:
+      logo: BrandingAsset/Logo | nil
+      favicon: BrandingAsset/Favicon | nil
+      square_logo: BrandingAsset/SquareLogo | nil
+      monochrome_badge: BrandingAsset/MonochromeBadge | nil

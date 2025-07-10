@@ -1,0 +1,19 @@
+{
+  "id": "5b92f3f88fbb652e0c8a161c",
+  "type": "custom_domain",
+  "created_at": 1554330357,
+  "updated_at": null,
+  "secured": true,
+  "secure_in_progress": false,
+  "domain": "status.example.com",
+  "redirect_type": null,
+  "job": null,
+  "_links": {
+    "self": {
+      "href": "https://status.example.com/api/v1/context/domain"
+    },
+    "action:retry_secure": {
+      "href": "https://status.example.com/api/v1/context/domain/retry_secure"
+    }
+  }
+}

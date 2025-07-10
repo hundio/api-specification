@@ -1,0 +1,62 @@
+#%RAML 1.0 ResourceType
+
+description: Singleton <<resourcePathName|!uppercamelcase>> resource with Read/Create/Delete capabilities.
+is:
+- core.not-authorized-failable:
+    permissionLevel: write
+    errorNotAuthorizedExample: <<errorNotAuthorizedExample>>
+get:
+  is:
+  - core.not-found-failable:
+      errorNotFoundExample: <<errorNotFoundExample>>
+  - core.not-authorized-failable:
+      permissionLevel: read
+      errorNotAuthorizedExample: <<errorNotAuthorizedExample>>
+  displayName: Retrieve a <<resourcePathName|!uppercamelcase>>
+  description: |
+    Retrieve the current <<resourcePathName|!uppercamelcase>>.
+  responses:
+    200:
+      description: |
+        Successfully retrieved <<resourcePathName|!uppercamelcase>>.
+      body:
+        application/hal+json:
+          examples:
+            "GET <<resourcePath>> (200)": <<getResponseExample>>
+          type: <<itemType>>
+post:
+  is:
+  - core.validation-failable:
+      errorExample: <<postErrorExample>>
+  displayName: Create a <<resourcePathName|!uppercamelcase>>
+  description: |
+    Create a new <<resourcePathName|!uppercamelcase>>.
+  body:
+    application/json:
+      type: <<postParamsType>>
+      examples:
+        "POST <<resourcePath>>": <<postRequestExample>>
+  responses:
+    201:
+      description: |
+        Successfully created a new <<resourcePathName|!uppercamelcase>>.
+      body:
+        application/hal+json:
+          type: <<itemType>>
+          examples:
+            "POST <<resourcePath>> (201)": <<postResponseExample>>
+    400:
+      (specs.requestBody): "{}"
+      description: |
+        Failed to create a new <<resourcePathName|!uppercamelcase>>.
+delete:
+  is:
+  - core.not-found-failable:
+      errorNotFoundExample: <<errorNotFoundExample>>
+  displayName: Delete a <<resourcePathName|!uppercamelcase>>
+  description: |
+    Delete the current <<resourcePathName|!uppercamelcase>>.
+  responses:
+    204:
+      description: |
+        Successfully deleted <<resourcePathName|!uppercamelcase>>.

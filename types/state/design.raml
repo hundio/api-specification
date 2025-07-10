@@ -1,0 +1,35 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  preproc: /libraries/preprocessed_field.raml
+  explain: /libraries/explain.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/design.yml
+(core.delegableFields): [
+    css_preprocessor, html_preprocessor, css, html_head, html_header, html_footer
+  ]
+displayName: StatusPage Design
+description: |
+  A group of CSS styles, and HTML fragments, that are added to the associated
+  Context, usually a StatusPage.
+type: [core.TypedObject, explain.Explainable, core.HAL/Linkable]
+properties:
+  id: core.ObjectId
+  type:
+    enum: [design]
+  context:
+    (core.expandable):
+    type: core.ObjectId
+  css_preprocessor: core.DESIGN_CSS_PREPROCESSOR
+  html_preprocessor: core.DESIGN_HTML_PREPROCESSOR
+  css: preproc.PreprocessedField | nil
+  html_head: preproc.PreprocessedField | nil
+  html_header: preproc.PreprocessedField | nil
+  html_footer: preproc.PreprocessedField | nil
+  _links?:
+    properties:
+      self: core.HAL/Link
+      context: core.HAL/Link

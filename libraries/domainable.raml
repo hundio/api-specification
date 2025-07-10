@@ -1,0 +1,30 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines Domainable mixin and forms.
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+types:
+  CustomDomain: !include /types/state/custom_domain.raml
+
+  CustomDomain/Form/Create: !include /types/state/custom_domain/form/create.raml
+
+  Domainable:
+    type: object
+    additionalProperties: false
+    properties:
+      subdomain: core.subdomain
+      custom_domain: CustomDomain | nil
+
+  Domainable/Form/Create:
+    type: core.Form
+    properties:
+      subdomain: core.subdomain
+
+  Domainable/Form/Update:
+    type: core.Form
+    properties:
+      subdomain?: core.subdomain

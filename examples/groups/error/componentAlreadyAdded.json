@@ -1,0 +1,5 @@
+{
+  "type": "group/error/component_already_added",
+  "logref": "0197c2f1-d543-70b6-8357-78b2125abae2",
+  "message": "Given Component is already included in this Group."
+}

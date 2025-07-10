@@ -1,0 +1,12 @@
+{
+  "type": "api/error/validation_failed",
+  "logref": "0197c305-f947-7c56-9ab4-ecf95a8da6fc",
+  "message": "Validation failed.",
+  "errors": [
+    {
+      "type": "api/error/validation_failed/embedded",
+      "path": "/time_zone",
+      "message": "`time_zone` is not included in the list"
+    }
+  ]
+}

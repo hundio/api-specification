@@ -1,0 +1,21 @@
+{
+  "id": "687014dc8fbb6542c3447825",
+  "type": "design_module",
+  "slug": "simple-module",
+  "scope": "global",
+  "code": {
+    "id": "687014dc8fbb6542c3447824",
+    "type": "preprocessed_field",
+    "raw": "console.log('hello!')",
+    "staging": "console.log('hello!')",
+    "published": null
+  },
+  "_links": {
+    "self": {
+      "href": "https://status.example.com/api/v1/design_modules/687014dc8fbb6542c3447825"
+    },
+    "code": {
+      "href": "/modules/simple-module"
+    }
+  }
+}

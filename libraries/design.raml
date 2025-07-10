@@ -1,0 +1,12 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines Design and DesignModule types and forms.
+
+types:
+  Design: !include /types/state/design.raml
+  Design/Form/Update: !include /types/state/design/form/update.raml
+
+  DesignModule: !include /types/state/design_module.raml
+  DesignModule/Form/Create: !include /types/state/design_module/form/create.raml
+  DesignModule/Form/Update: !include /types/state/design_module/form/update.raml

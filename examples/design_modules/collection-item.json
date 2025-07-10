@@ -1,0 +1,21 @@
+{
+  "id": "67e3689a8fbb654752db35d8",
+  "type": "design_module",
+  "slug": "test0",
+  "scope": "global",
+  "code": {
+    "id": "67e3689a8fbb654752db35d7",
+    "type": "preprocessed_field",
+    "raw": "export function hello() { console.log('hello world') }",
+    "staging": "export function hello() { console.log('hello world') }",
+    "published": "export function hello(){console.log(\"hello world\")}"
+  },
+  "_links": {
+    "self": {
+      "href": "https://status.example.com/api/v1/design_modules/67e3689a8fbb654752db35d8"
+    },
+    "code": {
+      "href": "/modules/test0"
+    }
+  }
+}

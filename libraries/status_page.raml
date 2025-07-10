@@ -1,0 +1,11 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines StatusPage type and forms.
+
+types:
+  StatusPage: !include /types/state/status_page.raml
+
+  StatusPage/Form/Create: !include /types/state/status_page/form/create.raml
+  StatusPage/Form/Update: !include /types/state/status_page/form/update.raml
+  StatusPage/Form/Delete: !include /types/state/status_page/form/delete.raml

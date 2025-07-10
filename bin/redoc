@@ -17,7 +17,7 @@ function redoc(spec) {
 
   <link rel="icon" href="https://hund.io/favicon.ico">
 
-  <script src="https://cdn.jsdelivr.net/npm/redoc@2.0.0/bundles/redoc.standalone.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/redoc@2.5.0/bundles/redoc.standalone.js"></script>
 
   <style>
     strong code {
@@ -29,7 +29,7 @@ function redoc(spec) {
       font-weight: bold !important;
     }
 
-    label[role=menuitem] {
+    li[role=menuitem] label {
         padding-top: 5px;
         padding-bottom: 5px;
     }
@@ -41,7 +41,7 @@ function redoc(spec) {
 
   <script>
     const spec = ${spec};
-    Redoc.init(spec, {jsonSampleExpandLevel: 3, expandResponses: "200,201", showExtensions: ["x-expandable"], hideSingleRequestSampleTab: true, requiredPropsFirst: true, sortPropsAlphabetically: false, theme: {logo: {gutter: "1rem"}}}, document.getElementById("redoc-container"))
+    Redoc.init(spec, {jsonSampleExpandLevel: 3, expandResponses: "200,201", showExtensions: ["x-expandable", "x-delegable"], hideSingleRequestSampleTab: true, requiredPropsFirst: true, sortPropsAlphabetically: false, theme: {logo: {gutter: "1rem"}}}, document.getElementById("redoc-container"))
   </script>
 </body>
 </html>`
@@ -54,10 +54,13 @@ async function main () {
   const raml10 = amf.RAMLConfiguration.RAML10().baseUnitClient();
   const oas30 = amf.OASConfiguration.OAS30().baseUnitClient();
 
-  const parseResult = await raml10.parse(`file://${ramlDir}`)
+  const parseResult = await raml10.parse(`file://${ramlDir}`),
+        parsed = parseResult.baseUnit.cloneUnit(),
+        isExtension = parsed.raw.startsWith("#%RAML 1.0 Extension")
+
   const resolved = raml10.transform(parseResult.baseUnit, amf.PipelineId.Cache)
 
-  postProcess(resolved.baseUnit)
+  postProcess(resolved.baseUnit, isExtension && parsed)
 
   const spec = oas30.render(resolved.baseUnit, "application/json")
 

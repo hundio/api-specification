@@ -2,7 +2,9 @@ const amf = require("amf-client-js")
 const util = require("./utilities")
 
 class RequestSpecGenerator {
-  constructor(resolved) {
+  constructor(resolved, tags, target) {
+    this.tags = tags
+    this.target = target || "state"
     this.resolved = resolved
     this.schemas = {}
     this.spec = undefined
@@ -18,7 +20,7 @@ class RequestSpecGenerator {
   requestBindings(operation, response, requestBodyInfo) {
     if (!this.supportsRequestBody(operation)) return []
 
-    var paramsBinding, headersBinding = 'headers.merge! "content-type" => "application/json"'
+    var paramsBinding, headersBinding = 'headers["content-type"] = "application/json"'
 
     var requestBody = response.customDomainProperties.find(d => d.name.value() == "specs.requestBody")?.extension?.value?.value(),
         attributesStrategy = this.factoryAttributesStrategy(response),
@@ -62,7 +64,7 @@ class RequestSpecGenerator {
 
     permissionLevel = permissionLevel.extension.value.value()
 
-    return `let(:api_key) { create :api_key, :${permissionLevel}, user: api_key_user }`
+    return `let(:api_key) { op_create :api_key, :${permissionLevel}, params: { user: api_key_user.id.to_s }${this.bindingContext()} }`
   }
 
   idBindings(response) {
@@ -78,7 +80,7 @@ class RequestSpecGenerator {
       if (idValue == "auto" || idValue.startsWith("auto:")) {
         var traits = idValue.split(":").slice(1),
             bindTraits = traits.length == 0 ? "" : `, ${traits.map(t => ":" + t).join(", ")}`
-        bindValue = `${factoryStrategy}(:${factoryName || model}${bindTraits}).id.to_s`
+        bindValue = `${factoryStrategy}(:${factoryName || model}${bindTraits}${this.bindingContext()}).id.to_s`
       } else {
         bindValue = `"${idValue}"`
       }
@@ -114,6 +116,7 @@ class RequestSpecGenerator {
     return `
       it "${this.testCaseDescription(requestBodyInfo)}"${this.testCaseFlags(requestBodyInfo)} do
         ${bindings.join("\n")}
+        ${this.authorizationHeaders(response)}
         ${operation.method.value()} "${this.basePath}${this.endPointPath(endPoint, idBindings)}"${this.requestOptions(operation, bindings[0])}
 
         expect(response).to have_http_status(${code})
@@ -152,6 +155,43 @@ class RequestSpecGenerator {
     }).join("\n\n");
   }
 
+  baseContextBinding(response) {
+    var baseCtx = util.findCustomDomainProperty(response, "specs.baseContext")
+
+    if (!baseCtx) return ""
+
+    return `let(:context) { ${baseCtx.extension.value.value()} }`
+  }
+
+  contextualResponseTestCases(endPoint, operation, response, code, idBindings, bodyExpectation) {
+    var ctxs = util.findCustomDomainProperty(response, "specs.contextualRequestBodies")?.extension?.members
+    if (!ctxs) return ""
+
+    return ctxs.map(ctxMember => {
+      const ctx = ctxMember.value.value()
+
+      return `
+      context "when the context is a ${ctx.replace("@", "")}" do
+        let(:context) { ${ctx} }
+
+        ${this.responseTestCase(endPoint, operation, response, code, idBindings, bodyExpectation)}
+      end
+      `
+    }).join("\n\n")
+  }
+
+  authorizationHeaders(response) {
+    const authStrategy = util.findCustomDomainProperty(response, "specs.authStrategy")?.extension?.value?.value()
+
+    if (authStrategy === "session") {
+      return `
+        headers["authorization"] = "Session"
+        headers["cookie"] = "session_token=#{api_key_user.remember_token}"
+        headers["sec-fetch-site"] = "same-origin"
+      `
+    } else return ""
+  }
+
   beforeHook(response) {
     var hook = util.findCustomDomainProperty(response, "specs.beforeHook")
 
@@ -170,13 +210,15 @@ class RequestSpecGenerator {
     var factoryName = this.factoryName(response);
 
     return Object.entries(createModels.extension.properties).map(([model, options]) => {
-      var count = options.properties.count?.value?.value() || 3,
+      var count = options.properties.count?.value?.value() ?? 3,
           traits = options.properties.traits?.value?.value()?.split(":") || [],
           traitsSection = traits.length == 0 ? "" : `, ${traits.map(t => ":" + t).join(", ")}`,
           factoryOptions = Object.entries(options.properties.options?.properties || {}),
           factoryOptionsSection = factoryOptions.length == 0 ? "" : `, ${factoryOptions.map(([opt, val]) => `${opt}: ${val.value.value()}`).join(", ")}`
 
-      return `before { ${strategy}_list :${factoryName || model}, ${count}${traitsSection}${factoryOptionsSection} }`
+      if (count <= 0) return ""
+
+      return `before { ${strategy}_list :${factoryName || model}, ${count}${traitsSection}${factoryOptionsSection}${this.bindingContext()} }`
     }).join("\n")
   }
 
@@ -202,12 +244,14 @@ class RequestSpecGenerator {
       context "${code} (${response.description.value().trim().replace(/\.$/, "")})" do
         ${this.apiKeyBinding(response)}
         ${idBindings}
+        ${this.baseContextBinding(response)}
 
         ${this.beforeHook(response)}
         ${this.createModelsHook(response)}
 
         ${this.responseTestCase(endPoint, operation, response, code, idBindings, bodyExpectation)}
         ${this.exhaustiveResponseTestCases(endPoint, operation, response, code, idBindings, bodyExpectation)}
+        ${this.contextualResponseTestCases(endPoint, operation, response, code, idBindings, bodyExpectation)}
       end
       `
     }, "").join("\n\n")
@@ -215,11 +259,13 @@ class RequestSpecGenerator {
 
   operations() {
     return this.resolved.encodes.endPoints.map((endPoint) => {
-      const resourceTag = util.findCustomDomainProperty(endPoint, "core.tags")?.extension?.members?.[0]?.value?.value() || ""
+      const resourceTags = util.findCustomDomainProperty(endPoint, "core.tags")?.extension?.members || []
+
+      if (!this.isTagEnabled(resourceTags)) return ""
 
       return endPoint.operations.map((operation) => {
         return `
-        describe "${operation.method.value().toUpperCase()} ${this.basePath}${endPoint.path.value()}"${resourceTag && `, resource: "${resourceTag}"`} do
+        describe "${operation.method.value().toUpperCase()} ${this.basePath}${endPoint.path.value()}"${(resourceTags[0] ?? "") && `, resource: "${resourceTags[0].value.value()}"`} do
           ${this.responses(endPoint, operation)}
         end
         `
@@ -232,13 +278,41 @@ class RequestSpecGenerator {
     require "rails_helper"
 
     RSpec.describe "${this.basePath} (version: latest)", :timeline_simulation do
-      before(:example) { DatabaseCleaner.clean }
-      let(:api_key_user) { create :user, :admin }
-      let(:api_key) { create :api_key, :write, user: api_key_user }
+      before(${this.target === "website" ? ":context" : ":example"}) { DatabaseCleaner.clean }
+      ${this.rootBeforeHook()}
+
+      let(:api_key_user) { op_create :user, :admin${this.bindingContext()} }
+      let(:api_key) { op_create :api_key, :write, params: { user: api_key_user.id.to_s }${this.bindingContext()} }
+
       let(:headers) { { accept: "application/hal+json;variant=compact", authorization: "Bearer #{api_key.token}" } }
+
+      ${this.rootContextBindings()}
 
       ${content}
     end
+    `
+  }
+
+  rootBeforeHook() {
+    if (this.target !== "website") return ""
+
+    return `
+    before(:context) do
+      @client = VCR.use_cassette("op_create/client") { op_create :client }
+      @primary_status_page = @client.status_pages.first
+      @secondary_status_page = op_create :status_page, client: @client
+    end
+    `
+  }
+
+  rootContextBindings() {
+    if (this.target !== "website") return ""
+
+    return `
+    let(:context) { @primary_status_page }
+    let(:context_host) { "#{context.domain}.hund.localhost" }
+
+    before { host! context_host }
     `
   }
 
@@ -248,6 +322,18 @@ class RequestSpecGenerator {
       .replace(/\//g, ".")
       .replace(/^\./, "")
       .replace(/%/g, "_")
+  }
+
+  isTagEnabled(tags) {
+    if (!this.tags) return true
+
+    return tags.some(tag => this.tags.includes(tag.value.value()))
+  }
+
+  bindingContext() {
+    if (this.target === "website") return ", client: @client"
+
+    return ""
   }
 
   supportsRequestBody(operation) {

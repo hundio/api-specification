@@ -1,0 +1,154 @@
+{
+  "id": "5ad4fcb08fbb650f596df4a4",
+  "type": "status_page",
+  "created_at": 1523907761,
+  "updated_at": 1751318825,
+  "prefer_browser_locale": true,
+  "time_zone": "America/Denver",
+  "locale": "en",
+  "available_locales": [
+    "en",
+    "da",
+    "de",
+    "ja",
+    "pl",
+    "pt-BR",
+    "sv"
+  ],
+  "name": "Altered Name",
+  "status_page_options": {
+    "id": "5d378b1b8fbb657e476be1e3",
+    "type": "status_page/options",
+    "email": "status@example.com",
+    "description": "**porbo don't go**",
+    "description_html": "<p><strong>porbo don’t go</strong></p>\n",
+    "state_bar_time_mode": "last_job_run",
+    "components_create_default_opt_in_notifiables": true,
+    "resolved_issue_burst_span": 86400,
+    "upcoming_issue_burst_span": 604800,
+    "issue_burst_collapse_component_minimum": 3,
+    "issue_notice_component_minimum": 3,
+    "display_percent_uptime_global": true,
+    "display_percent_uptime_component": true,
+    "display_history_timeline_global": false,
+    "display_history_timeline_component": false,
+    "notifications_degraded_timeout": null,
+    "notifications_restored_timeout": 550,
+    "notifiers_create_default_listens_to": [
+      "restored",
+      "degraded",
+      "issue_upcoming",
+      "issue_created",
+      "issue_resolved",
+      "issue_cancelled",
+      "issue_started",
+      "issue_ended",
+      "issue_reopened",
+      "notifier_tested"
+    ],
+    "notifiers_create_default_listens_to_level": "normal",
+    "notifiers_create_default_notification_exclusions": [
+      "5c993c4c8fbb652a1e53f19e",
+      "5c993c478fbb652a1e53f196",
+      "5c993c358fbb652a1e53f18e",
+      "5c993c2a8fbb652a1e53f186",
+      "5c993c298fbb652a1e53f17e",
+      "5c993c248fbb652a1e53f176",
+      "5c993c208fbb652a1e53f16e",
+      "5c993c178fbb652a1e53f166",
+      "5c993c168fbb652a1e53f15e",
+      "5c993c0d8fbb652a1e53f152",
+      "5c9588038fbb657c95d929e9",
+      "5c9583858fbb6575d664cf96",
+      "6091ee508fbb653b2287025e",
+      "5c993b278fbb652a1e53f0ae",
+      "5c993b1f8fbb652a1e53f09c",
+      "5ad566898fbb654577715322"
+    ]
+  },
+  "logo": {
+    "id": "5aff6a028fbb657a4e831bc6",
+    "type": "branding_asset/logo",
+    "created_at": 1526688258,
+    "updated_at": 1526689616,
+    "_links": {
+      "self": {
+        "href": "https://dashboard.status.example.com/api/v1/context/assets/logo"
+      },
+      "asset": {
+        "href": "/uploads/porbo-labs-4b97ea5f-0c3f-4bef-947a-4737e1bad1b5.png"
+      }
+    },
+    "height": 152,
+    "width": 152
+  },
+  "favicon": {
+    "id": "5d4346448fbb653d10da90ca",
+    "type": "branding_asset/favicon",
+    "created_at": 1564689988,
+    "updated_at": 1702941239,
+    "_links": {
+      "self": {
+        "href": "https://dashboard.status.example.com/api/v1/context/assets/favicon"
+      },
+      "asset": {
+        "href": "/uploads/favicon-5ad4fcb08fbb650f596df4a4-0e54de41-3054-4fed-be52-ad30369b317e.png"
+      }
+    }
+  },
+  "square_logo": {
+    "id": "5d4327028fbb653d10da90c3",
+    "type": "branding_asset/square_logo",
+    "created_at": 1564681986,
+    "updated_at": 1702945439,
+    "_links": {
+      "self": {
+        "href": "https://dashboard.status.example.com/api/v1/context/assets/square_logo"
+      },
+      "asset": {
+        "href": "/uploads/square-5ad4fcb08fbb650f596df4a4-ef4be795-14fd-4f31-b7eb-f04bcc9847b5.png"
+      }
+    }
+  },
+  "monochrome_badge": {
+    "id": "6580e2a48fbb65a58b1a8019",
+    "type": "branding_asset/monochrome_badge",
+    "created_at": 1702945446,
+    "updated_at": 1702945446,
+    "_links": {
+      "self": {
+        "href": "https://dashboard.status.example.com/api/v1/context/assets/monochrome_badge"
+      },
+      "asset": {
+        "href": "/uploads/monochrome-5ad4fcb08fbb650f596df4a4-a491630c-e965-42b0-8315-e373fac1e02f.png"
+      },
+      "gray_to_alpha": {
+        "href": "/uploads/preview_gray_to_alpha_monochrome-5ad4fcb08fbb650f596df4a4-a491630c-e965-42b0-8315-e373fac1e02f.png"
+      },
+      "gray_to_alpha_negated": {
+        "href": "/uploads/negated_preview_gray_to_alpha_monochrome-5ad4fcb08fbb650f596df4a4-a491630c-e965-42b0-8315-e373fac1e02f.png"
+      },
+      "gray_and_alpha": {
+        "href": "/uploads/preview_gray_and_alpha_monochrome-5ad4fcb08fbb650f596df4a4-a491630c-e965-42b0-8315-e373fac1e02f.png"
+      },
+      "gray_and_alpha_negated": {
+        "href": "/uploads/negated_preview_gray_and_alpha_monochrome-5ad4fcb08fbb650f596df4a4-a491630c-e965-42b0-8315-e373fac1e02f.png"
+      }
+    },
+    "version": "gray_to_alpha"
+  },
+  "_links": {
+    "self": {
+      "href": "https://dashboard.status.example.com/api/v1/status_pages/5ad4fcb08fbb650f596df4a4"
+    },
+    "self-view": {
+      "href": "https://status.example.com"
+    },
+    "subdomain": {
+      "href": "https://status.example.com"
+    }
+  },
+  "subdomain": "example",
+  "custom_domain": null,
+  "website": "https://example.com"
+}

@@ -1,0 +1,16 @@
+id: |
+  The ObjectId of this PreprocessedField.
+raw: |
+  The raw content for this field, before it is further transformed for staging
+  or publishing.
+staging: |
+  Staging content for this field, which is only reflected in the "staging" mode
+  for the associated context. Content here is not visible to visitors of the
+  status page.
+published: |
+  Published content for this field, which is reflected on your status page, and
+  visible to any visitors.
+publish: |
+  When true, sets content in `raw` to `published` (after transforming the content
+  according to the configured preprocessor) for publishing to your status page, so
+  that the content becomes visible to your visitors.

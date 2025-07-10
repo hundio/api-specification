@@ -1,0 +1,31 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  preproc: /libraries/preprocessed_field.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/design_module.yml
+displayName: StatusPage DesignModule
+description: |
+  An object representing a module of JavaScript code that can be used in
+  conjunction with a Context's Design object. Each DesignModule can be scoped
+  either globally, or to a specific set of StatusPage contexts.
+
+  A DesignModule's code can be accessed from a special asset URL from any context
+  domain, provided that the module is scoped for that Context. This URL may be
+  referenced as a dependency of another DesignModule's code, or directly as a
+  `<script>` tag, via one of the HTML fields of the Design object.
+type: [core.TypedObject, core.HAL/Linkable]
+properties:
+  id: core.ObjectId
+  type:
+    enum: [design_module]
+  slug: core.DESIGN_MODULE_SLUG
+  scope: core.DESIGN_MODULE_SCOPE
+  code: preproc.PreprocessedField
+  _links?:
+    properties:
+      self: core.HAL/Link
+      code: core.HAL/Link

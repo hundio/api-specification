@@ -232,13 +232,37 @@ function isolateCommonProperties(_resolved) {
   })
 }
 
+function expandBadges(resolved, badges) {
+  if (!badges) return
+
+  const badgeDefinitions = util.findCustomDomainProperty(resolved.encodes, "core.badges")?.extension?.members
+
+  if (!badgeDefinitions) return
+
+  const expanded = new amf.ArrayNode()
+
+  badges.extension.members.forEach(ref => {
+    const name = ref.value.value(),
+          defn = badgeDefinitions.find(m => m.properties.name.value.value() === name)
+
+    expanded.addMember(defn)
+  })
+
+  badges.withExtension(expanded)
+
+  return badges
+}
+
 function copyResourceTagsToMethods(resolved) {
   resolved.encodes.endPoints.forEach((endpoint) => {
-    var tags = endpoint.customDomainProperties.find((prop) => prop.name.value() == "core.tags")
-    if (!tags) return
+    const tags = util.findCustomDomainProperty(endpoint, "core.tags"),
+          badges = expandBadges(resolved, util.findCustomDomainProperty(endpoint, "core.badges"))
 
-    endpoint.operations
-      .forEach((operation) => operation.withCustomDomainProperties([tags].concat(operation.customDomainProperties)))
+    if (!tags && !badges) return
+
+    endpoint.operations.forEach((operation) =>
+      operation.withCustomDomainProperties([tags, badges].filter(p => p).concat(operation.customDomainProperties))
+    )
   })
 }
 
@@ -300,25 +324,29 @@ function mergeResourceSpecBindIdsToResponses(resolved) {
   })
 }
 
+function maybeMergeResourceAnnotationToResponse(response, annotation, resourceAnnotation) {
+  const responseAnnotation = util.findCustomDomainProperty(response, annotation)
+
+  if (!responseAnnotation && resourceAnnotation) {
+    response.withCustomDomainProperties([resourceAnnotation].concat(response.customDomainProperties))
+  }
+}
+
 function mergeResourceSpecFactoryAnnotationsToResponses(resolved) {
   resolved.encodes.endPoints.forEach((endPoint) => {
     var factoryStrategy = util.findCustomDomainProperty(endPoint, "specs.factoryStrategy"),
-        factoryName = util.findCustomDomainProperty(endPoint, "specs.factoryName")
+        factoryName = util.findCustomDomainProperty(endPoint, "specs.factoryName"),
+        contextualRequestBodies = util.findCustomDomainProperty(endPoint, "specs.contextualRequestBodies"),
+        baseContext = util.findCustomDomainProperty(endPoint, "specs.baseContext")
 
-    if (!factoryStrategy && !factoryName) return
+    if (!factoryStrategy && !factoryName && !contextualRequestBodies && !baseContext) return
 
     endPoint.operations.forEach((operation) => {
       operation.responses.forEach((response) => {
-        let rStrategy = util.findCustomDomainProperty(response, "specs.factoryStrategy"),
-            rName = util.findCustomDomainProperty(response, "specs.factoryName")
-
-        if (!rStrategy && factoryStrategy) {
-          response.withCustomDomainProperties([factoryStrategy].concat(response.customDomainProperties))
-        }
-
-        if (!rName && factoryName) {
-          response.withCustomDomainProperties([factoryName].concat(response.customDomainProperties))
-        }
+        maybeMergeResourceAnnotationToResponse(response, "specs.factoryStrategy", factoryStrategy)
+        maybeMergeResourceAnnotationToResponse(response, "specs.factoryName", factoryName)
+        maybeMergeResourceAnnotationToResponse(response, "specs.contextualRequestBodies", contextualRequestBodies)
+        maybeMergeResourceAnnotationToResponse(response, "specs.baseContext", baseContext)
       })
     })
   })
@@ -376,6 +404,29 @@ function moveFieldDescriptionsToProperties(resolved) {
     })
 }
 
+function applyDelegableFieldFlags(_resolved) {
+  Object.values(hoistedShapes).forEach(shape => {
+    const delegableFields = util.findCustomDomainProperty(shape, "core.delegableFields")
+
+    if (delegableFields) {
+      delegableFields.extension.members.forEach(field => {
+        const fieldName = field.value.value(),
+              property = shape.properties.find(p => p.name == fieldName)
+
+        const flag = new amf.DomainExtension()
+        flag.withName("core.delegable")
+        flag.withExtension(new amf.ScalarNode("", "http://www.w3.org/2001/XMLSchema#nil"))
+
+        property.range.withCustomDomainProperties([flag])
+      })
+
+      shape.withCustomDomainProperties(shape.customDomainProperties
+        .filter((prop) => prop.name.value() !== "core.delegableFields")
+      )
+    }
+  })
+}
+
 function copyObjectDescriptionsToTags(resolved) {
   const tags = util.findCustomDomainProperty(resolved.encodes, "core.tags")
   if (!tags) return
@@ -391,13 +442,36 @@ function copyObjectDescriptionsToTags(resolved) {
   })
 }
 
-exports.postProcess = (resolved) => {
+function extendAnnotation(name, resolved, original) {
+  debugger
+  const ext = util.findCustomDomainProperty(resolved.encodes, name),
+        orig = util.findCustomDomainProperty(original.encodes, name),
+        extension = new amf.ArrayNode()
+
+  orig.extension.members.forEach(m => extension.addMember(m))
+  ext.extension.members.forEach(m => extension.addMember(m))
+
+  ext.withExtension(extension)
+}
+
+function extendTagAnnotations(resolved, parsed) {
+  if (!parsed) return
+
+  const original = parsed.references().find(r => r.encodes?.id?.endsWith("/web-api"))
+
+  extendAnnotation("core.tags", resolved, original)
+  extendAnnotation("core.tagGroups", resolved, original)
+}
+
+exports.postProcess = (resolved, parsed) => {
+  extendTagAnnotations(resolved, parsed)
   hoistPayloadExamples(resolved)
   hoistCommonTypes(resolved)
   isolateCommonProperties(resolved)
   hoistDiscriminatorJunctions(resolved)
   copyResourceTagsToMethods(resolved)
   moveFieldDescriptionsToProperties(resolved)
+  applyDelegableFieldFlags(resolved)
   mergeResourceSpecBindIdsToResponses(resolved)
   mergeResourceSpecFactoryAnnotationsToResponses(resolved)
   copyObjectDescriptionsToTags(resolved)

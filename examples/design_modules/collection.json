@@ -1,0 +1,102 @@
+{
+  "type": "paged_array",
+  "total_count": 4,
+  "data": [
+    {
+      "id": "67f744e68fbb65217099bdc9",
+      "type": "design_module",
+      "slug": "my-module",
+      "scope": "global",
+      "code": {
+        "id": "67f744e68fbb65217099bdc8",
+        "type": "preprocessed_field",
+        "raw": "export function lmao() {\n  return \"wut\"\n}\n",
+        "staging": "export function lmao() {\n  return \"wut\"\n}\n",
+        "published": "export function lmao(){return\"wut\"}"
+      },
+      "_links": {
+        "self": {
+          "href": "https://status.example.com/api/v1/design_modules/67f744e68fbb65217099bdc9"
+        },
+        "code": {
+          "href": "/modules/my-module"
+        }
+      }
+    },
+    {
+      "id": "67f708b58fbb65217099bdc7",
+      "type": "design_module",
+      "slug": "test2",
+      "scope": "global",
+      "code": {
+        "id": "67f708b58fbb65217099bdc6",
+        "type": "preprocessed_field",
+        "raw": "export function goodbye() { \n  console.log(\"goodbye!\")\n}",
+        "staging": "export function goodbye() { \n  console.log(\"goodbye!\")\n}",
+        "published": "export function goodbye(){console.log(\"goodbye!\")}"
+      },
+      "_links": {
+        "self": {
+          "href": "https://status.example.com/api/v1/design_modules/67f708b58fbb65217099bdc7"
+        },
+        "code": {
+          "href": "/modules/test2"
+        }
+      }
+    },
+    {
+      "id": "67e36a868fbb65632da19a14",
+      "type": "design_module",
+      "slug": "test1",
+      "scope": "global",
+      "code": {
+        "id": "67e36a858fbb65632da19a13",
+        "type": "preprocessed_field",
+        "raw": "import { hello } from '/modules/test0'\nimport { goodbye } from \"/modules/test2\"\n\nconsole.log(\"hello from test1\")\n\nhello()\ngoodbye()\n",
+        "staging": "import { hello } from '/modules/test0'\nimport { goodbye } from \"/modules/test2\"\n\nconsole.log(\"hello from test1\")\n\nhello()\ngoodbye()\n",
+        "published": "import{hello}from\"/modules/test0\";import{goodbye}from\"/modules/test2\";console.log(\"hello from test1\"),hello(),goodbye();"
+      },
+      "_links": {
+        "self": {
+          "href": "https://status.example.com/api/v1/design_modules/67e36a868fbb65632da19a14"
+        },
+        "code": {
+          "href": "/modules/test1"
+        }
+      }
+    },
+    {
+      "id": "67e3689a8fbb654752db35d8",
+      "type": "design_module",
+      "slug": "test0",
+      "scope": "global",
+      "code": {
+        "id": "67e3689a8fbb654752db35d7",
+        "type": "preprocessed_field",
+        "raw": "export function hello() { console.log('hello world') }",
+        "staging": "export function hello() { console.log('hello world') }",
+        "published": "export function hello(){console.log(\"hello world\")}"
+      },
+      "_links": {
+        "self": {
+          "href": "https://status.example.com/api/v1/design_modules/67e3689a8fbb654752db35d8"
+        },
+        "code": {
+          "href": "/modules/test0"
+        }
+      }
+    }
+  ],
+  "has_more": false,
+  "_links": {
+    "self": {
+      "href": "https://status.example.com/api/v1/design_modules?limit=10"
+    },
+    "prev": {
+      "href": "https://status.example.com/api/v1/design_modules?ending_before=67f744e68fbb65217099bdc9&limit=10"
+    },
+    "beginning": {
+      "href": "https://status.example.com/api/v1/design_modules?limit=10"
+    }
+  }
+}

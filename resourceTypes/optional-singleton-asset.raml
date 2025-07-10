@@ -1,0 +1,37 @@
+#%RAML 1.0 ResourceType
+
+description: Singleton <<resourcePathName|!uppercamelcase>> file-based asset resource with Read/Create/Delete capabilities.
+type:
+  core.optional-singleton:
+    itemType: <<itemType>>
+    getResponseExample: <<getResponseExample>>
+    errorNotAuthorizedExample: <<errorNotAuthorizedExample>>
+    errorNotFoundExample: <<errorNotFoundExample>>
+    postParamsType:  brandable.BrandingAsset/Form/Create
+    postRequestExample: <<postRequestExample>>
+    postErrorExample: <<postErrorExample>>
+    postResponseExample: <<postResponseExample>>
+get:
+  responses:
+    200:
+      (specs.beforeHook): 'State::BrandingAsset::Operations::Create.(brandable: context.reload, type: :<<resourcePathName>>, params: { asset: AssetHelpers.image(:logo) })'
+    404:
+      (specs.beforeHook): 'State::BrandingAsset::Operations::Destroy.(brandable: context.reload, type: :<<resourcePathName>>)'
+post:
+  displayName: Upload a <<resourcePathName|!uppercamelcase>>
+  description: |
+    Upload a new <<resourcePathName|!uppercamelcase>>.
+  body:
+    image/png:
+    image/gif:
+    image/jpeg:
+    image/x-icon:
+  responses:
+    201:
+      (specs.requestBody): '{ asset: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAA3XAAAN1wFCKJt4AAAAB3RJTUUH4QYGEAUmCLsaMwAAAPhJREFUeNrt2bFNAzEYhuHPPmjZJwNQ0bARomMbpBSskFXYIbJNkyISHSI+xXre8gr/ukdnu7gyWh9Zp6+y1ZfrB6P11ySftxpYI4AAAQIUQIAAAQogQIAABRAgQIACCBAgQO0IuMffvqfZAx9uuHZJ8pHkNOlLr0m+VwJMklPZ6nHmC43WU7a6xBbe5YydiecSuTfA0foSM2aegb+212j9Pckhyfmfl3+8nLlvywJeOiR5toX/3vlO13aJAAQIUAABAgQogAABAhRAgAABAhRAgAABCiBAgAAFECBAgAIIECBAAQQIEKAAAgQIUAABAgQogAABAtR1P7p/H9/7hTS7AAAAAElFTkSuQmCC" }'
+delete:
+  responses:
+    204:
+      (specs.beforeHook): 'State::BrandingAsset::Operations::Create.(brandable: context.reload, type: :<<resourcePathName>>, params: { asset: AssetHelpers.image(:logo) })'
+    404:
+      (specs.beforeHook): 'State::BrandingAsset::Operations::Destroy.(brandable: context.reload, type: :<<resourcePathName>>)'

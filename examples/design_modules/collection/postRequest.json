@@ -1,0 +1,4 @@
+{
+  "code": { "raw": "console.log('hello!')" },
+  "slug": "simple-module"
+}

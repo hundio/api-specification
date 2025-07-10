@@ -1,0 +1,33 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines PreprocessedField type and forms.
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  explain: /libraries/explain.raml
+
+types:
+  PreprocessedField:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/preprocessed_field.yml
+    (core.delegableFields): [staging, published]
+    type: [core.TypedObject, explain.Explainable]
+    properties:
+      id: core.ObjectId
+      type:
+        enum: [preprocessed_field]
+      raw: core.maybe-string
+      staging: core.maybe-string
+      published: core.maybe-string
+
+  PreprocessedField/Form:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/preprocessed_field.yml
+    type: core.Form
+    properties:
+      raw?: core.maybe-string
+      publish?:
+        type: boolean
+        default: false

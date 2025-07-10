@@ -1,0 +1,31 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/status_page/options.yml
+displayName: StatusPage
+description: |
+  StatusPage Options create form.
+type: core.Form
+properties:
+  email?: string
+  description?: maybe-i18n-string
+  description_html?: i18n-string
+  state_bar_time_mode?: core.STATUS_PAGE_OPTIONS_STATE_BAR_TIME_MODE
+  components_create_default_opt_in_notifiables?: boolean
+  resolved_issue_burst_span?: core.nonnegative-integer
+  upcoming_issue_burst_span?: core.nonnegative-integer
+  issue_burst_collapse_component_minimum?: core.nonnegative-integer
+  issue_notice_component_minimum?: core.nonnegative-integer
+  display_percent_uptime_global?: boolean
+  display_percent_uptime_component?: boolean
+  display_history_timeline_global?: boolean
+  display_history_timeline_component?: boolean
+  notifications_degraded_timeout?: core.nonnegative-integer
+  notifications_restored_timeout?: core.nonnegative-integer
+  notifiers_create_default_listens_to?: core.NotificationEvents
+  notifiers_create_default_listens_to_level?: core.NOTIFICATION_LISTEN_LEVEL
+  notifiers_create_default_notification_exclusions?: core.ObjectId[]

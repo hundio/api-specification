@@ -1,0 +1,38 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  brandable: /libraries/brandable.raml
+  domainable: /libraries/domainable.raml
+  localeable: /libraries/localeable.raml
+  options: /libraries/status_page/options.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/client.yml
+displayName: Client
+description: |
+  An object representing your entire Hund account. Client objects have many of
+  the same properties and subresources as StatusPages, and so, StatusPages can
+  delegate many of their properties to the Client when they do not set their own
+  value.
+type: [core.TypedObject, core.Timestamps, localeable.Localeable, domainable.Domainable, brandable.Brandable, core.HAL/Linkable]
+properties:
+  id: core.ObjectId
+  type:
+    enum: [client]
+  name: string
+  website: core.maybe-string
+  status_page_options: options.StatusPage/Options
+  invitations_default_roles: core.ObjectId[]
+  users_create_redirection_location: core.maybe-string
+  user_notification_mailer_expands_context: boolean
+  users_create_default_listens_to: core.NotificationEvents
+  users_create_default_listens_to_level: core.NOTIFICATION_LISTEN_LEVEL
+  users_create_default_notification_exclusions: core.ObjectId[]
+  _links?:
+    properties:
+      self: core.HAL/Link
+      self-view: core.HAL/Link
+      subdomain: core.HAL/Link
+      custom_domain?: core.HAL/Link

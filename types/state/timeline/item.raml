@@ -43,6 +43,9 @@ properties:
   outage_durations: core.TIMELINE_OUTAGE_DURATIONS
   excluded: boolean
   effective: boolean
+  features: core.TIMELINE_FEATURE[]
+  icon: core.SEMANTIC_ICON | nil
+  color: core.hex-color | nil
   _links?:
     properties:
       self: core.HAL/Link

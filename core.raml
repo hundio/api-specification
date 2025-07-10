@@ -1428,6 +1428,28 @@ securitySchemes:
           Return the Timeline for the given Component. This field is ignored if
           `components[]` is supplied.
         type: core.ObjectId
+      began_at.before?:
+        description: |
+          Return TimelineItems that began *at or before* the given UNIX timestamp.
+        type: core.timestamp
+      began_at.after?:
+        description: |
+          Return TimelineItems that began *at or after* the given UNIX timestamp.
+        type: core.timestamp
+      ended_at.before?:
+        description: |
+          Return TimelineItems that ended *at or before* the given UNIX timestamp.
+        type: core.timestamp
+      ended_at.after?:
+        description: |
+          Return TimelineItems that ended *at or after* the given UNIX timestamp.
+        type: core.timestamp
+      features[]?:
+        description: |
+          Return only TimelineItems that contain *all* of the given "features."
+          A feature could be an Issue, Issue specialization (maintenance/informational),
+          as well as particular states or Semantic slugs.
+        type: core.TIMELINE_FEATURE[]
       excluded?:
         description: |
           When true, returns TimelineItems for which `excluded` is true, in addition to

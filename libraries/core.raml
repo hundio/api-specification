@@ -197,6 +197,13 @@ types:
     type: object
     properties:
       /^[a-fA-F0-9]{24}$/: nonnegative-integer
+  TIMELINE_FEATURE:
+    (prelude.common):
+    type: slug | TIMELINE_BUILTIN_FEATURE
+  TIMELINE_BUILTIN_FEATURE:
+    (prelude.common):
+    type: string
+    enum: [issue, maintenance, informational, scheduled, state_override, semantic_override, status, semantic, degraded, outage, pending]
 
   PERMISSION_LEVEL:
     (prelude.common):

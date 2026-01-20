@@ -12,8 +12,19 @@ name: |
   The name of this Group.
 collapsed: |
   Whether or not this group is displayed collapsed by default on the status page.
+unnested: |
+  Whether to display this Group's contents as top-level. Useful when some Components
+  should appear as independent top-level entries on your status page, without
+  appearing to belong to a Group. The contents of this Group will still be ordered
+  on your status page, according to the `position`.
 position: |
   An integer representing the position of this Group. Groups are displayed on
   the status page in ascending order according to this value.
 components: |
   A PagedArray of the Components contained within this Group.
+groups: |
+  A PagedArray of the EmbeddedGroups within this Group.
+status: |
+  The current status of this Group, as it is reflected on the status page.
+  This status is a composition of the statuses of the `groups` and `components`
+  of this Group.

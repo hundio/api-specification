@@ -1,0 +1,28 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines Group type and forms.
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+types:
+  Base: !include /types/state/group/embedded.raml
+
+  Group/Embedded:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/group.yml
+    type: Base
+    properties:
+      groups: core.ObjectId[] | EmbeddedGroupPagedArray
+
+  Group/Embedded/Form/Create: !include /types/state/group/embedded/form/create.raml
+  Group/Embedded/Form/Update: !include /types/state/group/embedded/form/update.raml
+
+  EmbeddedGroupPagedArray:
+    (prelude.common):
+    type: core.PagedArray
+    properties:
+      data:
+        items: Group/Embedded

@@ -1,0 +1,19 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines ComponentGraphable mixin.
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  status: /libraries/status.raml
+
+types:
+  ComponentGraphable:
+    type: core.Describable
+    additionalProperties: false
+    properties:
+      name: core.i18n-string
+      collapsed: boolean
+      components: core.PagedArray | core.ObjectId[]
+      status: status.Status/Simple | nil

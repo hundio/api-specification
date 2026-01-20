@@ -1,0 +1,17 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/group.yml
+displayName: EmbeddedGroup
+description: |
+  EmbeddedGroup update form.
+type: core.Form
+properties:
+  name?: core.i18n-string
+  description?: core.maybe-i18n-string
+  collapsed?: boolean
+  group?: core.ObjectId

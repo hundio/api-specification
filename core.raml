@@ -18,6 +18,7 @@ uses:
   core: /libraries/core.raml
   specs: /libraries/specs.raml
   group: /libraries/group.raml
+  group-embedded: /libraries/group/embedded.raml
   component: /libraries/component.raml
   component-expansionary: /libraries/component/expansionary.raml
   event: /libraries/event.raml
@@ -178,9 +179,29 @@ securitySchemes:
       errorNotAuthorizedExample: !include /examples/components/error/notAuthorized.json
   get:
     queryParameters:
+      component?:
+        description: |
+          Return the Component dependencies for the provided Component ObjectId.
+
+          Pass the `recursive=true` parameter to return all recursive dependencies for
+          the given Component.
+        type: core.ObjectId
+      recursive?:
+        description: |
+          When true, recursively returns all dependencies for the given ObjectId.
+
+          **Note:** This parameter only affects the `group` and `component` parameters.
+          See their respective descriptions for more information on how this
+          parameter behaves.
+        type: boolean
+        default: false
       group?:
         description: |
           Return the Components for the provided Group ObjectId.
+
+          Pass the `recursive=true` parameter to return all Components within any
+          EmbeddedGroups within the given Group, as well as all dependencies of any
+          Components.
         type: core.ObjectId
       issue?:
         description: |
@@ -219,6 +240,44 @@ securitySchemes:
         400:
           (specs.requestBody): '{ "name": "" }'
     delete:
+    /reorder:
+      (core.tags): [component]
+      type:
+        core.action:
+          displayName: Reorder a Component's Dependency Components
+          description: |
+            Reorder the dependency components of the given component by listing
+            the complete new ordering of component ObjectIds. The listings must
+            not remove nor add members.
+          idPrefix: component
+          itemType: component.Component
+          paramsType: component.Component/Form/Reorder
+          successDescription: |
+            Successfully reordered component dependencies.
+          notFoundDescription: |
+            Component not found.
+          requestExample: !include /examples/components/collection-item/reorder/putRequest.json
+          responseExample: !include /examples/components/collection-item/reorder/putResponse.json
+          errorNotFoundExample: !include /examples/components/error/notFound.json
+          errorNotAuthorizedExample: !include /examples/components/error/notAuthorized.json
+      put:
+        is:
+        - core.bad-request-failable:
+            description: |
+              Incomplete listing of component dependencies given.
+            errorBadRequestExample: !include /examples/components/error/reorderValidation.json
+        responses:
+          200:
+            (specs.bindIds):
+              component: auto:nonempty
+            (specs.requestBody): '{ components: State::Component.find(component_id).component_ids.map(&:to_s).shuffle }'
+          400:
+            (specs.bindIds):
+              component: auto:nonempty
+            (specs.requestBody): '{ components: ["5e16ee938fbb652ab878cacc", "5e16ee938fbb652ab878caee"] }'
+          403:
+            description: |
+              Not authorized to write Components.
 
 /watchdogs:
   (core.tags): [watchdog]
@@ -549,7 +608,7 @@ securitySchemes:
   type:
     core.collection:
       itemType: group.Group
-      postParamsType: group.Group/Form/Create
+      postParamsType: group.Group/Form/Create | group-embedded.Group/Embedded/Form/Create
       getResponseExample: !include /examples/groups/collection.json
       postRequestExample: !include /examples/groups/collection/postRequest.json
       postResponseExample: !include /examples/groups/collection/postResponse.json
@@ -560,8 +619,8 @@ securitySchemes:
     type:
       core.collection-item:
         idPrefix: group
-        itemType: group.Group
-        putParamsType: group.Group/Form/Update
+        itemType: group.Group | group-embedded.Group/Embedded
+        putParamsType: group.Group/Form/Update | group-embedded.Group/Embedded/Form/Update
         getResponseExample: !include /examples/groups/collection-item.json
         putRequestExample: !include /examples/groups/collection-item/putRequest.json
         putResponseExample: !include /examples/groups/collection-item/putResponse.json
@@ -586,16 +645,16 @@ securitySchemes:
       (core.tags): [group]
       type:
         core.action:
-          displayName: Reorder a Group's Components
+          displayName: Reorder a Group's Components/EmbeddedGroups
           description: |
-            Reorder the components of the given group by listing the complete
-            new ordering of component ObjectIds. The listing must not remove nor
-            add components.
+            Reorder the components or embedded groups of the given group by
+            listing the complete new ordering of component/group ObjectIds.
+            The listings must not remove nor add members.
           idPrefix: group
-          itemType: group.Group
-          paramsType: core.ObjectId[]
+          itemType: group.Group | group-embedded.Group/Embedded
+          paramsType: group.Group/Form/Reorder
           successDescription: |
-            Successfully reordered group components.
+            Successfully reordered group members.
           notFoundDescription: |
             Group not found.
           requestExample: !include /examples/groups/collection-item/reorder/putRequest.json
@@ -607,16 +666,16 @@ securitySchemes:
         - core.bad-request-failable:
             description: |
               Incomplete listing of group components given.
-            errorBadRequestExample: !include /examples/groups/error/incompleteComponentListing.json
+            errorBadRequestExample: !include /examples/groups/error/reorderValidation.json
         responses:
           200:
             (specs.bindIds):
               group: auto:nonempty
-            (specs.requestBody): 'State::Group.find(group_id).component_ids.map(&:to_s).shuffle'
+            (specs.requestBody): '{ components: State::Group.find(group_id).component_ids.map(&:to_s).shuffle }'
           400:
             (specs.bindIds):
               group: auto:nonempty
-            (specs.requestBody): '["5e16ee938fbb652ab878cacc", "5e16ee938fbb652ab878caee"]'
+            (specs.requestBody): '{ components: ["5e16ee938fbb652ab878cacc", "5e16ee938fbb652ab878caee"] }'
           403:
             description: |
               Not authorized to write Groups.
@@ -1428,6 +1487,27 @@ securitySchemes:
           Return the Timeline for the given Component. This field is ignored if
           `components[]` is supplied.
         type: core.ObjectId
+      dependencies?:
+        description: |
+          When true, returns the Timeline for the given Component(s), as well as
+          their *direct* (i.e. first-order) dependencies.
+
+          **Note:** To recursively return dependencies of all dependencies, use
+          the `recursive` parameter instead.
+
+          **Note:** This parameter only affects the `component` and `components[]`
+          parameters.
+        type: boolean
+        default: false
+      recursive?:
+        description: |
+          When true, returns the Timeline for the given Group or Component(s),
+          including all recursive dependencies of any EmbeddedGroups or Components.
+
+          **Note:** This parameter only has an effect when `group`, `components[]`,
+          or `component` is given.
+        type: boolean
+        default: false
       began_at.before?:
         description: |
           Return TimelineItems that began *at or before* the given UNIX timestamp.

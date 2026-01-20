@@ -1,0 +1,19 @@
+{
+  "type": "api/error/validation_failed",
+  "logref": "0199a136-55e9-7a4d-81cb-23f25a8f6960",
+  "message": "Validation failed.",
+  "_embedded": {
+    "errors": [
+      {
+        "type": "api/error/validation_failed/embedded",
+        "path": "/components",
+        "message": "`components` is not a complete ordering of the original members of the list."
+      },
+      {
+        "type": "api/error/validation_failed/embedded",
+        "path": "/groups",
+        "message": "`groups` is not a complete ordering of the original members of the list."
+      }
+    ]
+  }
+}

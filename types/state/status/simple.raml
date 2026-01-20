@@ -1,0 +1,24 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  reason: /libraries/reason.raml
+  semantic: /libraries/semantic.raml
+  watchdog: /libraries/watchdog.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/status.yml
+displayName: Status
+description: |
+  An ad-hoc variant of Status, which encodes the essential qualities of any Status;
+  namely, the `state` and optional `semantic`. This object is typically used for
+  describing the current status of a graphable object (i.e. group, group/embedded, or component).
+type: [core.TypedObject]
+properties:
+  type:
+    enum: [status/simple]
+  state: core.integer-state-or-pending
+  semantic:
+    (core.expandable):
+    type: core.ObjectId | core.PSEUDO_SEMANTIC_SLUG | semantic.Semantic | nil

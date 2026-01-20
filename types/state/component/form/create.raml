@@ -19,5 +19,7 @@ properties:
   exclude_from_global_history?:
     type: boolean
     default: false
-  group: core.ObjectId
+  group?: core.ObjectId
+  components?: core.ObjectId[]
+  dependents?: core.ObjectId[]
   watchdog: watchdog.Watchdog/Form/Create

@@ -23,4 +23,23 @@ percent_uptime: |
 watchdog: |
   The Watchdog that supplies the current status and metrics for this Component.
 group: |
-  The Group that this Component belongs to.
+  The Group that this Component belongs to. This field may be null if the Component
+  belongs to multiple Groups, or is otherwise orphaned. This field is also null if
+  the Component is only a dependency of another Component.
+
+  **Note:** The `dependents` field is preferred for describing more complex
+  Group/Component relationships. This field is retained for its simpler behavior.
+
+  **Note:** This field is ignored if `dependents` is also given.
+status: |
+  The current status of this Component, as it is reflected on the status page.
+  This status is a composition of the statuses of `components`, `watchdog`, and
+  any standing Issue overrides on this Component.
+components: |
+  A PagedArray of the Components that are considered dependencies of this Component.
+  The listed components directly affect the `status` of this Component.
+dependents: |
+  An ObjectId array of Groups, EmbeddedGroups, or other Components that this
+  Component affects, and is embedded within. Changing this list of IDs will also
+  change the Groups, EmbeddedGroups, or Components that this Component will appear
+  within.

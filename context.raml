@@ -141,7 +141,7 @@ uses:
         responses:
           200:
             (specs.bindIds):
-              component: auto
+              component: auto:orphan
             (specs.beforeHook): |
               State::Context.with_context(@client) do
                 State::Group.find(group_id).set status_page_id: @primary_status_page.id
@@ -150,7 +150,7 @@ uses:
           400:
             (specs.bindIds):
               group: '#{State::Context.with_context(@primary_status_page) { op_create :group }.id}'
-              component: auto
+              component: auto:orphan
             (specs.beforeHook): |
               State::Group.unscoped.find(group_id).tap do |group|
                 group.add_to_set component_ids: BSON::ObjectId.from_string(component_id)
@@ -194,7 +194,7 @@ uses:
             (specs.baseContext): "@client"
             (specs.bindIds):
               group: '#{State::Context.with_context(@primary_status_page) { op_create :group }.id}'
-              component: auto
+              component: auto:orphan
             (specs.requestBody): '{ component: component_id }'
           403:
             description: |

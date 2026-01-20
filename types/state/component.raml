@@ -3,22 +3,23 @@
 uses:
   prelude: /libraries/prelude.raml
   core: /libraries/core.raml
+  component_graphable: /libraries/component_graphable.raml
 
 (prelude.common):
 (core.fieldDescriptions): !include /documentation/fieldDescriptions/component.yml
 displayName: Component
 description: |
   An object representing a specific part of a service, which is potentially subject to downtime.
-type: [core.TypedObject, core.Timestamps, core.Describable, core.HAL/Linkable]
+type: [core.TypedObject, core.Timestamps, component_graphable.ComponentGraphable, core.HAL/Linkable]
 properties:
   id: core.ObjectId
   type:
     enum: [component]
-  name: core.i18n-string
   exclude_from_global_uptime: boolean
   exclude_from_global_history: boolean
   last_event_at: core.maybe-timestamp
   percent_uptime: number
+  dependents: core.ObjectId[]
   _links?:
     properties:
       self: core.HAL/Link
@@ -29,3 +30,4 @@ properties:
       events:by-context: core.HAL/Link
       timeline: core.HAL/Link
       watchdog: core.HAL/Link
+      action:reorder: core.HAL/Link

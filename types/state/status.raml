@@ -33,7 +33,7 @@ properties:
   began_at: core.timestamp
   ended_at: core.timestamp?
   duration: core.nonnegative-integer
-  state: core.integer-state
+  state: core.integer-state-or-pending
   reasons: reason.Reasons?
   semantic:
     (core.expandable):

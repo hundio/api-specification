@@ -4,20 +4,22 @@ uses:
   prelude: /libraries/prelude.raml
   core: /libraries/core.raml
   component: /libraries/component.raml
+  embedded_group: /libraries/group/embedded.raml
+  component_graphable: /libraries/component_graphable.raml
 
 (prelude.common):
 (core.fieldDescriptions): !include /documentation/fieldDescriptions/group.yml
 displayName: Group
 description: |
   A logical grouping of Components.
-type: [core.TypedObject, core.Timestamps, core.Describable, core.HAL/Linkable]
+type: [core.TypedObject, core.Timestamps, component_graphable.ComponentGraphable, core.HAL/Linkable]
 properties:
   id: core.ObjectId
   type:
     enum: [group]
-  name: core.i18n-string
-  collapsed: boolean
   position: integer
+  unnested: boolean
+  groups: embedded_group.EmbeddedGroupPagedArray
   components: component.ComponentPagedArray | core.ObjectId[]
   _links?:
     properties:

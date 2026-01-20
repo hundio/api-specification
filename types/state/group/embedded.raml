@@ -1,0 +1,27 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  component: /libraries/component.raml
+  component_graphable: /libraries/component_graphable.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/group.yml
+displayName: EmbeddedGroup
+description: |
+  A logical grouping of Components, embedded into another Group or EmbeddedGroup
+type: [core.TypedObject, core.Timestamps, component_graphable.ComponentGraphable, core.HAL/Linkable]
+properties:
+  id: core.ObjectId
+  type:
+    enum: [group/embedded]
+  group: core.ObjectId
+  groups: core.ObjectId[] | core.PagedArray
+  components: component.ComponentPagedArray | core.ObjectId[]
+  _links?:
+    properties:
+      self: core.HAL/Link
+      components: core.HAL/Link
+      timeline: core.HAL/Link
+      action:reorder: core.HAL/Link

@@ -54,6 +54,10 @@ display_history_timeline_global: |
   status page.
 display_history_timeline_component: |
   When true, displays a component's historical timeline on component pages.
+display_modern_status_page_elements: |
+  When true, replaces several aspects of the status page with "modern" web components,
+  based on newer technology. This option is necessary when using particular features,
+  namely nested Groups and Components.
 notifications_degraded_timeout: |
   The number of seconds to wait before sending notifications for automated
   "Degraded" notifications.

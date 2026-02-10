@@ -12,6 +12,10 @@ type:
     postErrorExample: <<postErrorExample>>
     postResponseExample: <<postResponseExample>>
 get:
+  is:
+  - core.not-authorized-failable:
+      permissionLevel: read
+      errorNotAuthorizedExample: <<errorNotAuthorizedExample>>
   responses:
     200:
       (specs.beforeHook): 'State::BrandingAsset::Operations::Create.(brandable: context.reload, type: :<<resourcePathName>>, params: { asset: AssetHelpers.image(:logo) })'

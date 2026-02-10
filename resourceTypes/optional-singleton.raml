@@ -1,17 +1,11 @@
 #%RAML 1.0 ResourceType
 
 description: Singleton <<resourcePathName|!uppercamelcase>> resource with Read/Create/Delete capabilities.
-is:
-- core.not-authorized-failable:
-    permissionLevel: write
-    errorNotAuthorizedExample: <<errorNotAuthorizedExample>>
+
 get:
   is:
   - core.not-found-failable:
       errorNotFoundExample: <<errorNotFoundExample>>
-  - core.not-authorized-failable:
-      permissionLevel: read
-      errorNotAuthorizedExample: <<errorNotAuthorizedExample>>
   displayName: Retrieve a <<resourcePathName|!uppercamelcase>>
   description: |
     Retrieve the current <<resourcePathName|!uppercamelcase>>.
@@ -26,6 +20,9 @@ get:
           type: <<itemType>>
 post:
   is:
+  - core.not-authorized-failable:
+      permissionLevel: write
+      errorNotAuthorizedExample: <<errorNotAuthorizedExample>>
   - core.validation-failable:
       errorExample: <<postErrorExample>>
   displayName: Create a <<resourcePathName|!uppercamelcase>>
@@ -51,6 +48,9 @@ post:
         Failed to create a new <<resourcePathName|!uppercamelcase>>.
 delete:
   is:
+  - core.not-authorized-failable:
+      permissionLevel: write
+      errorNotAuthorizedExample: <<errorNotAuthorizedExample>>
   - core.not-found-failable:
       errorNotFoundExample: <<errorNotFoundExample>>
   displayName: Delete a <<resourcePathName|!uppercamelcase>>

@@ -18,6 +18,13 @@ exclude_from_global_history: |
 last_event_at: |
   A UNIX timestamp at which the last event for this Component occurred. This
   includes automated status changes, as well as issue creation and update.
+last_job_run_at: |
+  A UNIX timestamp at which the Watchdog of this Component last ran successfully,
+  regardless of whether the status actually changed at that time. This timestamp
+  can be used to ensure that a Component's status is being updated automatically.
+
+  This field is null when the Watchdog for this Component has not yet run for
+  the first time.
 percent_uptime: |
   The rolling 30-day percent uptime of this Component.
 watchdog: |

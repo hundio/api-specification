@@ -70,6 +70,23 @@ function isDiscriminatorJunction(shape) {
   return !!getDiscriminatorJunction(shape)
 }
 
+function commonDisplayName(sanitizedName, shape) {
+  const convention = util.findCustomDomainProperty(shape, "prelude.naming")?.extension?.value?.value(),
+        names = sanitizedName.split("::")
+
+  switch (convention) {
+    case "last":
+      return names.at(-1)
+    case "form":
+      return names.at(-2)
+    case "subform":
+      return names.at(-3)
+    default:
+    case "first":
+      return names[0]
+  }
+}
+
 const hoistedShapes = {}
 
 function hoistType(resolved, shape) {
@@ -105,7 +122,7 @@ function hoistType(resolved, shape) {
   // by ref
   outerRef.withAnd([ref])
   // do not show extraneous namespacing details in displayNames
-  outerRef.withDisplayName(sanitizedName.split("::")[0])
+  outerRef.withDisplayName(commonDisplayName(sanitizedName, shape))
   outerRef.withAnyOf?.([ref])
   outerRef.withDataType?.(shape.dataType.value())
 
@@ -443,7 +460,6 @@ function copyObjectDescriptionsToTags(resolved) {
 }
 
 function extendAnnotation(name, resolved, original) {
-  debugger
   const ext = util.findCustomDomainProperty(resolved.encodes, name),
         orig = util.findCustomDomainProperty(original.encodes, name),
         extension = new amf.ArrayNode()

@@ -45,6 +45,23 @@ annotationTypes:
       deduplicating type usage.
     type: nil
     allowedTargets: TypeDeclaration
+  naming:
+    description: |
+      Controls the naming convention used in displayNames when this type is `common`.
+
+      By default, `first` is used, and this annotation assumes that the type has
+      been given a namespaced name (i.e. `Type1/Concept/Type2/Form`), which is
+      split along `/` characters.
+
+      The supported options are as follows:
+        * `first`: use the first name (i.e. `Type1` as above)
+        * `last`: use the last name (i.e. `Form` as above)
+        * `form`: use the second-to-last name (i.e. `Type2` as above)
+        * `subform`: use the third-to-last name (i.e. `Concept` as above)
+    type: string
+    enum: [first, last, form, subform]
+    default: first
+    allowedTargets: TypeDeclaration
   discriminatorJunction:
     description: |
       Flag denoting that this type is the "junction" of a family of types joined

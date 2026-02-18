@@ -28,3 +28,5 @@ status: |
   The current status of this Group, as it is reflected on the status page.
   This status is a composition of the statuses of the `groups` and `components`
   of this Group.
+group: |
+  The ObjectId of the Group or EmbeddedGroup that embeds this EmbeddedGroup.

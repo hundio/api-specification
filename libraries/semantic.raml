@@ -3,7 +3,21 @@
 usage: |
   Defines Semantic type and forms.
 
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
 types:
   Semantic: !include /types/state/semantic.raml
   Semantic/Form/Create: !include /types/state/semantic/form/create.raml
   Semantic/Form/Update: !include /types/state/semantic/form/update.raml
+
+  SemanticOrId:
+    (prelude.common):
+    (core.expandable):
+    type: core.ObjectId | Semantic
+
+  SemanticOrPseudoOrId:
+    (prelude.common):
+    (core.expandable):
+    type: core.ObjectId | core.PSEUDO_SEMANTIC_SLUG | Semantic

@@ -3,6 +3,7 @@
 uses:
   prelude: /libraries/prelude.raml
   core: /libraries/core.raml
+  semantic: /libraries/semantic.raml
 
 (prelude.common):
 displayName: Manual
@@ -15,4 +16,4 @@ properties:
   state: core.integer-state-or-pending
   semantic:
     (core.expandable):
-    type: nil | core.ObjectId | semantic.Semantic
+    type: nil | semantic.SemanticOrId

@@ -23,7 +23,7 @@ properties:
     type: nil | core.integer-state
     default: null
   semantic_override?:
-    type: nil | core.slug | core.ObjectId
+    type: core.maybe-slug-or-id
     default: null
   priority?:
     type: core.ISSUE_PRIORITY

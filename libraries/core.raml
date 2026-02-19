@@ -376,6 +376,9 @@ types:
     (prelude.common):
     type: string
     pattern: ^(([a-z0-9][a-z0-9\-]*[a-z0-9])|[a-z0-9]+\.)*([a-z]+|xn\-\-[a-z0-9]+)\.?$
+  maybe-slug-or-id:
+    (prelude.common):
+    type: nil | slug | ObjectId
 
   json-object:
     (prelude.common):

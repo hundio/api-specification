@@ -614,6 +614,12 @@ securitySchemes:
       postResponseExample: !include /examples/groups/collection/postResponse.json
       postErrorExample: !include /examples/groups/error/validation.json
       errorNotAuthorizedExample: !include /examples/groups/error/notAuthorized.json
+  post:
+    responses:
+      201:
+        body:
+          application/hal+json:
+            type: group.Group | group-embedded.Group/Embedded
   /{group_id}:
     (core.tags): [group]
     type:

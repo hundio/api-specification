@@ -222,7 +222,7 @@ function hoistCommonTypes(resolved) {
 }
 
 function isolateCommonProperties(_resolved) {
-  const knownProperties = ["created_at", "updated_at"]
+  const knownProperties = ["created_at", "updated_at", "name", "description", "description_html", "status"]
 
   Object.entries(hoistedShapes).forEach(([_name, shape]) => {
     let props = shape.properties
@@ -237,6 +237,7 @@ function isolateCommonProperties(_resolved) {
       copiedRange.withDisplayName(prop.range.displayName.value())
       copiedRange.withDataType?.(prop.range.dataType.value())
       copiedRange.withFormat?.(prop.range.format.value())
+      copiedRange.withAnyOf?.(prop.range.anyOf)
 
       copied.withName(prop.name.value())
       copied.withRange(copiedRange)

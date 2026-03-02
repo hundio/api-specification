@@ -11,8 +11,15 @@ email: |
   conjunction with the "From" address set by the Notifier.
 state_bar_time_mode: |
   The display mode for this StatusPage's status bar "updated at" time, displayed
-  at the very top of the page. `last_component_event` is preferred when mostly
-  manual Components are displayed on the page.
+  at the very top of the page.
+
+  * `last_job_run`: The last time a Watchdog was run to check component status.
+  * `last_component_event`: The last time any event occurred for a Component. This
+  includes Issue events (regardless of status overrides), as well as status changes.
+  * `status_began_at`: The time at which the currently shown status began. For
+  example, if the current status is an Outage, this timestamp would show when the
+  Outage began, and would only update once the status has changed again (e.g.
+  Operational).
 components_create_default_opt_in_notifiables: |
   The default value for opting-in new notifiables upon component creation. This
   default can be overridden when individually creating components.

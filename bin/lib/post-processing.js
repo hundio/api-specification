@@ -236,7 +236,8 @@ function isolateCommonProperties(_resolved) {
       copiedRange.withAnd(prop.range.and)
       copiedRange.withDisplayName(prop.range.displayName.value())
       copiedRange.withDataType?.(prop.range.dataType.value())
-      copiedRange.withFormat?.(prop.range.format.value())
+      if (prop.name.value() === "created_at" || prop.name.value() === "updated_at")
+        copiedRange.withFormat?.(prop.range.format.value())
       copiedRange.withAnyOf?.(prop.range.anyOf)
 
       copied.withName(prop.name.value())

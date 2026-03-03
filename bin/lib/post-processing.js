@@ -229,7 +229,7 @@ function isolateCommonProperties(_resolved) {
     if (!props) return
 
     shape.properties.forEach((prop, i) => {
-      if (!knownProperties.includes(prop.name.value())) return
+      if (!knownProperties.includes(prop.name.value()) || !util.isLink(prop.range)) return
       let copied = prop.linkCopy(),
           copiedRange = prop.range.linkCopy()
 

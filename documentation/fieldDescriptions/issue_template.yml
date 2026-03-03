@@ -1,5 +1,9 @@
 id: |
   The ObjectId of the IssueTemplate.
+created_at: |
+  The UNIX timestamp at which this IssueTemplate was created.
+updated_at: |
+  The UNIX timestamp at which this IssueTemplate was last updated.
 name: |
   An internal name for identifying this IssueTemplate.
 kind: |

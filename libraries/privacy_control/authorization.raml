@@ -1,0 +1,44 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines PrivacyControl authorization-specific types
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+types:
+  PRIVACY_AUTHORIZATION_LEVEL:
+    (prelude.common):
+    type: string
+    enum: [public, ip, user]
+
+  ComponentAuthorizations:
+    (prelude.common):
+    type: object
+    properties:
+      /^[a-fA-F0-9]{24}$/: ComponentAuthorization
+
+  ComponentAuthorization:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/privacy_control/authorization.yml
+    type: object
+    additionalProperties: false
+    properties:
+      level: PRIVACY_AUTHORIZATION_LEVEL
+      roles: core.ObjectId[] | nil
+
+  ComponentAuthorizations/Form:
+    (prelude.common):
+    type: core.Form
+    properties:
+      /^[a-fA-F0-9]{24}$/: ComponentAuthorization/Form
+
+  ComponentAuthorization/Form:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/privacy_control/authorization.yml
+    type: core.Form
+    additionalProperties: false
+    properties:
+      level?: PRIVACY_AUTHORIZATION_LEVEL
+      roles?: core.ObjectId[]

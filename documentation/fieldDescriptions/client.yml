@@ -50,3 +50,5 @@ users_create_default_notification_exclusions: |
 website: |
   A URL that will be linked at the top of StatusPages inheriting this field.
   If a logo asset has been uploaded, then the logo itself will become the link.
+enabled_upgrades: |
+  A list of Upgrades that have been enabled on this Context.

@@ -11,6 +11,9 @@
     "de"
   ],
   "name": "Example Page",
+  "enabled_upgrades": [
+    "privacy_control"
+  ],
   "status_page_options": {
     "id": "5d5c6b1a8fbb657b390c5400",
     "type": "status_page/options",

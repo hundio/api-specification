@@ -1,0 +1,20 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+(prelude.common):
+(prelude.naming): form
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/client.yml
+displayName: StatusPage Singleton Update Form
+description: |
+  Form for updating Client-level fields for a singleton StatusPage.
+type: core.Form
+properties:
+  invitations_default_roles?: core.ObjectId[]
+  users_create_redirection_location?: core.maybe-string
+  user_notification_mailer_expands_context?: boolean
+  users_create_default_listens_to?: core.NotificationEvents
+  users_create_default_listens_to_level?: core.NOTIFICATION_LISTEN_LEVEL
+  users_create_default_notification_exclusions?: core.ObjectId[]

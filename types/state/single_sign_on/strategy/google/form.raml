@@ -1,0 +1,17 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+(prelude.common):
+(prelude.naming): form
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/single_sign_on/strategy/google.yml
+displayName: Google
+description: |
+  Google SSO strategy form.
+type: core.Form
+properties:
+  type:
+    enum: [google]
+  hosted_domains: core.domain[]

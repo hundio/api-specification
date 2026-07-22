@@ -1,0 +1,56 @@
+{
+  "id": "5ca2b8ff8fbb655d9e31356c",
+  "type": "upgrade/privacy_control",
+  "created_at": 1784660000,
+  "updated_at": 1784668534,
+  "component_authorizations": {
+    "5c993b798fbb652a1e53f13a": {
+      "level": "ip",
+      "roles": null
+    },
+    "60932fa68fbb65f1c3be61e3": {
+      "level": "user",
+      "roles": [
+        "5ec70d528fbb65909d39f41e"
+      ]
+    },
+    "5c993b3d8fbb652a1e53f0da": {
+      "level": "user",
+      "roles": [
+        "5ec70d528fbb65909d39f41e"
+      ]
+    },
+    "68a788f58fbb658aecda3980": {
+      "level": "public",
+      "roles": null
+    }
+  },
+  "default_component_authorization": {
+    "level": "user",
+    "roles": [
+      "5c92ac2a8fbb6548d52ada42",
+      "5c92ac2a8fbb6548d52ada43"
+    ]
+  },
+  "ip_whitelist": [
+    "::1",
+    "# comment",
+    "1.1.1.1"
+  ],
+  "public_access_disabled": false,
+  "external_authentication_allowed": true,
+  "subscription_ip_whitelist_inclusion_permanent": true,
+  "notification_bypass_tokens_enabled": true,
+  "notification_bypass_tokens_expiry": 172800,
+  "_links": {
+    "self": {
+      "href": "https://status.example.com/api/v1/context/upgrades/privacy_control"
+    },
+    "context": {
+      "href": "https://status.example.com/api/v1/context"
+    },
+    "simulate": {
+      "href": "https://status.example.com/api/v1/context/upgrades/privacy_control/simulate"
+    }
+  }
+}

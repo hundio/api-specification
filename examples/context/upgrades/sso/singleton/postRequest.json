@@ -1,0 +1,8 @@
+{
+  "strategy": {
+    "type": "saml",
+    "idp_sso_service_url": "https://sso.example.com/sso/0",
+    "idp_slo_service_url": "https://sso.example.com/slo/0",
+    "idp_cert": "<X.509 CERTIFICATE HERE>"
+  }
+}

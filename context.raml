@@ -12,6 +12,9 @@ uses:
   brandable: /libraries/brandable.raml
   domainable: /libraries/domainable.raml
   status_page: /libraries/status_page.raml
+  privacy_control: /libraries/privacy_control.raml
+  sso: /libraries/sso.raml
+  embed: /libraries/embed.raml
 
 (core.tags):
   - name: context
@@ -33,12 +36,20 @@ uses:
     x-displayName: Assets
   - name: status_page
     x-displayName: StatusPages
+  - name: privacy_control
+    x-displayName: Privacy Control
+  - name: single_sign_on
+    x-displayName: Single Sign-On
+  - name: embed
+    x-displayName: Embeddable Page
   - name: internal
     x-displayName: Internal Endpoints
 
 (core.tagGroups):
   - name: Context Management
     tags: [context, domain, design, asset]
+  - name: Context Upgrades
+    tags: [privacy_control, single_sign_on, embed]
   - name: Design Modules
     tags: [design_module]
   - name: Global Status Page Management
@@ -457,6 +468,8 @@ uses:
               State::BrandingAsset::Operations::Create.(brandable: context.reload, type: :monochrome_badge, params: { asset: AssetHelpers.image(:logo) })
             description: |
               Failed to update MonochromeBadge.
+          404:
+            (specs.beforeHook): 'State::BrandingAsset::Operations::Destroy.(brandable: context.reload, type: :monochrome_badge)'
       /generate:
         (core.tags): [asset]
         post:
@@ -486,6 +499,253 @@ uses:
             400:
               (specs.beforeHook): |
                 State::BrandingAsset::Operations::Destroy.(brandable: context.reload, type: :square_logo)
+  /upgrades:
+    /privacy_control:
+      (core.tags): [privacy_control]
+      type:
+        core.optional-singleton:
+          itemType: privacy_control.PrivacyControl
+          getResponseExample: !include /examples/context/upgrades/privacy_control/singleton.json
+          errorNotAuthorizedExample: !include /examples/context/upgrades/privacy_control/error/notAuthorized.json
+          errorNotFoundExample: !include /examples/context/upgrades/privacy_control/error/notFound.json
+          postParamsType: privacy_control.PrivacyControl/Form
+          postRequestExample: !include /examples/context/upgrades/privacy_control/singleton/postRequest.json
+          postErrorExample: !include /examples/context/upgrades/privacy_control/error/alreadyEnabled.json
+          postResponseExample: !include /examples/context/upgrades/privacy_control/singleton/postResponse.json
+          putParamsType: privacy_control.PrivacyControl/Form
+          putRequestExample: !include /examples/context/upgrades/privacy_control/singleton/putRequest.json
+          putResponseExample: !include /examples/context/upgrades/privacy_control/singleton/putResponse.json
+          putErrorExample: !include /examples/context/upgrades/privacy_control/error/validation.json
+      get:
+        displayName: Retrieve PrivacyControl Config
+        description: |
+          Retrieve the PrivacyControl configuration for the current Context.
+        responses:
+          200:
+            (specs.beforeHook): 'State::Upgrade::PrivacyControl::Operations::Create.(upgradable: context.reload, params: {})'
+          404:
+            (specs.beforeHook): 'State::Upgrade::PrivacyControl::Operations::Destroy.(upgradable: @client.reload)'
+      post:
+        displayName: Enable PrivacyControl
+        description: |
+          Enable PrivacyControl for the current Context.
+        responses:
+          201:
+            (specs.beforeHook): 'State::Upgrade::PrivacyControl::Operations::Destroy.(upgradable: @client.reload)'
+          400:
+            (specs.beforeHook): 'State::Upgrade::PrivacyControl::Operations::Create.(upgradable: context.reload, params: {})'
+      put:
+        displayName: Update PrivacyControl Config
+        description: |
+          Update the PrivacyControl configuration for the current Context.
+        responses:
+          200:
+            (specs.beforeHook): 'State::Upgrade::PrivacyControl::Operations::Create.(upgradable: context.reload, params: {})'
+            (specs.requestBody): "{ip_whitelist: ['10.0.0.1']}"
+          400:
+            (specs.beforeHook): 'State::Upgrade::PrivacyControl::Operations::Create.(upgradable: context.reload, params: {})'
+            (specs.requestBody): "{ip_whitelist: ['invalid']}"
+          404:
+            (specs.beforeHook): 'State::Upgrade::PrivacyControl::Operations::Destroy.(upgradable: @client.reload)'
+      delete:
+        displayName: Disable PrivacyControl
+        description: |
+          Disable PrivacyControl for the current Context. If the Context is a Client,
+          this will disable the Upgrade globally, across all the StatusPages of
+          your account.
+        responses:
+          204:
+            (specs.beforeHook): 'State::Upgrade::PrivacyControl::Operations::Create.(upgradable: context.reload, params: {})'
+          404:
+            (specs.beforeHook): 'State::Upgrade::PrivacyControl::Operations::Destroy.(upgradable: @client.reload)'
+      /simulate:
+        (core.tags): [privacy_control]
+        get:
+          is:
+          - core.not-found-failable:
+              errorNotFoundExample: !include /examples/context/upgrades/privacy_control/error/notFound.json
+          - core.not-authorized-failable:
+              permissionLevel: read
+              errorNotAuthorizedExample: !include /examples/context/upgrades/privacy_control/error/notAuthorized.json
+          displayName: Simulate a Privacy Context
+          description: |
+            Given an IP address and/or a User ID, simulates the list of unauthorized
+            Components (i.e. the "Privacy Context").
+
+            This call is useful for determining Component visibility for changes
+            to objects like Subscriptions, which can inherit the Privacy Context
+            of Users.
+          queryParameters:
+            subscription?:
+              description: |
+                An existing Subscription ID to simulate its current Privacy Context,
+                taking into account any assigned IP or User, according to the
+                Subscription's `authentication` field.
+
+                **Note:** This field is ignored if *any* other parameters are passed
+                for simulation.
+            ip?:
+              description: |
+                An IP address to simulate IP whitelist access. The IP whitelist
+                of the current Context will be used to determine Component visibility.
+
+                **Note:** This parameter is ignored when `consider_within_ip_whitelist`
+                is given.
+              type: string
+            consider_within_ip_whitelist?:
+              description: |
+                In lieu of `ip`, set this parameter to true to assume the simulated
+                Privacy Context is within the IP whitelist. If set to false, then
+                assumes that the simulated Privacy Context lies outside of the
+                whitelist.
+              type: boolean
+            user?:
+              description: |
+                A User ID to simulate authenticated Component access. The User's
+                Roles will also be considered for any Components that require
+                specific Roles.
+
+                **Note:** This parameter is ignored when `roles` is given.
+              type: core.ObjectId
+            roles[]?:
+              description: |
+                A list of Role IDs to simulate authenticated Component access.
+                These Roles will be considered for any Components that require
+                specific Roles.
+              type: core.ObjectId[]
+          responses:
+            200:
+              (specs.beforeHook): 'State::Upgrade::PrivacyControl::Operations::Create.(upgradable: context.reload, params: {})'
+              description: |
+                Successfully simulated Privacy Context.
+              body:
+                application/hal+json:
+                  examples:
+                    "GET /context/upgrades/privacy_control/simulate (200)": !include /examples/context/upgrades/privacy_control/singleton/simulate/getResponse.json
+                  type: privacy_control.UnauthorizedComponents
+            403:
+              description: |
+                Not authorized to read PrivacyControl.
+            404:
+              (specs.beforeHook): 'State::Upgrade::PrivacyControl::Operations::Destroy.(upgradable: @client.reload)'
+              description: |
+                PrivacyControl not found.
+    /sso:
+      (core.tags): [single_sign_on]
+      (core.badges): [Global]
+      type:
+        core.optional-singleton:
+          itemType: sso.SingleSignOn
+          getResponseExample: !include /examples/context/upgrades/sso/singleton.json
+          errorNotAuthorizedExample: !include /examples/context/upgrades/sso/error/notAuthorized.json
+          errorNotFoundExample: !include /examples/context/upgrades/sso/error/notFound.json
+          postParamsType: sso.SingleSignOn/Form
+          postRequestExample: !include /examples/context/upgrades/sso/singleton/postRequest.json
+          postErrorExample: !include /examples/context/upgrades/sso/error/alreadyEnabled.json
+          postResponseExample: !include /examples/context/upgrades/sso/singleton/postResponse.json
+          putParamsType: sso.SingleSignOn/Form
+          putRequestExample: !include /examples/context/upgrades/sso/singleton/putRequest.json
+          putResponseExample: !include /examples/context/upgrades/sso/singleton/putResponse.json
+          putErrorExample: !include /examples/context/upgrades/sso/error/validation.json
+      get:
+        displayName: Retrieve Single Sign-on Config
+        description: |
+          Retrieve the current SSO configuration.
+        responses:
+          200:
+            (specs.beforeHook): 'State::Upgrade::SSO::Operations::Create.(upgradable: @client.reload, params: {})'
+          404:
+            (specs.beforeHook): 'State::Upgrade::SSO::Operations::Destroy.(upgradable: @client.reload)'
+      post:
+        displayName: Enable Single Sign-on
+        description: |
+          Enable Single Sign-on for your entire Hund account.
+        responses:
+          201:
+            (specs.beforeHook): 'State::Upgrade::SSO::Operations::Destroy.(upgradable: @client.reload)'
+            (specs.requestBody): "{strategy: {type: 'saml', **attributes_for(:sso_saml_strategy)}}"
+          400:
+            (specs.beforeHook): 'State::Upgrade::SSO::Operations::Create.(upgradable: @client.reload, params: {})'
+      put:
+        displayName: Update Single Sign-on Config
+        description: |
+          Update the current SSO configuration.
+        responses:
+          200:
+            (specs.beforeHook): 'State::Upgrade::SSO::Operations::Create.(upgradable: @client.reload, params: {})'
+            (specs.requestBody): "{strategy: {type: 'google', hosted_domains: ['example.com']}}"
+          400:
+            (specs.beforeHook): 'State::Upgrade::SSO::Operations::Create.(upgradable: @client.reload, params: {})'
+            (specs.requestBody): "{strategy: {type: 'invalid'}}"
+          404:
+            (specs.beforeHook): 'State::Upgrade::SSO::Operations::Destroy.(upgradable: @client.reload)'
+      delete:
+        displayName: Disable Single Sign-on
+        description: |
+          Disable Single Sign-on for your entire Hund account.
+        responses:
+          204:
+            (specs.beforeHook): 'State::Upgrade::SSO::Operations::Create.(upgradable: @client.reload, params: {})'
+          404:
+            (specs.beforeHook): 'State::Upgrade::SSO::Operations::Destroy.(upgradable: @client.reload)'
+    /embed:
+      (core.tags): [embed]
+      type:
+        core.optional-singleton:
+          itemType: embed.Embed
+          getResponseExample: !include /examples/context/upgrades/embed/singleton.json
+          errorNotAuthorizedExample: !include /examples/context/upgrades/embed/error/notAuthorized.json
+          errorNotFoundExample: !include /examples/context/upgrades/embed/error/notFound.json
+          postParamsType: embed.Embed/Form
+          postRequestExample: !include /examples/context/upgrades/embed/singleton/postRequest.json
+          postErrorExample: !include /examples/context/upgrades/embed/error/alreadyEnabled.json
+          postResponseExample: !include /examples/context/upgrades/embed/singleton/postResponse.json
+          putParamsType: embed.Embed/Form
+          putRequestExample: !include /examples/context/upgrades/embed/singleton/putRequest.json
+          putResponseExample: !include /examples/context/upgrades/embed/singleton/putResponse.json
+          putErrorExample: !include /examples/context/upgrades/embed/error/validation.json
+      get:
+        displayName: Retrieve Embedding Config
+        description: |
+          Retrieve the current Embeddable Page configuration.
+        responses:
+          200:
+            (specs.beforeHook): 'State::Upgrade::Embed::Operations::Create.(upgradable: context.reload, params: {})'
+          404:
+            (specs.beforeHook): 'State::Upgrade::Embed::Operations::Destroy.(upgradable: context.reload)'
+      post:
+        displayName: Enable Embeddable Page
+        description: |
+          Enable Embeddable Page for the current StatusPage.
+        responses:
+          201:
+            (specs.beforeHook): 'State::Upgrade::Embed::Operations::Destroy.(upgradable: context.reload)'
+            (specs.requestBody): "{}"
+          400:
+            (specs.beforeHook): 'State::Upgrade::Embed::Operations::Create.(upgradable: context.reload, params: {})'
+            (specs.requestBody): '{allowed_host_sources: ["::invalid"]}'
+      put:
+        displayName: Update Embedding Config
+        description: |
+          Update the current Embeddable Page configuration.
+        responses:
+          200:
+            (specs.beforeHook): 'State::Upgrade::Embed::Operations::Create.(upgradable: context.reload, params: {})'
+            (specs.requestBody): '{allowed_host_sources: ["https://example.com"]}'
+          400:
+            (specs.beforeHook): 'State::Upgrade::Embed::Operations::Create.(upgradable: context.reload, params: {})'
+            (specs.requestBody): '{allowed_host_sources: ["::invalid"]}'
+          404:
+            (specs.beforeHook): 'State::Upgrade::Embed::Operations::Destroy.(upgradable: context.reload)'
+      delete:
+        displayName: Disable Embeddable Page
+        description: |
+          Disable Embeddable Page for the current StatusPage.
+        responses:
+          204:
+            (specs.beforeHook): 'State::Upgrade::Embed::Operations::Create.(upgradable: context.reload, params: {})'
+          404:
+            (specs.beforeHook): 'State::Upgrade::Embed::Operations::Destroy.(upgradable: context.reload)'
 
 /design_modules:
   (core.tags): [design_module]

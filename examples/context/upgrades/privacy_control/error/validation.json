@@ -1,0 +1,12 @@
+{
+  "type": "api/error/validation_failed",
+  "logref": "019f8c19-9b98-7dde-918e-4500549e5c6a",
+  "message": "Validation failed.",
+  "errors": [
+    {
+      "type": "api/error/validation_failed/embedded",
+      "path": "/component_authorizations/5c993b798fbb652a1e53f13a/level",
+      "message": "`level` is not included in the list"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "api/error/validation_failed",
+  "logref": "019f8c37-3f0c-7d17-82c9-70cafdcbc37d",
+  "message": "Validation failed.",
+  "errors": [
+    {
+      "type": "api/error/validation_failed/embedded",
+      "path": "/strategy",
+      "message": "`strategy` is invalid"
+    },
+    {
+      "type": "api/error/validation_failed/embedded",
+      "path": "/strategy/idp_sso_service_url",
+      "message": "`idp_sso_service_url` can't be blank"
+    },
+    {
+      "type": "api/error/validation_failed/embedded",
+      "path": "/strategy/idp_cert",
+      "message": "`idp_cert` can't be blank"
+    }
+  ]
+}

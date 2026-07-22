@@ -1,0 +1,17 @@
+{
+  "id": "6a61493e4b683cafebc6ef69",
+  "type": "upgrade/embed",
+  "created_at": 1784760638,
+  "updated_at": 1784760638,
+  "allowed_host_sources": [
+    "https://example.com"
+  ],
+  "_links": {
+    "self": {
+      "href": "https://status.example.com/api/v1/context/upgrades/embed"
+    },
+    "context": {
+      "href": "https://status.example.com/api/v1/context"
+    }
+  }
+}

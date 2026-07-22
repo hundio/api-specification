@@ -1,0 +1,5 @@
+id: |
+  The ObjectId of this Google strategy.
+hosted_domains: |
+  An array of Google hosted domains. Only Google users with email domains in this
+  list will be able to sign in.

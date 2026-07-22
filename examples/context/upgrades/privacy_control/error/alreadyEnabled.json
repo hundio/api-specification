@@ -1,0 +1,5 @@
+{
+  "type": "upgrade/error/already_enabled",
+  "logref": "019f8c0a-4518-7705-aa4a-aae4c2760402",
+  "message": "This Upgrade has already been enabled for this context."
+}

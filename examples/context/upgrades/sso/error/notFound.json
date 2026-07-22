@@ -1,0 +1,5 @@
+{
+  "type": "api/error/not_found",
+  "logref": "019f8c10-8a1a-7491-9295-946b3300505d",
+  "message": "SSO not found."
+}

@@ -5,6 +5,7 @@ uses:
   core: /libraries/core.raml
   localeable: /libraries/localeable.raml
   domainable: /libraries/domainable.raml
+  singleton: /libraries/status_page/singleton.raml
   options: /libraries/status_page/options.raml
 
 (prelude.common):
@@ -17,3 +18,4 @@ properties:
   name?: string
   status_page_options?: options.StatusPage/Options/Form/Update
   website?: string
+  singleton?: singleton.StatusPage/Singleton/Form

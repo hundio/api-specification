@@ -1,0 +1,12 @@
+id: |
+  The ObjectId of this instance of SingleSignOn.
+created_at: |
+  The UNIX timestamp at which this instance of SingleSignOn was created.
+updated_at: |
+  The UNIX timestamp at which this instance of SingleSignOn was last updated.
+strategy: |
+  The specific SSO strategy to use to authenticate Users when they sign into any
+  dashboard or Status Page.
+new_user_default_roles: |
+  When a User email has not yet been registered, this field sets the default Roles
+  the User will receive when auto-provisioned on their first sign-in via `strategy`.

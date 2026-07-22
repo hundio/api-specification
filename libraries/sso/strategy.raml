@@ -1,0 +1,24 @@
+#%RAML 1.0 Library
+
+uses:
+  prelude: /libraries/prelude.raml
+
+usage: |
+  Defines SingleSignOn Strategy type and forms
+
+types:
+  SingleSignOn/Strategy/SAML: !include /types/state/single_sign_on/strategy/saml.raml
+  SingleSignOn/Strategy/SAML/Form: !include /types/state/single_sign_on/strategy/saml/form.raml
+
+  SingleSignOn/Strategy/Google: !include /types/state/single_sign_on/strategy/google.raml
+  SingleSignOn/Strategy/Google/Form: !include /types/state/single_sign_on/strategy/google/form.raml
+
+  SingleSignOn/Strategy:
+    (prelude.common):
+    (prelude.naming): last
+    type: SingleSignOn/Strategy/SAML | SingleSignOn/Strategy/Google
+
+  SingleSignOn/Strategy/Form:
+    (prelude.common):
+    (prelude.naming): form
+    type: SingleSignOn/Strategy/SAML/Form | SingleSignOn/Strategy/Google/Form

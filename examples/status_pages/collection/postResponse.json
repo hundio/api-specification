@@ -16,6 +16,9 @@
     "sv"
   ],
   "name": "Example Page",
+  "enabled_upgrades": [
+    "privacy_control"
+  ],
   "status_page_options": {
     "id": "5d378b1b8fbb657e476be1e3",
     "type": "status_page/options",

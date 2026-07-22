@@ -1,0 +1,20 @@
+ip: |
+  When non-null, implies this Subscription was created via the StatusPage's public
+  subscription form. This field will contain the IP address that was used to
+  create the Subscription. This value is used to determine whether the
+  Subscription should be considered to be within the IP whitelist.
+ever_within_ip_whitelist: |
+  When true, denotes that this Subscription was, at some point in the past,
+  within the IP whitelist. If the StatusPage's PrivacyControl setting
+  `subscription_ip_whitelist_inclusion_permanent` is true, then this Subscription
+  is considered to be within the IP whitelist, regardless of the current value of
+  `ip`.
+user: |
+  When non-null, implies this Subscription should be considered to have the same
+  PrivacyControl access as the given User ID. This field is automatically assigned
+  when a registered User creates a Subscription in the dashboard, or via the public
+  Subscription form.
+
+  If a particular Component requires User authentication, or requires specific
+  Roles, then Components accessible by the given User will also be accessible by
+  this Subscription.

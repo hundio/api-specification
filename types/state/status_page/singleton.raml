@@ -1,0 +1,28 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+(prelude.common):
+(prelude.naming): last
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/client.yml
+displayName: StatusPage Singleton
+description: |
+  An object exposed from a StatusPage, when it is the *only* StatusPage on your
+  Hund account. This object contains Client-specific fields that otherwise do not
+  exist at a StatusPage-level, but must be exposed here when the global dashboard
+  would be extraneous. In the "singleton" case, the Client and StatusPage APIs and
+  dashboards are transparently treated as one-in-the-same for simplicity, unless
+  more StatusPages are created.
+type: core.TypedObject
+properties:
+  id: core.ObjectId
+  type:
+    enum: [status_page/singleton]
+  invitations_default_roles: core.ObjectId[]
+  users_create_redirection_location: core.maybe-string
+  user_notification_mailer_expands_context: boolean
+  users_create_default_listens_to: core.NotificationEvents
+  users_create_default_listens_to_level: core.NOTIFICATION_LISTEN_LEVEL
+  users_create_default_notification_exclusions: core.ObjectId[]

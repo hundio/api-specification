@@ -1,0 +1,28 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/embed.yml
+displayName: Embed
+description: |
+  An Upgrade that, when enabled on a StatusPage, allows that page to be embedded
+  within `<iframe>` elements on other websites on the Internet. A list of allowed
+  "host sources" must be given, which explicitly controls the websites that may
+  embed the specific StatusPage.
+
+  This upgrade works by extending the Content Security Policy (CSP) with a
+  `frame-ancestors` directive according to the list of allowed host sources. By
+  default, status pages explicitly set `frame-ancestors` to `'self'`.
+type: [core.TypedObject, core.Timestamps, core.HAL/Linkable]
+properties:
+  id: core.ObjectId
+  type:
+    enum: [upgrade/embed]
+  allowed_host_sources: string[]
+  _links?:
+    properties:
+      self: core.HAL/Link
+      context: core.HAL/Link

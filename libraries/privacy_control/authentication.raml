@@ -1,0 +1,41 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines PrivacyControl authentication-specific types
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+types:
+  PrivacyAware/Subscription:
+    type: object
+    additionalProperties: false
+    properties:
+      authentication?: SubscriptionAuthentication | nil
+
+  PrivacyAware/Subscription/Form:
+    type: core.Form
+    additionalProperties: false
+    properties:
+      authentication?: SubscriptionAuthentication/Form
+
+  SubscriptionAuthentication:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/privacy_control/subscription_authentication.yml
+    type: object
+    additionalProperties: false
+    properties:
+      ip: core.maybe-string
+      ever_within_ip_whitelist: boolean
+      user: core.ObjectId | nil
+
+  SubscriptionAuthentication/Form:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/privacy_control/subscription_authentication.yml
+    type: core.Form
+    additionalProperties: false
+    properties:
+      ip?: core.maybe-string
+      ever_within_ip_whitelist?: boolean
+      user?: core.ObjectId | nil

@@ -1,0 +1,12 @@
+{
+  "type": "api/error/validation_failed",
+  "logref": "019f8c04-9bda-7f80-969a-ddeb080e7a23",
+  "message": "Validation failed.",
+  "errors": [
+    {
+      "type": "api/error/validation_failed/embedded",
+      "path": "/allowed_host_sources",
+      "message": "`allowed_host_sources` is invalid"
+    }
+  ]
+}

@@ -4,13 +4,14 @@ uses:
   prelude: /libraries/prelude.raml
   core: /libraries/core.raml
   channel: /libraries/channel.raml
+  authentication: /libraries/privacy_control/authentication.raml
 
 (prelude.common):
 (core.fieldDescriptions): !include /documentation/fieldDescriptions/subscription.yml
 displayName: Subscription
 description: |
   Subscription update form.
-type: [core.Form, core.NotificationPreferential/Form]
+type: [core.Form, core.NotificationPreferential/Form, authentication.PrivacyAware/Subscription/Form]
 properties:
   channel?: channel.Form/Subscription/Update
   curated?: boolean

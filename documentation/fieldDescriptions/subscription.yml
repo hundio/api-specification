@@ -56,3 +56,10 @@ locale: |
 
   When this field is `null`, the default language of the Status Page will be used
   when rendering notifications.
+authentication: |
+  When the associated StatusPage of this Subscription uses PrivacyControl,
+  then this object will describe the current IP/User association. The Components
+  that this Subscription can listen to is controlled by the values of this object.
+
+  When PrivacyControl is disabled for this Subscription's StatusPage, then this
+  field will be null.

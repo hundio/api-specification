@@ -1,0 +1,14 @@
+id: |
+  The ObjectId of this SAML strategy.
+idp_sso_service_url: |
+  The IdP Single Sign-on URL.
+idp_slo_service_url: |
+  An optional IdP Single Log-out URL.
+idp_cert: |
+  The X.509 signing certificate of your IdP.
+authn_requests_signed: |
+  When false, disables Authn request signing. Typically, this should be left true
+  unless your IdP does not support signed requests.
+lowercase_url_encoding: |
+  When true, URL-Encodes SAML data as lowercase. This field is primarily meant
+  for ADFS compatibility on signature verification.

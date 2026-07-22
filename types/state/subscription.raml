@@ -5,6 +5,7 @@ uses:
   core: /libraries/core.raml
   channel: /libraries/channel.raml
   notifier: /libraries/notifier.raml
+  authentication: /libraries/privacy_control/authentication.raml
 
 (prelude.common):
 (core.fieldDescriptions): !include /documentation/fieldDescriptions/subscription.yml
@@ -18,7 +19,7 @@ description: |
 
   All Subscriptions are tied to a specific Notifier that may configure additional
   properties regarding the endpoint channel (e.g. SMTP server details, service credentials, etc.).
-type: [core.TypedObject, core.Timestamps, core.NotificationPreferential, core.HAL/Linkable]
+type: [core.TypedObject, core.Timestamps, core.NotificationPreferential, authentication.PrivacyAware/Subscription, core.HAL/Linkable]
 properties:
   id: core.ObjectId
   type:

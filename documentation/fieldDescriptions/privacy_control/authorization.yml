@@ -1,0 +1,15 @@
+level: |
+  The required level of authentication in order to view this Component. The three
+  different levels are as follows:
+
+  * `public`: Any visitor can view the Component.
+  * `ip`: A visitor must be within the `ip_whitelist` configured on any Context
+    featuring this Component.
+  * `user`: A visitor must be a registered User of the StatusPage. Additional
+    `roles` may also be required on the User to view this Component.
+roles: |
+  When `level` is `user`, this field configures a list of Role IDs required to
+  view this Component. A User must have *at least one* of the Roles listed for
+  access.
+
+  **Note:** this field is `null` when `level` is not `user`.

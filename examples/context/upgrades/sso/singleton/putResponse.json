@@ -1,0 +1,40 @@
+{
+  "id": "5c5bb9298fbb652d8d62b589",
+  "type": "upgrade/sso",
+  "created_at": 1554316634,
+  "updated_at": 1554316634,
+  "new_user_default_roles": [
+    "5b4d1c188fbb652e9d438ef6"
+  ],
+  "strategy": {
+    "id": "5ca4fd5a8fbb651baf6fcb35",
+    "type": "saml",
+    "idp_sso_service_url": "https://sso.example.com/sso/0",
+    "idp_slo_service_url": "https://sso.example.com/slo/0",
+    "idp_cert": "<UPDATED X.509 CERTIFICATE HERE>",
+    "authn_requests_signed": false,
+    "lowercase_url_encoding": false,
+    "_links": {
+      "metadata": {
+        "href": "https://status-dashboard.example.com/auth/saml/metadata"
+      },
+      "sso": {
+        "href": "https://status-dashboard.example.com/auth/saml"
+      },
+      "slo": {
+        "href": "https://status-dashboard.example.com/auth/saml/slo"
+      },
+      "acs": {
+        "href": "https://status-dashboard.example.com/auth/saml/callback"
+      }
+    }
+  },
+  "_links": {
+    "self": {
+      "href": "https://status-dashboard.example.com/api/v1/context/upgrades/sso"
+    },
+    "context": {
+      "href": "https://status-dashboard.example.com/api/v1/context"
+    }
+  }
+}

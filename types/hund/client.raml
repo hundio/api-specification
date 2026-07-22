@@ -6,6 +6,7 @@ uses:
   brandable: /libraries/brandable.raml
   domainable: /libraries/domainable.raml
   localeable: /libraries/localeable.raml
+  upgradable: /libraries/upgradable.raml
   options: /libraries/status_page/options.raml
 
 (prelude.common):
@@ -16,7 +17,10 @@ description: |
   the same properties and subresources as StatusPages, and so, StatusPages can
   delegate many of their properties to the Client when they do not set their own
   value.
-type: [core.TypedObject, core.Timestamps, localeable.Localeable, domainable.Domainable, brandable.Brandable, core.HAL/Linkable]
+type: [
+  core.TypedObject, core.Timestamps, localeable.Localeable, domainable.Domainable,
+  brandable.Brandable, upgradable.Upgradable, core.HAL/Linkable
+]
 properties:
   id: core.ObjectId
   type:
@@ -36,3 +40,5 @@ properties:
       self-view: core.HAL/Link
       subdomain: core.HAL/Link
       custom_domain?: core.HAL/Link
+      privacy_control?: core.HAL/Link
+      sso?: core.HAL/Link

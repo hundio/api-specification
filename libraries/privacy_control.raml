@@ -1,0 +1,22 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines PrivacyControl upgrade and forms
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+types:
+  PrivacyControl: !include /types/state/privacy_control.raml
+
+  PrivacyControl/Form: !include /types/state/privacy_control/form.raml
+
+  UnauthorizedComponents:
+    (prelude.common):
+    type: core.TypedObject
+    additionalProperties: false
+    properties:
+      type:
+        enum: [upgrade/privacy_control/unauthorized_components]
+      unauthorized_components: core.ObjectId[]

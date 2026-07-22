@@ -1,0 +1,10 @@
+{
+  "type": "upgrade/privacy_control/unauthorized_components",
+  "unauthorized_components": [
+    "64a5c5418fbb6542ed9e98b3",
+    "5c9583858fbb6575d664cf96",
+    "5c9588038fbb657c95d929e9",
+    "5c993c0d8fbb652a1e53f152",
+    "5c993c168fbb652a1e53f15e"
+  ]
+}

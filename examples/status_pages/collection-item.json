@@ -13,6 +13,7 @@
     "sv"
   ],
   "name": "Example Page 2",
+  "enabled_upgrades": [],
   "status_page_options": {
     "id": "67b51c408fbb658570b79e92",
     "type": "status_page/options",

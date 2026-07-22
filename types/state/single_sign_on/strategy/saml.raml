@@ -1,0 +1,28 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+(prelude.common):
+(prelude.naming): last
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/single_sign_on/strategy/saml.yml
+displayName: SAML
+description: |
+  A SAML 2.0 SSO strategy.
+type: [core.TypedObject, core.HAL/Linkable]
+properties:
+  id: core.ObjectId
+  type:
+    enum: [saml]
+  idp_sso_service_url: string
+  idp_slo_service_url: core.maybe-string
+  idp_cert: string
+  authn_requests_signed: boolean
+  lowercase_url_encoding: boolean
+  _links?:
+    properties:
+      metadata: core.HAL/Link
+      sso: core.HAL/Link
+      slo: core.HAL/Link
+      acs: core.HAL/Link

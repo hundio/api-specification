@@ -1,0 +1,19 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines essential Upgradable context mixin and related types.
+
+uses:
+  prelude: /libraries/prelude.raml
+
+types:
+  CONTEXT_UPGRADE_SLUG:
+    (prelude.common):
+    type: string
+    enum: [privacy_control, sso, embed]
+
+  Upgradable:
+    type: object
+    additionalProperties: false
+    properties:
+      enabled_upgrades: CONTEXT_UPGRADE_SLUG[]

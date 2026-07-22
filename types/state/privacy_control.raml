@@ -1,0 +1,49 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  explain: /libraries/explain.raml
+  authorization: /libraries/privacy_control/authorization.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/privacy_control.yml
+(core.delegableFields): [
+    ip_whitelist, public_access_disabled, external_authentication_allowed,
+    notification_bypass_tokens_enabled, notification_bypass_tokens_expiry,
+    subscription_ip_whitelist_inclusion_permanent, default_component_authorization
+  ]
+displayName: PrivacyControl
+description: |
+  An Upgrade that, when applied to a StatusPage, controls the visibility of the
+  Components on that page, depending on the current visitor. The visibilities of
+  Components can be a mix of public and private, and Components can be limited to
+  a specific set of visitor IP addresses, or registered Users. When limiting
+  visibility to authorized Users, specific Roles can be given as well, to further
+  limit visibility depending on the roles of a User.
+
+  Each StatusPage requires its own PrivacyControl instance in order to make its
+  Components private. Moreover, each StatusPage can have its own IP whitelist.
+
+  Certain fields are global to your account: the actual Component-wise visibilities
+  and any required Role lists cannot change between StatusPages, even if the
+  Component is shared. Thus, a Component that is marked private, must be private
+  on every page it appears on, with the same authentication level.
+type: [core.TypedObject, core.Timestamps, explain.Explainable, core.HAL/Linkable]
+properties:
+  id: core.ObjectId
+  type:
+    enum: [upgrade/privacy_control]
+  component_authorizations: authorization.ComponentAuthorizations
+  default_component_authorization: authorization.ComponentAuthorization
+  ip_whitelist: string[]
+  public_access_disabled: boolean
+  external_authentication_allowed: boolean
+  subscription_ip_whitelist_inclusion_permanent: boolean
+  notification_bypass_tokens_enabled: boolean
+  notification_bypass_tokens_expiry: core.nonnegative-integer
+  _links?:
+    properties:
+      self: core.HAL/Link
+      context: core.HAL/Link
+      simulate: core.HAL/Link

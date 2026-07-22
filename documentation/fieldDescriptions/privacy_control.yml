@@ -1,0 +1,50 @@
+id: |
+  The ObjectId of this instance of PrivacyControl.
+created_at: |
+  The UNIX timestamp at which this instance of PrivacyControl was created.
+updated_at: |
+  The UNIX timestamp at which this instance of PrivacyControl was last updated.
+component_authorizations: |
+  A mapping of Component IDs to ComponentAuthorization objects, each representing
+  the required authorization level to view the Component, and any required Roles
+  when the `level` is `user`.
+default_component_authorization: |
+  The default authorization settings to apply to new Components created in this
+  Context.
+ip_whitelist: |
+  An optional list of individual IP addresses, CIDR blocks, or comments (denoted
+  by starting with a `#` character). Any Components that have an authorization level of
+  `ip` will only be visible to visitors within this list of addresses.
+public_access_disabled: |
+  When true, disables public visitors from viewing this Context, regardless of
+  the existence of public Components on the page.
+
+  This setting is useful if there exist public Components on a specific StatusPage,
+  but you'd like that particular page to still be completely private regardless.
+external_authentication_allowed: |
+  When true, Users can authenticate with this Context, regardless of whether their
+  current IP is within `ip_whitelist`. Normally, this setting is true, unless
+  registered Users must connect from approved IPs to access this Context.
+
+  **Note:** this field has no effect if `ip_whitelist` is blank.
+subscription_ip_whitelist_inclusion_permanent: |
+  When true, Subscriptions whose IP (at the time of their creation) was within
+  `ip_whitelist`, will permanently be considered to be within `ip_whitelist`,
+  regardless of changes made to the whitelist later on.
+
+  This setting is useful to prevent existing Subscriptions from no longer receiving
+  notifications for Components with authorization level `ip`, in case the whitelist
+  is changed, such that the Subscription would no longer be able to view the Component.
+notification_bypass_tokens_enabled: |
+  When true, status page links within notifications, delivered via select channels
+  (i.e. Email, SMS, and Web Push), will include a **Privacy Bypass Token**.
+
+  These tokens allow a Subscriber to access a StatusPage outside of `ip_whitelist`,
+  or User authentication. This is particularly useful when the Subscriber is
+  viewing a notification from a mobile device, and cannot easily authenticate with
+  the StatusPage, in order to view further details.
+
+  **Note:** Privacy bypass tokens require `external_authentication_allowed` to
+  be true in order to work, when an `ip_whitelist` exists.
+notification_bypass_tokens_expiry: |
+  The total lifetime of **Privacy Bypass Tokens** generated in notifications.

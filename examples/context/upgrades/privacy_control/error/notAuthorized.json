@@ -1,0 +1,5 @@
+{
+  "type": "api/error/not_authorized",
+  "logref": "019f8bff-692e-71e8-aa1d-107b0ba0798f",
+  "message": "Insufficient API key permissions."
+}

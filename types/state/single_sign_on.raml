@@ -1,0 +1,28 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  strategy: /libraries/sso/strategy.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/single_sign_on.yml
+displayName: Single Sign-on
+description: |
+  An Upgrade that is enabled globally across your account, to enforce a
+  single sign-on strategy for User authentication. Both SAML 2.0 and Google are
+  supported strategies under this Upgrade.
+
+  SSO can only be enabled once, on the Client context, via the [global dashboard
+  domain](#section/Base-URL/Global-Dashboard-Domain).
+type: [core.TypedObject, core.Timestamps, core.HAL/Linkable]
+properties:
+  id: core.ObjectId
+  type:
+    enum: [upgrade/sso]
+  strategy: strategy.SingleSignOn/Strategy | nil
+  new_user_default_roles: core.ObjectId[]
+  _links?:
+    properties:
+      self: core.HAL/Link
+      context: core.HAL/Link

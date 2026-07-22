@@ -59,3 +59,13 @@ keep_components: |
   destroying them. The orphaned Components are accessible from the Global Dashboard.
 
   When false, destroys any non-shared Components on this StatusPage.
+enabled_upgrades: |
+  A list of Upgrades that have been enabled on this Context.
+singleton: |
+  When non-null, implies that this StatusPage is the *only* StatusPage on your
+  Hund account, and thus it is treated as "singleton". This means that there exists
+  only one dashboard (the StatusPage's, namely), and this object contains
+  Client-specific fields that are not otherwise part of the StatusPage object.
+
+  If another StatusPage is ever created on your account, then this field will
+  become `null`, and the "Global Dashboard" will become available.

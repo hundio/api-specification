@@ -1,0 +1,22 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  authorization: /libraries/privacy_control/authorization.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/privacy_control.yml
+displayName: PrivacyControl
+description: |
+  PrivacyControl create/update form.
+type: core.Form
+properties:
+  component_authorizations?: authorization.ComponentAuthorizations/Form
+  default_component_authorization?: authorization.ComponentAuthorization/Form
+  ip_whitelist?: string[]
+  public_access_disabled?: boolean
+  external_authentication_allowed?: boolean
+  subscription_ip_whitelist_inclusion_permanent?: boolean
+  notification_bypass_tokens_enabled?: boolean
+  notification_bypass_tokens_expiry?: core.nonnegative-integer

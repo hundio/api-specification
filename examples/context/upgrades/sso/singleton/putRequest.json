@@ -1,0 +1,5 @@
+{
+  "strategy": {
+    "idp_cert": "<UPDATED X.509 CERTIFICATE HERE>"
+  }
+}

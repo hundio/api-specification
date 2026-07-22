@@ -1,0 +1,38 @@
+{
+  "id": "6a614ce14b683cafebc6ef6e",
+  "type": "upgrade/privacy_control",
+  "created_at": 1784761569,
+  "updated_at": 1784761569,
+  "component_authorizations": {
+    "5c993b798fbb652a1e53f13a": {
+      "level": "ip",
+      "roles": null
+    }
+  },
+  "default_component_authorization": {
+    "level": "user",
+    "roles": [
+      "5c92ac2a8fbb6548d52ada42",
+      "5c92ac2a8fbb6548d52ada43"
+    ]
+  },
+  "ip_whitelist": [
+    "::1"
+  ],
+  "public_access_disabled": false,
+  "external_authentication_allowed": false,
+  "subscription_ip_whitelist_inclusion_permanent": true,
+  "notification_bypass_tokens_enabled": true,
+  "notification_bypass_tokens_expiry": 172800,
+  "_links": {
+    "self": {
+      "href": "https://status.example.com/api/v1/context/upgrades/privacy_control"
+    },
+    "context": {
+      "href": "https://status.example.com/api/v1/context"
+    },
+    "simulate": {
+      "href": "https://status.example.com/api/v1/context/upgrades/privacy_control/simulate"
+    }
+  }
+}

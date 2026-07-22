@@ -1,0 +1,9 @@
+id: |
+  The ObjectId of this instance of Embed.
+created_at: |
+  The UNIX timestamp at which this instance of Embed was created.
+updated_at: |
+  The UNIX timestamp at which this instance of Embed was last updated.
+allowed_host_sources: |
+  An array of host source strings, each of which are allowed to embed the
+  StatusPage via an `<iframe>` element.

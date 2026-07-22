@@ -1,0 +1,15 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  strategy: /libraries/sso/strategy.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/single_sign_on.yml
+displayName: Single Sign-on
+description: SSO Form
+type: core.Form
+properties:
+  strategy?: strategy.SingleSignOn/Strategy/Form
+  new_user_default_roles?: core.ObjectId[]

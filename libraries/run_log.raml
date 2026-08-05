@@ -1,0 +1,86 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines RunLog types.
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  notifier: /libraries/notifier.raml
+  subscription: /libraries/subscription.raml
+  event: /libraries/event.raml
+  metric_provider: /libraries/metric_provider.raml
+  watchdog: /libraries/watchdog.raml
+
+types:
+  RunLog/Base: !include /types/state/run_log.raml
+
+  RunLog/Sample:
+    type: core.TypedObject
+    properties:
+      logged_at: core.timestamp
+
+  RunLog/Delivery:
+    (prelude.common):
+    (prelude.naming): last
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/run_log.yml
+    type: RunLog/Base
+    properties:
+      type:
+        enum: [run_log/delivery]
+      notifier:
+        (core.expandable):
+        type: core.ObjectId | notifier.Notifier
+      event:
+        (core.expandable):
+        type: core.ObjectId
+      samples: RunLog/Delivery/Sample[]
+      _links?:
+        properties:
+          notifier: core.HAL/Link
+          event: core.HAL/Link
+
+  RunLog/Delivery/Sample:
+    (prelude.common):
+    (prelude.naming): last
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/run_log/sample.yml
+    type: RunLog/Sample
+    properties:
+      type:
+        enum: [run_log/delivery/sample]
+      subscription:
+        (core.expandable):
+        type: nil | core.ObjectId | subscription.Subscription
+
+  RunLog/Service:
+    (prelude.common):
+    (prelude.naming): last
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/run_log.yml
+    type: RunLog/Base
+    properties:
+      type:
+        enum: [run_log/service]
+      watchdog:
+        (core.expandable):
+        type: core.ObjectId | watchdog.Watchdog
+      metric_provider:
+        (core.expandable):
+        type: nil | core.ObjectId | metric_provider.MetricProvider
+      samples: RunLog/Service/Sample[]
+      _links?:
+        properties:
+          watchdog: core.HAL/Link
+          metric_provider?: core.HAL/Link
+
+  RunLog/Service/Sample:
+    (prelude.common):
+    (prelude.naming): last
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/run_log/sample.yml
+    type: RunLog/Sample
+    properties:
+      type:
+        enum: [run_log/service/sample]
+
+  RunLog:
+    (prelude.common):
+    type: RunLog/Service | RunLog/Delivery

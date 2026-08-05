@@ -1,0 +1,4 @@
+logged_at:
+  The UNIX timestamp at which this particular sample was recorded.
+subscription:
+  When non-null, references the Subscription that produced this log.

@@ -30,6 +30,7 @@ uses:
   notifier: /libraries/notifier.raml
   reason-expansionary: /libraries/reason/expansionary.raml
   request_log: /libraries/request_log.raml
+  run_log: /libraries/run_log.raml
   role: /libraries/role.raml
   semantic: /libraries/semantic.raml
   service: /libraries/service.raml
@@ -96,6 +97,20 @@ securitySchemes:
       on your status page, such as Issue creation/update/resolution, new Watchdog
       Statuses, object lifecycles, and more.
     x-displayName: Events
+  - name: run_log
+    description: |
+      RunLogs record the outcomes of various backend integrations, including
+      Watchdogs, MetricProviders, and Notifiers/Subscriptions. RunLogs have
+      different `type` fields, depending on the kind of integration that generated
+      them. Service RunLogs record successes and failures of Watchdog and MetricProvider
+      objects, while Delivery RunLogs record the outcome of individual notification
+      deliveries.
+
+      RunLogs are *aggregated* documents that each count the number of times it
+      has been generated for its outcome and referenced IDs. A limited array of
+      `samples` is also maintained to give further diagnostic information, especially
+      in the case of failures.
+    x-displayName: RunLogs
   - name: timeline
     description: |
       The Timeline is a global/Component-wise history of Issues and Statuses
@@ -126,7 +141,7 @@ securitySchemes:
   - name: Communication
     tags: [notifier, subscription]
   - name: History
-    tags: [event, timeline]
+    tags: [event, run_log, timeline]
   - name: Administration
     tags: [user, role, invitation, request_log]
 
@@ -160,6 +175,7 @@ securitySchemes:
                   reasons: core.HAL/Link
                   semantics: core.HAL/Link
                   timeline: core.HAL/Link
+                  run_logs: core.HAL/Link
                   users: core.HAL/Link
                   roles: core.HAL/Link
                   invitations: core.HAL/Link
@@ -1463,6 +1479,92 @@ securitySchemes:
         403:
           (specs.bindIds):
             event: auto
+
+/run_logs:
+  (core.tags): [run_log]
+  (specs.factoryName): run_log_service
+  type:
+    core.read-collection:
+      getResponseExample: !include /examples/run_logs/collection.json
+      itemType: run_log.RunLog
+  get:
+    is:
+    - core.not-authorized-failable:
+        permissionLevel: read
+        errorNotAuthorizedExample: !include /examples/run_logs/error/notAuthorized.json
+    queryParameters:
+      type?:
+        description: |
+          Return only RunLogs of the given type.
+        type: string
+        enum: [service, delivery]
+      watchdog?:
+        description: |
+          Return RunLogs for the given Watchdog.
+        type: core.ObjectId
+      metric_provider?:
+        description: |
+          Return RunLogs for the given MetricProvider.
+        type: core.ObjectId
+      notifier?:
+        description: |
+          Return RunLogs for the given Notifier.
+        type: core.ObjectId
+      event?:
+        description: |
+          Return RunLogs for the given Event.
+        type: core.ObjectId
+      failure?:
+        description: |
+          When true, only return failure RunLogs. When false, only return
+          successful RunLogs.
+        type: boolean
+      updated_at.before?:
+        description: |
+          Return RunLogs that have been updated *at or before* the given UNIX timestamp.
+        type: core.timestamp
+      updated_at.after?:
+        description: |
+          Return RunLogs that have been updated *at or after* the given UNIX timestamp.
+        type: core.timestamp
+  /{run_log_id}:
+    (core.tags): [run_log]
+    (specs.factoryName): run_log_delivery
+    type:
+      core.read-collection-item:
+        errorNotFoundExample: !include /examples/run_logs/error/notFound.json
+        getResponseExample: !include /examples/run_logs/collection-item.json
+        idPrefix: run_log
+        itemType: run_log.RunLog
+    get:
+      is:
+      - core.not-authorized-failable:
+          permissionLevel: read
+          errorNotAuthorizedExample: !include /examples/run_logs/error/notAuthorized.json
+      responses:
+        403:
+          (specs.bindIds):
+            run_log: auto
+    delete:
+      is:
+      - core.not-authorized-failable:
+          permissionLevel: write
+          errorNotAuthorizedExample: !include /examples/run_logs/error/notAuthorized.json
+      - core.not-found-failable:
+          errorNotFoundExample: !include /examples/run_logs/error/notFound.json
+      displayName: Delete a RunLog
+      description: |
+        Deletes the given RunLog by ObjectId. This can be used to reset counters,
+        or dismiss error logs.
+      responses:
+        204:
+          (specs.bindIds):
+            run_log: auto
+          description: |
+            Successfully deleted RunLog.
+        403:
+          (specs.bindIds):
+            run_log: auto
 
 /timeline:
   (specs.factoryStrategy): null

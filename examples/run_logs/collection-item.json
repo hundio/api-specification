@@ -1,0 +1,105 @@
+{
+  "id": "6a6e4f16d834af26f2861f47",
+  "type": "run_log/service",
+  "created_at": 1785614102,
+  "updated_at": 1785970826,
+  "failure": false,
+  "fingerprint": "2d62cb7b180575c8d0a3661815d9863d99d75c723a4f3bcf77f9af40c44eeb9e",
+  "times_logged": 733,
+  "message": null,
+  "samples": [
+    {
+      "logged_at": 1785970826,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785970763,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785867515,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785867453,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785867391,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785867329,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785867277,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785867215,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785867153,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785867090,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785867028,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785866977,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785866915,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785866853,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785866790,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785866728,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785866676,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785866614,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785866552,
+      "type": "run_log/service/sample"
+    },
+    {
+      "logged_at": 1785866489,
+      "type": "run_log/service/sample"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "https://status.example.com/api/v1/run_logs/6a6e4f16d834af26f2861f47"
+    },
+    "watchdog": {
+      "href": "https://status.example.com/api/v1/watchdogs/5c993c358fbb652a1e53f18c"
+    },
+    "metric_provider": {
+      "href": "https://status.example.com/api/v1/metric_providers/5c993c358fbb652a1e53f18d"
+    }
+  },
+  "watchdog": "5c993c358fbb652a1e53f18c",
+  "metric_provider": "5c993c358fbb652a1e53f18d"
+}

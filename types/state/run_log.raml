@@ -1,0 +1,22 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/run_log.yml
+displayName: RunLog
+description: |
+  Base RunLog type.
+type: [core.TypedObject, core.Timestamps, core.HAL/Linkable]
+properties:
+  id: core.ObjectId
+  failure: boolean
+  fingerprint: string
+  times_logged: core.nonnegative-integer
+  samples: array
+  message: core.maybe-string
+  _links?:
+    properties:
+      self: core.HAL/Link

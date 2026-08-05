@@ -455,7 +455,7 @@ function copyObjectDescriptionsToTags(resolved) {
         modelName = util.toCamelCase(tagName),
         model = hoistedShapes[modelName]
 
-    if (!model) return
+    if (!model || tag.properties.description?.value?.value()) return
 
     tag.addProperty("description", new amf.ScalarNode(model.description.value(), "string"))
   })

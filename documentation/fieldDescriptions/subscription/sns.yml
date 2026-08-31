@@ -1,2 +1,4 @@
 phone: |
   The phone number of this Subscription.
+opted_in: |
+  Whether this phone number is opted-in to SMS notifications via AWS SNS.

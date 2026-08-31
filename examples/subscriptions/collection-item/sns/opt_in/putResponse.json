@@ -1,0 +1,9 @@
+{
+  "type": "sns/opt_in_status",
+  "opted_in": true,
+  "_links": {
+    "self": {
+      "href": "http://porbo.hund.localhost:3000/api/v1/subscriptions/6a8f69e210dc881b4bdda6af/sns/opt_in"
+    }
+  }
+}

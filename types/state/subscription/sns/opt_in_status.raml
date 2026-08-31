@@ -1,0 +1,22 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  channel: /libraries/channel.raml
+  notifier: /libraries/notifier.raml
+  authentication: /libraries/privacy_control/authentication.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/subscription/sns.yml
+displayName: Opt-in Status
+description: |
+  The current opt-in status for a particular phone number via AWS SNS.
+type: [core.TypedObject, core.HAL/Linkable]
+properties:
+  type:
+    enum: [sns/opt_in_status]
+  opted_in: boolean
+  _links?:
+    properties:
+      self: core.HAL/Link

@@ -1407,6 +1407,76 @@ securitySchemes:
           403:
             description: |
               Not authorized to write Subscriptions.
+    /sns/opt_in:
+      (core.tags): [subscription]
+      type:
+        core.simple-action:
+          displayName: Opt-in an SMS Number (AWS SNS)
+          description: |
+            Removes a phone number from your AWS SNS accounts opt-out list, effectively
+            opting the Subscription's number into receiving notifications.
+          idPrefix: subscription
+          itemType: subscription.Subscription/SNS/OptInStatus
+          successDescription: |
+            Successfully opted in phone number.
+          notFoundDescription: |
+            Subscription not found.
+          responseExample: !include /examples/subscriptions/collection-item/sns/opt_in/putResponse.json
+          errorNotFoundExample: !include /examples/subscriptions/error/notFound.json
+          errorNotAuthorizedExample: !include /examples/subscriptions/error/notAuthorized.json
+      get:
+        is:
+        - core.not-authorized-failable:
+            permissionLevel: read
+            errorNotAuthorizedExample: !include /examples/subscriptions/error/notAuthorized.json
+        - core.not-found-failable:
+            errorNotFoundExample: !include /examples/subscriptions/error/notFound.json
+        - core.bad-request-failable:
+            description: |
+              This subscription is not an SNS subscription.
+            errorBadRequestExample: !include /examples/subscriptions/error/incorrectChannelType.json
+        displayName: Get SMS Opt-in Status (AWS SNS)
+        description: |
+          Retrieves the current AWS SNS opt-in status of the given Subscription's
+          phone number.
+        responses:
+          200:
+            (specs.vcr):
+            (specs.bindIds):
+              subscription: auto:sns
+            description: Successfully retrieved SNS Opt-in Status
+            body:
+              application/hal+json:
+                examples:
+                  "GET /subscriptions/{subscription_id}/sns/opt_in (200)": !include /examples/subscriptions/collection-item/sns/opt_in/getResponse.json
+                type: subscription.Subscription/SNS/OptInStatus
+          400:
+            (specs.bindIds):
+              subscription: auto:dummy
+          403:
+            (specs.bindIds):
+              subscription: auto:dummy
+            description: Not authorized to read Subscriptions.
+          404:
+            (specs.bindIds):
+              subscription: nonexistent
+            description: Subscription not found.
+      put:
+        is:
+        - core.bad-request-failable:
+            description: |
+              This subscription is not an SNS subscription.
+            errorBadRequestExample: !include /examples/subscriptions/error/incorrectChannelType.json
+        responses:
+          200:
+            (specs.vcr):
+            (specs.bindIds):
+              subscription: auto:sns
+          400:
+            (specs.bindIds):
+              subscription: auto:dummy
+          403:
+            description: Not authorized to write Subscriptions.
 
 /events:
   (core.tags): [event]

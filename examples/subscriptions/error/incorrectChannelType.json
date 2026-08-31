@@ -1,0 +1,5 @@
+{
+  "type": "subscription/error/incorrect_channel_type",
+  "logref": "01a059ea-31f8-7e23-9975-e43bb018611d",
+  "message": "The given Subscription is not an SNS Subscription."
+}

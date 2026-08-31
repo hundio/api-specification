@@ -124,11 +124,11 @@ annotationTypes:
   beforeHook:
     description: |
       Code to run in a `before { }` hook that runs before the RSpec example testing
-      the annotated response.
-    allowedTargets: Response
+      the annotated resource/response.
+    allowedTargets: [Resource, Response]
     type: string
   factoryStrategy:
-    description : |
+    description: |
       The strategy to use when generating models under the annotated resource,
       from spec annotations like `createModels`, `bindIds`, and `requestBody`.
 
@@ -138,7 +138,7 @@ annotationTypes:
     type: FACTORY_STRATEGY?
     default: op_create
   factoryName:
-    description : |
+    description: |
       The factory name to use when generating models under the annotated resource,
       from spec annotations like `createModels`, `bindIds`, and `requestBody` when
       the `auto` keyword is used.
@@ -147,3 +147,14 @@ annotationTypes:
       overridden.
     allowedTargets: [Resource, Response]
     type: string
+  vcr:
+    description: |
+      Enables VCR on resource or response-level contexts in specs. Additional
+      options may be given that will be passed to VCR, such as `cassette_name` or
+      the `record` mode.
+    allowedTargets: [Resource, Response]
+    type: object
+    default: {}
+    properties:
+      cassette_name?: string
+      record?: string

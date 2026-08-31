@@ -192,8 +192,8 @@ class RequestSpecGenerator {
     } else return ""
   }
 
-  beforeHook(response) {
-    var hook = util.findCustomDomainProperty(response, "specs.beforeHook")
+  beforeHook(endPointOrResponse) {
+    var hook = util.findCustomDomainProperty(endPointOrResponse, "specs.beforeHook")
 
     if (!hook) return ""
 
@@ -222,6 +222,29 @@ class RequestSpecGenerator {
     }).join("\n")
   }
 
+  vcrOptions(endPointOrResponse) {
+    const vcr = util.findCustomDomainProperty(endPointOrResponse, "specs.vcr")
+
+    if (!vcr) return ""
+
+    if (vcr.extension.properties) {
+      const props = vcr.extension.properties
+      let opts = ""
+
+      if (props.cassette_name) {
+        opts += `cassette_name: "${props.cassette_name.value.value()}", `
+      }
+
+      if (props.record) {
+        opts += `record: :${props.record.value.value()}, `
+      }
+
+      return `, vcr: { ${opts} }`
+    } else {
+      return ", vcr: true"
+    }
+  }
+
   responses(endPoint, operation) {
     return operation.responses.map((response) => {
       var code = response.statusCode.value()
@@ -241,7 +264,7 @@ class RequestSpecGenerator {
       var idBindings = this.idBindings(response)
 
       return `
-      context "${code} (${response.description.value().trim().replace(/\.$/, "")})" do
+      context "${code} (${response.description.value().trim().replace(/\.$/, "")})"${this.vcrOptions(response)} do
         ${this.apiKeyBinding(response)}
         ${idBindings}
         ${this.baseContextBinding(response)}
@@ -265,7 +288,8 @@ class RequestSpecGenerator {
 
       return endPoint.operations.map((operation) => {
         return `
-        describe "${operation.method.value().toUpperCase()} ${this.basePath}${endPoint.path.value()}"${(resourceTags[0] ?? "") && `, resource: "${resourceTags[0].value.value()}"`} do
+        describe "${operation.method.value().toUpperCase()} ${this.basePath}${endPoint.path.value()}"${(resourceTags[0] ?? "") && `, resource: "${resourceTags[0].value.value()}"`}${this.vcrOptions(endPoint)} do
+          ${this.beforeHook(endPoint)}
           ${this.responses(endPoint, operation)}
         end
         `

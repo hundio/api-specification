@@ -19,6 +19,13 @@ subscribable: |
   Whether this Notifier channel can have individual Subscriptions. When false,
   this Notifier cannot create Subscriptions, and broadcasts to a single endpoint
   configured in `channel`.
+requires_confirmation: |
+  Whether this Notifier's Subscriptions must complete a confirmation flow (e.g.
+  double opt-in) before notifications may be sent. This feature is currently only
+  available for Notifiers with `channel.type` of `email`.
+
+  When turned on, a new Email subscription will receive an email with a special
+  link that the subscriber must click in order to confirm their Subscription.
 include_group_in_component_names: |
   For certain Notifier channels (i.e. `email`, `slack`), instructs templates to
   render Component names with their Group name as well (e.g. `Group 1 / Component 1`).

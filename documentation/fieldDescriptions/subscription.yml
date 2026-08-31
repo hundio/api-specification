@@ -56,6 +56,14 @@ locale: |
 
   When this field is `null`, the default language of the Status Page will be used
   when rendering notifications.
+unconfirmed: |
+  When true, implies that this Subscription requires confirmation, and has not yet
+  completed the confirmation flow. Such a Subscription cannot receive any
+  notifications until it has completed confirmation.
+bypass_confirmation: |
+  When set to true, bypasses the confirmation flow for this Subscription, thus
+  forcing confirmation. This only affects Subscriptions whose Notifier has
+  `requires_confirmation` set to true.
 authentication: |
   When the associated StatusPage of this Subscription uses PrivacyControl,
   then this object will describe the current IP/User association. The Components

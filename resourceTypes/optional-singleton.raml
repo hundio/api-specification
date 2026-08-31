@@ -76,7 +76,7 @@ put?:
       (specs.requestBody): "{}"
       description: |
         Failed to update <<resourcePathName|!uppercamelcase>>.
-delete:
+delete?:
   is:
   - core.not-authorized-failable:
       permissionLevel: write

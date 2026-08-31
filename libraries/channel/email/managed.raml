@@ -1,0 +1,74 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines managed email notifier types and forms, including custom mail domains.
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+types:
+  EMAIL_NOTIFIER_MANAGEMENT_STATE:
+    (prelude.common):
+    type: string
+    enum: [default, custom]
+
+  Email/Managed/Domain/Record:
+    (prelude.common):
+    (prelude.naming): last
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/notifier/email/managed_domain/record.yml
+    type: object
+    additionalProperties: false
+    properties:
+      valid: boolean
+      name: string
+      record_type: string
+      current_value: core.maybe-string
+      expected_value: string
+
+  Email/Managed/Domain/Records:
+    (prelude.common):
+    (prelude.naming): last
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/notifier/email/managed_domain/record.yml
+    type: object
+    additionalProperties: false
+    properties:
+      spf: Email/Managed/Domain/Record
+      dkim: Email/Managed/Domain/Record
+      mx1: Email/Managed/Domain/Record
+      mx2: Email/Managed/Domain/Record
+
+  Email/Managed/Domain:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/notifier/email/managed_domain.yml
+    type: [core.TypedObject, core.HAL/Linkable]
+    properties:
+      type:
+        enum: [email/managed_domain]
+      domain: core.domain
+      active: boolean
+      records: Email/Managed/Domain/Records
+      _links?:
+        properties:
+          self: core.HAL/Link
+          notifier: core.HAL/Link
+
+  Email/Managed/Domain/Form:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/notifier/email/managed_domain.yml
+    type: core.Form
+    properties:
+      domain: string
+
+  Email/Managed:
+    type: object
+    additionalProperties: false
+    properties:
+      managed?: EMAIL_NOTIFIER_MANAGEMENT_STATE | nil
+      managed_domain?: core.domain | nil
+
+  Email/Managed/Form:
+    type: object
+    additionalProperties: false
+    properties:
+      managed?: EMAIL_NOTIFIER_MANAGEMENT_STATE

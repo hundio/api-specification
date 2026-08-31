@@ -1,0 +1,5 @@
+{
+  "type": "email/managed_domain/error/email_notifier_required",
+  "logref": "01a059ef-5afa-7a95-9df5-cdf92953db8a",
+  "message": "Managed domains may only be created for Notifiers with a `channel.type` of `email`."
+}

@@ -1,0 +1,31 @@
+spf: |
+  The required SPF TXT record to set on your custom mail domain.
+dkim: |
+  The required DKIM TXT record to set on your custom mail domain.
+mx1: |
+  One of the two optional MX records to set on your custom mail domain.
+  Although we do not use these records to receive mail, we recommend setting
+  these records, particularly if you send to a large volume of subscriptions,
+  where many of the SMTP servers are strict enough to reject mail from domains
+  that lack MX records.
+mx2: |
+  One of the two optional MX records to set on your custom mail domain.
+  Although we do not use these records to receive mail, we recommend setting
+  these records, particularly if you send to a large volume of subscriptions,
+  where many of the SMTP servers are strict enough to reject mail from domains
+  that lack MX records.
+valid: |
+  When true, denotes that this record has been validated with the correct expected
+  value.
+record_type: |
+  The DNS record type expected for this particular record.
+current_value: |
+  The current value detected for this DNS record. This value may be null if one
+  does not currently exist.
+expected_value: |
+  The value of this DNS record that we expect to be set in order to validate the
+  domain.
+name: |
+  The DNS name that this record must be applied to. Usually, this will be the
+  custom domain itself, but certain records (i.e. DKIM) must be set on a subdomain
+  thereof.

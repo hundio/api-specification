@@ -15,6 +15,7 @@ uses:
   privacy_control: /libraries/privacy_control.raml
   sso: /libraries/sso.raml
   embed: /libraries/embed.raml
+  managed_email: /libraries/channel/email/managed.raml
 
 (core.tags):
   - name: context
@@ -210,6 +211,108 @@ uses:
           403:
             description: |
               Not authorized to write Groups.
+
+/notifiers:
+  /oauth_url:
+    (core.tags): [internal]
+    post:
+      displayName: Generate an OAuth URL
+      description: |
+        Generates an OAuth flow initiation URL for configuring notifiers or
+        subscriptions that support it (i.e. Slack).
+      queryParameters:
+        channel.type:
+          type: string
+          description: Notifier channel to generate an OAuth URL for.
+      responses:
+        200:
+          (specs.authStrategy): session
+          (specs.requestBody): '{ "channel.type": "slack" }'
+          description: |
+            Successfully generated OAuth URL.
+          body:
+            application/hal+json:
+              type: [core.TypedObject, core.HAL/Linkable]
+              additionalProperties: false
+              properties:
+                type:
+                  enum: [notifier/oauth_url]
+                _links:
+                  properties:
+                    self: core.HAL/Link
+        400:
+          (specs.authStrategy): session
+          (specs.requestBody): '{ "channel.type": "invalid" }'
+          description: |
+            OAuth flow not supported for this channel.type.
+          body:
+            application/hal+json:
+              type: core.Error
+  /{notifier_id}:
+    /managed_domain:
+      (core.tags): [notifier, email_notifier_managed_domain]
+      type:
+        core.optional-singleton:
+          itemType: managed_email.Email/Managed/Domain
+          getResponseExample: !include /examples/notifiers/managed_domain/singleton.json
+          errorNotAuthorizedExample: !include /examples/notifiers/error/notAuthorized.json
+          errorNotFoundExample: !include /examples/notifiers/managed_domain/error/notFound.json
+          postParamsType: managed_email.Email/Managed/Domain/Form
+          postRequestExample: !include /examples/notifiers/managed_domain/singleton/postRequest.json
+          postErrorExample: !include /examples/notifiers/managed_domain/error/emailNotifierRequired.json
+          postResponseExample: !include /examples/notifiers/managed_domain/singleton/postResponse.json
+      (specs.beforeHook): |
+        State::Notifier.unscoped.delete_all
+      (specs.bindIds):
+        notifier: '#{State::Context.with_context(@primary_status_page) { op_create(:notifier, :email) }.id}'
+      (specs.vcr):
+        cassette_name: adapters/mailgun_adapter
+        record: new_episodes
+      get:
+        displayName: Check Status of a Custom Mail Domain
+        description: |
+          Retrieves the current status of the Custom Mail Domain for this notifier.
+          This endpoint can only be used for Notifiers with a `channel.type` of
+          `email`.
+        responses:
+          200:
+            (specs.beforeHook): |
+              State::Context.with_context(@primary_status_page) { State::EmailNotifier::ManagedDomain::Operations::Create.(params: { notifier: notifier_id, domain: "mail-domain-test.hund.io" }) }
+      post:
+        is:
+        - core.not-found-failable:
+            errorNotFoundExample: !include /examples/notifiers/error/notFound.json
+        displayName: Create a Custom Mail Domain
+        description: |
+          Sets up a new custom mail domain for the given notifier. This endpoint
+          can only be used for Notifiers with a `channel.type` of `email`. The
+          given domain should be a subdomain of either your status page CustomDomain,
+          or another DNS zone which you can set records upon (e.g. `mail.status.example.com`).
+
+          After creation, you must set the returned SPF and DKIM TXT records on the domain.
+          Optionally, you may also set the records specified by `mx1` and `mx2`,
+          which can also help email deliverability in cases of large subscription
+          volumes (certain SMTP servers are very strict, and require MX records
+          on the domain, even though we *do not* receive mail through these domains).
+
+          Once your domain's `active` field is true, your domain is validated, and
+          can be used to send mail. At that point, you can set the `channel.managed`
+          property of this notifier to `custom` to enable usage of the domain.
+
+          **Note**: You *cannot* delete nor update your Custom Mail Domain once
+          created. If you have chosen an incorrect domain, or must remove/change it,
+          please contact us at support@hund.io, or drop a message in our live chat.
+        responses:
+          201:
+            (specs.requestBody): '{ domain: "mail-domain-test.hund.io" }'
+          400:
+            (specs.bindIds):
+              notifier: '#{State::Context.with_context(@primary_status_page) { create(:notifier, :dummy) }.id}'
+          404:
+            (specs.bindIds):
+              notifier: nonexistent
+            description: |
+              Notifier not found.
 
 /context:
   (core.tags): [context]

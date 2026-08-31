@@ -6,9 +6,6 @@ smtp_hostname: |
   The hostname of the SMTP server.
 smtp_port: |
   The port of the SMTP server.
-
-  **Note:** *do not* attempt to use port 25 in this field. This port number is
-  blocked by our datacenter, and thus we are unable to deliver Emails over port 25.
 smtp_user: |
   The username to use when authenticating with the SMTP server.
 smtp_password: |
@@ -27,3 +24,18 @@ domain_whitelist: |
   not allow `hund.io` itself, however; `hund.io` would need to be entered as a
   seperate listing. Furthermore, it wouldn’t allow `example.example.hund.io`,
   as that would require yet another listing: `*.*.hund.io`.
+managed: |
+  When non-null, implies this Email Notifier is "managed" by Hund. That is,
+  the notifier uses our SMTP server to send mail.
+
+  The specific value of this field is `default` when using our default mail domain.
+  When `custom`, then this notifier is using a custom mail domain, which is
+  given by the `managed_domain` field.
+
+  **Note:** Subscriptions for managed email notifiers come at an additional cost,
+  see our [pricing page](https://hund.io/pricing) for more information.
+managed_domain: |
+  When non-null, denotes the FQDN of the custom mail domain that this notifier uses.
+
+  To create a new custom email domain, use the [Create a Custom Mail Domain](#tag/notifier/operation/Create%20a%20Custom%20Mail%20Domain)
+  endpoint.

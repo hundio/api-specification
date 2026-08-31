@@ -3,13 +3,14 @@
 uses:
   prelude: /libraries/prelude.raml
   core: /libraries/core.raml
+  managed: /libraries/channel/email/managed.raml
 
 (prelude.common):
 (core.fieldDescriptions): !include /documentation/fieldDescriptions/notifier/email.yml
 displayName: Email
 description: |
   Email notifier channel update form.
-type: core.Form
+type: [core.Form, managed.Email/Managed/Form]
 properties:
   sender_address?: string
   sender_display_name?: core.maybe-string

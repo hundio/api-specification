@@ -1,0 +1,43 @@
+{
+  "type": "email/managed_domain",
+  "domain": "mail.status.example.com",
+  "active": false,
+  "records": {
+    "spf": {
+      "valid": false,
+      "name": "mail.status.example.com",
+      "record_type": "TXT",
+      "current_value": null,
+      "expected_value": "v=spf1 include:mailgun.org ~all"
+    },
+    "dkim": {
+      "valid": false,
+      "name": "mailo._domainkey.mail.status.example.com",
+      "record_type": "TXT",
+      "current_value": null,
+      "expected_value": "k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6881lHq/HF2eSXaMk3XsdFeRQuZnke/7bGofX8qrgFPQTMFNMPI4K59yJnXGhKrjJ2ALpDRllgdNgBJqTk1uwa3eT6zLyKFPsUgPKs/2O09Mjlwqv4UTPe+V+B/y7VZTw21zozpyxHT/I1ZBHoiuv3GMvip24CJ2himv1TDXFTqtnHzvfgHF1B9InVBj0UYSn2GLdCtdcE88m61QrIdbkzswqWx0v10eLIJUWPjbkg5q8TovYJzTSg/P1Aw/KHjD8/TQTqMvF2qn9YvXGat1NzRNC965fM8YWQjGbrhY5d4XeAYrSNu50Azj8UQkr+ufxiBvOkKlgGDIpjToVOA9XwIDAQAB"
+    },
+    "mx1": {
+      "valid": false,
+      "name": "mail.status.example.com",
+      "record_type": "MX",
+      "current_value": null,
+      "expected_value": "10 mxa.mailgun.org"
+    },
+    "mx2": {
+      "valid": false,
+      "name": "mail.status.example.com",
+      "record_type": "MX",
+      "current_value": null,
+      "expected_value": "10 mxb.mailgun.org"
+    }
+  },
+  "_links": {
+    "self": {
+      "href": "http://porbo.hund.localhost:3000/api/v1/notifiers/5c81682c8fbb652388b9fdb9/managed_domain"
+    },
+    "notifier": {
+      "href": "http://porbo.hund.localhost:3000/api/v1/notifiers/5c81682c8fbb652388b9fdb9"
+    }
+  }
+}

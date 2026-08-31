@@ -1,0 +1,5 @@
+{
+  "type": "api/error/not_found",
+  "logref": "01a059f0-165b-763a-a6a1-d28769210681",
+  "message": "ManagedDomain not found."
+}

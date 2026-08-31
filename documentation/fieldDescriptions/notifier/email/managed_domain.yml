@@ -1,0 +1,17 @@
+domain: |
+  The FQDN of this Custom Mail Domain. This will usually be a subdomain of your
+  status page CustomDomain (e.g. `mail.status.example.com`), or another DNS zone
+  that you can set records upon. You should set this domain according to the `From`
+  address that you plan to use to send mail via this notifier.
+
+  For instance, using `mail.status.example.com`, you could send mail from
+  `noreply@mail.status.example.com` or `noreply@status.example.com`, or another
+  inbox on the domain.
+active: |
+  When true, implies this domain is validated and ready for use. If false, the
+  domain has either been disabled, or is still missing either the required DKIM or
+  SPF record, which can be found in `records`.
+records: |
+  The various records expected by this Custom Mail Domain. The SPF and DKIM records
+  are mandatory, and the MX records are optional, but recommended for optimal delivery
+  when dealing with large subscription volumes.

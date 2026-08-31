@@ -34,10 +34,10 @@
   },
   "_links": {
     "self": {
-      "href": "http://porbo.hund.localhost:3000/api/v1/notifiers/5c81682c8fbb652388b9fdb9/managed_domain"
+      "href": "https://status.example.com/api/v1/notifiers/5c81682c8fbb652388b9fdb9/managed_domain"
     },
     "notifier": {
-      "href": "http://porbo.hund.localhost:3000/api/v1/notifiers/5c81682c8fbb652388b9fdb9"
+      "href": "https://status.example.com/api/v1/notifiers/5c81682c8fbb652388b9fdb9"
     }
   }
 }

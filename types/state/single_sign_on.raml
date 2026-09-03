@@ -21,6 +21,7 @@ properties:
   type:
     enum: [upgrade/sso]
   strategy: strategy.SingleSignOn/Strategy | nil
+  enforce: boolean
   new_user_default_roles: core.ObjectId[]
   _links?:
     properties:

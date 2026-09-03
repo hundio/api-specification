@@ -10,3 +10,8 @@ strategy: |
 new_user_default_roles: |
   When a User email has not yet been registered, this field sets the default Roles
   the User will receive when auto-provisioned on their first sign-in via `strategy`.
+enforce: |
+  When true, enforces the Single Sign-On strategy for non-admin Users. If a
+  non-admin User attempts to log in via "Standard Sign-in" (i.e. username/password),
+  the login will be denied, and the User will be prompted to try again via SSO
+  instead.

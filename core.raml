@@ -1568,6 +1568,10 @@ securitySchemes:
           Return only RunLogs of the given type.
         type: string
         enum: [service, delivery]
+      component?:
+        description: |
+          Return RunLogs for the given Component's Watchdog.
+        type: core.ObjectId
       watchdog?:
         description: |
           Return RunLogs for the given Watchdog.

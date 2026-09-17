@@ -6,6 +6,7 @@ usage: |
 uses:
   prelude: /libraries/prelude.raml
   core: /libraries/core.raml
+  component: /libraries/component.raml
   notifier: /libraries/notifier.raml
   subscription: /libraries/subscription.raml
   event: /libraries/event.raml
@@ -60,6 +61,9 @@ types:
     properties:
       type:
         enum: [run_log/service]
+      component:
+        (core.expandable):
+        type: core.ObjectId | component.Component
       watchdog:
         (core.expandable):
         type: core.ObjectId | watchdog.Watchdog

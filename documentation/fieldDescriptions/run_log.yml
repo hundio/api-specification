@@ -23,6 +23,8 @@ samples: |
 message: |
   A summary of the error that generated this RunLog, when `failure` is true.
   This field is null if this RunLog represents a successful run.
+component: |
+  The Component associated with the Watchdog that generated this RunLog.
 watchdog: |
   The Watchdog that generated this RunLog.
 metric_provider: |

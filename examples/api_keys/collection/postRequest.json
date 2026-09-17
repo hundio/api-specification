@@ -1,0 +1,77 @@
+{
+  "name": "new key",
+  "permissions": {
+    "component": {
+      "level": "w"
+    },
+    "group": {
+      "level": "w"
+    },
+    "issue": {
+      "level": "w"
+    },
+    "context": {
+      "level": "w"
+    },
+    "issue_template": {
+      "level": "w"
+    },
+    "metric_provider": {
+      "level": "w"
+    },
+    "notifier": {
+      "level": "w"
+    },
+    "subscription": {
+      "level": "w"
+    },
+    "watchdog": {
+      "level": "w"
+    },
+    "status": {
+      "level": "w"
+    },
+    "semantic": {
+      "level": "w"
+    },
+    "reason": {
+      "level": "r"
+    },
+    "event": {
+      "level": "r"
+    },
+    "run_log": {
+      "level": "w"
+    },
+    "timeline": {
+      "level": "r"
+    },
+    "user": {
+      "level": "w"
+    },
+    "role": {
+      "level": "w"
+    },
+    "invitation": {
+      "level": "w"
+    },
+    "request_log": {
+      "level": "r"
+    },
+    "status_page": {
+      "level": "w"
+    },
+    "design_and_branding": {
+      "level": "w"
+    },
+    "privacy_control": {
+      "level": "w"
+    },
+    "single_sign_on": {
+      "level": "w"
+    },
+    "embed": {
+      "level": "w"
+    }
+  }
+}

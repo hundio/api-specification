@@ -1,0 +1,5 @@
+{
+  "type": "api/error/not_found",
+  "logref": "01a0b0fc-f29e-7be5-b366-4e7666edf0ef",
+  "message": "Key not found."
+}

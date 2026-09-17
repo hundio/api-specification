@@ -1,0 +1,32 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+  permission: /libraries/permission.raml
+  user: /libraries/user.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/api_key.yml
+displayName: API Key
+description: |
+  An authentication credential for use in the Hund API. Every ApiKey is associated
+  to exactly one User on the account. An ApiKey can have *lower or equal* permissions
+  to that of its associated user. Destruction of a User also revokes all of its
+  ApiKeys.
+type: [core.TypedObject, core.Timestamps, core.HAL/Linkable]
+properties:
+  id: core.ObjectId
+  type:
+    enum: [api_key]
+  name: string
+  token_truncated: string
+  token?: string
+  user:
+    (core.expandable):
+    type: core.ObjectId | user.User
+  permissions: permission.Permissions
+  _links?:
+    properties:
+      self: core.HAL/Link
+      user: core.HAL/Link

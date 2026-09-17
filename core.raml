@@ -17,6 +17,7 @@ description: !include /documentation/topLevel.md
 uses:
   core: /libraries/core.raml
   specs: /libraries/specs.raml
+  api_key: /libraries/api_key.raml
   group: /libraries/group.raml
   group-embedded: /libraries/group/embedded.raml
   component: /libraries/component.raml
@@ -132,6 +133,8 @@ securitySchemes:
     x-displayName: Invitations
   - name: request_log
     x-displayName: RequestLogs
+  - name: internal
+    x-displayName: Internal Endpoints
 
 (core.tagGroups):
   - name: Monitoring
@@ -2259,3 +2262,70 @@ securitySchemes:
         403:
           (specs.bindIds):
             request_log: auto
+
+/api_keys:
+  (core.tags): [internal]
+  (specs.authStrategy): session
+  type:
+    core.collection:
+      itemType: api_key.ApiKey
+      postParamsType: api_key.ApiKey/Form/Create
+      getResponseExample: !include /examples/api_keys/collection.json
+      postRequestExample: !include /examples/api_keys/collection/postRequest.json
+      postResponseExample: !include /examples/api_keys/collection/postResponse.json
+      postErrorExample: !include /examples/api_keys/error/validation.json
+      errorNotAuthorizedExample: !include /examples/api_keys/error/notAuthorized.json
+  get:
+    is:
+    - core.not-authorized-failable:
+        permissionLevel: read
+        errorNotAuthorizedExample: !include /examples/api_keys/error/notAuthorized.json
+    queryParameters:
+      user?:
+        type: core.ObjectId
+        description: |
+          Return ApiKeys for the given User.
+
+          **Note**: this parameter is only usable by Admins. Other Users can only
+          access their own ApiKeys.
+    responses:
+      403:
+        (specs.authStrategy): api_key
+  post:
+    responses:
+      403:
+        (specs.authStrategy): api_key
+  /{api_key_id}:
+    (core.tags): [internal]
+    (specs.authStrategy): session
+    type:
+      core.collection-item:
+        idPrefix: api_key
+        itemType: api_key.ApiKey
+        putParamsType: api_key.ApiKey/Form/Update
+        getResponseExample: !include /examples/api_keys/collection-item.json
+        putRequestExample: !include /examples/api_keys/collection-item/putRequest.json
+        putResponseExample: !include /examples/api_keys/collection-item/putResponse.json
+        errorNotFoundExample: !include /examples/api_keys/error/notFound.json
+        errorNotAuthorizedExample: !include /examples/api_keys/error/notAuthorized.json
+        putErrorExample: !include /examples/api_keys/error/validation.json
+    get:
+      is:
+      - core.not-authorized-failable:
+          permissionLevel: read
+          errorNotAuthorizedExample: !include /examples/api_keys/error/notAuthorized.json
+      responses:
+        403:
+          (specs.bindIds):
+            api_key: auto
+          (specs.authStrategy): api_key
+    put:
+      responses:
+        400:
+          (specs.requestBody): '{ "name": "" }'
+        403:
+          (specs.authStrategy): api_key
+    delete:
+      responses:
+        403:
+          (specs.authStrategy): api_key

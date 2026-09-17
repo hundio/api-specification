@@ -1,0 +1,19 @@
+id: |
+  The ObjectId of this ApiKey.
+created_at: |
+  The UNIX timestamp at which this ApiKey was created.
+updated_at: |
+  The UNIX timestamp at which this ApiKey was last updated.
+name: |
+  The human-readable name of this ApiKey.
+user: |
+  The associated User account of this ApiKey. The permissions of this ApiKey are
+  limited to at most the permissions of this User.
+token: |
+  The bearer token of this ApiKey. This field is only given once upon creation.
+token_truncated: |
+  A truncated form of this ApiKey's token, for use in identification.
+permissions: |
+  The set of Permissions that this ApiKey is granted. Regardless of permissions
+  set, an ApiKey cannot have access levels or modifiers beyond what the
+  associated User is granted.

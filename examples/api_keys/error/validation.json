@@ -1,0 +1,17 @@
+{
+  "type": "api/error/validation_failed",
+  "logref": "01a0b0fc-6c13-7047-9386-6631ea613ce1",
+  "message": "Validation failed.",
+  "errors": [
+    {
+      "type": "api/error/validation_failed/embedded",
+      "path": "/name",
+      "message": "`name` can't be blank"
+    },
+    {
+      "type": "api/error/validation_failed/embedded",
+      "path": "/name",
+      "message": "`name` is too short (minimum is 1 character)"
+    }
+  ]
+}

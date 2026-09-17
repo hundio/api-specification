@@ -1,0 +1,116 @@
+{
+  "id": "6aac494acb9fe379ae533610",
+  "type": "api_key",
+  "created_at": 1789675850,
+  "updated_at": 1789675850,
+  "user": "5ad4fcb18fbb650f596df4a7",
+  "name": "new key",
+  "token_truncated": "a1Y6",
+  "token": "a1Y68BlRj5od64Dk2fTLRJXo41yxSzkOrmmQuzS42IpIz",
+  "permissions": {
+    "user": {
+      "level": "w",
+      "modifiers": []
+    },
+    "role": {
+      "level": "w",
+      "modifiers": []
+    },
+    "component": {
+      "level": "w",
+      "modifiers": []
+    },
+    "group": {
+      "level": "w",
+      "modifiers": []
+    },
+    "issue": {
+      "level": "w",
+      "modifiers": []
+    },
+    "issue_template": {
+      "level": "w",
+      "modifiers": []
+    },
+    "metric_provider": {
+      "level": "w",
+      "modifiers": []
+    },
+    "notifier": {
+      "level": "w",
+      "modifiers": []
+    },
+    "subscription": {
+      "level": "w",
+      "modifiers": []
+    },
+    "watchdog": {
+      "level": "w",
+      "modifiers": []
+    },
+    "status": {
+      "level": "w",
+      "modifiers": []
+    },
+    "semantic": {
+      "level": "w",
+      "modifiers": []
+    },
+    "reason": {
+      "level": "r",
+      "modifiers": []
+    },
+    "event": {
+      "level": "r",
+      "modifiers": []
+    },
+    "run_log": {
+      "level": "w",
+      "modifiers": []
+    },
+    "timeline": {
+      "level": "r",
+      "modifiers": []
+    },
+    "invitation": {
+      "level": "w",
+      "modifiers": []
+    },
+    "request_log": {
+      "level": "r",
+      "modifiers": []
+    },
+    "context": {
+      "level": "w",
+      "modifiers": []
+    },
+    "single_sign_on": {
+      "level": "w",
+      "modifiers": []
+    },
+    "privacy_control": {
+      "level": "w",
+      "modifiers": []
+    },
+    "embed": {
+      "level": "w",
+      "modifiers": []
+    },
+    "design_and_branding": {
+      "level": "w",
+      "modifiers": []
+    },
+    "status_page": {
+      "level": "w",
+      "modifiers": []
+    }
+  },
+  "_links": {
+    "self": {
+      "href": "https://status.example.com/api/v1/api_keys/6aac494acb9fe379ae533610"
+    },
+    "user": {
+      "href": "https://status.example.com/api/v1/users/5ad4fcb18fbb650f596df4a7"
+    }
+  }
+}

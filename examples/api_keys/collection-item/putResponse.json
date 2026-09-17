@@ -1,0 +1,115 @@
+{
+  "id": "62ba024b8fbb65b712f4d553",
+  "type": "api_key",
+  "created_at": 1656357451,
+  "updated_at": 1789153005,
+  "user": "5ad4fcb18fbb650f596df4a7",
+  "name": "public-facing0",
+  "token_truncated": "o44z",
+  "permissions": {
+    "user": {
+      "level": "n",
+      "modifiers": []
+    },
+    "role": {
+      "level": "n",
+      "modifiers": []
+    },
+    "component": {
+      "level": "w",
+      "modifiers": []
+    },
+    "group": {
+      "level": "r",
+      "modifiers": []
+    },
+    "issue": {
+      "level": "r",
+      "modifiers": []
+    },
+    "issue_template": {
+      "level": "n",
+      "modifiers": []
+    },
+    "metric_provider": {
+      "level": "n",
+      "modifiers": []
+    },
+    "notifier": {
+      "level": "n",
+      "modifiers": []
+    },
+    "subscription": {
+      "level": "n",
+      "modifiers": []
+    },
+    "watchdog": {
+      "level": "n",
+      "modifiers": []
+    },
+    "status": {
+      "level": "r",
+      "modifiers": []
+    },
+    "semantic": {
+      "level": "r",
+      "modifiers": []
+    },
+    "reason": {
+      "level": "n",
+      "modifiers": []
+    },
+    "event": {
+      "level": "n",
+      "modifiers": []
+    },
+    "run_log": {
+      "level": "n",
+      "modifiers": []
+    },
+    "timeline": {
+      "level": "r",
+      "modifiers": []
+    },
+    "invitation": {
+      "level": "n",
+      "modifiers": []
+    },
+    "request_log": {
+      "level": "n",
+      "modifiers": []
+    },
+    "context": {
+      "level": "r",
+      "modifiers": []
+    },
+    "single_sign_on": {
+      "level": "n",
+      "modifiers": []
+    },
+    "privacy_control": {
+      "level": "n",
+      "modifiers": []
+    },
+    "embed": {
+      "level": "n",
+      "modifiers": []
+    },
+    "design_and_branding": {
+      "level": "n",
+      "modifiers": []
+    },
+    "status_page": {
+      "level": "n",
+      "modifiers": []
+    }
+  },
+  "_links": {
+    "self": {
+      "href": "https://status.example.com/api/v1/api_keys/62ba024b8fbb65b712f4d553"
+    },
+    "user": {
+      "href": "https://status.example.com/api/v1/users/5ad4fcb18fbb650f596df4a7"
+    }
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "type": "paged_array",
+  "total_count": 3,
+  "data": [
+    {
+      "id": "62ba024b8fbb65b712f4d553",
+      "type": "api_key",
+      "created_at": 1656357451,
+      "updated_at": 1789153005,
+      "user": "5ad4fcb18fbb650f596df4a7",
+      "name": "public-facing0",
+      "token_truncated": "o44z",
+      "permissions": {
+        "user": {
+          "level": "n",
+          "modifiers": []
+        },
+        "role": {
+          "level": "n",
+          "modifiers": []
+        },
+        "component": {
+          "level": "r",
+          "modifiers": []
+        },
+        "group": {
+          "level": "r",
+          "modifiers": []
+        },
+        "issue": {
+          "level": "r",
+          "modifiers": []
+        },
+        "issue_template": {
+          "level": "n",
+          "modifiers": []
+        },
+        "metric_provider": {
+          "level": "n",
+          "modifiers": []
+        },
+        "notifier": {
+          "level": "n",
+          "modifiers": []
+        },
+        "subscription": {
+          "level": "n",
+          "modifiers": []
+        },
+        "watchdog": {
+          "level": "n",
+          "modifiers": []
+        },
+        "status": {
+          "level": "r",
+          "modifiers": []
+        },
+        "semantic": {
+          "level": "r",
+          "modifiers": []
+        },
+        "reason": {
+          "level": "n",
+          "modifiers": []
+        },
+        "event": {
+          "level": "n",
+          "modifiers": []
+        },
+        "run_log": {
+          "level": "n",
+          "modifiers": []
+        },
+        "timeline": {
+          "level": "r",
+          "modifiers": []
+        },
+        "invitation": {
+          "level": "n",
+          "modifiers": []
+        },
+        "request_log": {
+          "level": "n",
+          "modifiers": []
+        },
+        "context": {
+          "level": "r",
+          "modifiers": []
+        },
+        "single_sign_on": {
+          "level": "n",
+          "modifiers": []
+        },
+        "privacy_control": {
+          "level": "n",
+          "modifiers": []
+        },
+        "embed": {
+          "level": "n",
+          "modifiers": []
+        },
+        "design_and_branding": {
+          "level": "n",
+          "modifiers": []
+        },
+        "status_page": {
+          "level": "n",
+          "modifiers": []
+        }
+      },
+      "_links": {
+        "self": {
+          "href": "https://status.example.com/api/v1/api_keys/62ba024b8fbb65b712f4d553"
+        },
+        "user": {
+          "href": "https://status.example.com/api/v1/users/5ad4fcb18fbb650f596df4a7"
+        }
+      }
+    },
+    {
+      "id": "6195ec0a8fbb65a149e3e049",
+      "type": "api_key",
+      "created_at": 1637215242,
+      "updated_at": 1637215242,
+      "user": "5ad4fcb18fbb650f596df4a7",
+      "name": "another key",
+      "token_truncated": "VrpH",
+      "permissions": {
+        "user": {
+          "level": "n",
+          "modifiers": []
+        },
+        "role": {
+          "level": "n",
+          "modifiers": []
+        },
+        "component": {
+          "level": "w",
+          "modifiers": []
+        },
+        "group": {
+          "level": "w",
+          "modifiers": []
+        },
+        "issue": {
+          "level": "w",
+          "modifiers": []
+        },
+        "issue_template": {
+          "level": "w",
+          "modifiers": []
+        },
+        "metric_provider": {
+          "level": "w",
+          "modifiers": []
+        },
+        "notifier": {
+          "level": "n",
+          "modifiers": []
+        },
+        "subscription": {
+          "level": "n",
+          "modifiers": []
+        },
+        "watchdog": {
+          "level": "w",
+          "modifiers": []
+        },
+        "status": {
+          "level": "r",
+          "modifiers": []
+        },
+        "semantic": {
+          "level": "r",
+          "modifiers": []
+        },
+        "reason": {
+          "level": "n",
+          "modifiers": []
+        },
+        "event": {
+          "level": "n",
+          "modifiers": []
+        },
+        "run_log": {
+          "level": "n",
+          "modifiers": []
+        },
+        "timeline": {
+          "level": "r",
+          "modifiers": []
+        },
+        "invitation": {
+          "level": "n",
+          "modifiers": []
+        },
+        "request_log": {
+          "level": "n",
+          "modifiers": []
+        },
+        "context": {
+          "level": "r",
+          "modifiers": []
+        },
+        "single_sign_on": {
+          "level": "n",
+          "modifiers": []
+        },
+        "privacy_control": {
+          "level": "n",
+          "modifiers": []
+        },
+        "embed": {
+          "level": "n",
+          "modifiers": []
+        },
+        "design_and_branding": {
+          "level": "n",
+          "modifiers": []
+        },
+        "status_page": {
+          "level": "n",
+          "modifiers": []
+        }
+      },
+      "_links": {
+        "self": {
+          "href": "https://status.example.com/api/v1/api_keys/6195ec0a8fbb65a149e3e049"
+        },
+        "user": {
+          "href": "https://status.example.com/api/v1/users/5ad4fcb18fbb650f596df4a7"
+        }
+      }
+    },
+    {
+      "id": "5ec6e3f58fbb6545cc9dba5a",
+      "type": "api_key",
+      "created_at": 1590092789,
+      "updated_at": 1789083055,
+      "user": "5ad4fcb18fbb650f596df4a7",
+      "name": "write",
+      "token_truncated": "wA9g",
+      "permissions": {
+        "user": {
+          "level": "w",
+          "modifiers": [
+            "all",
+            "creds",
+            "r_all"
+          ]
+        },
+        "role": {
+          "level": "w",
+          "modifiers": [
+            "all",
+            "r_all"
+          ]
+        },
+        "component": {
+          "level": "w",
+          "modifiers": []
+        },
+        "group": {
+          "level": "w",
+          "modifiers": []
+        },
+        "issue": {
+          "level": "w",
+          "modifiers": []
+        },
+        "issue_template": {
+          "level": "w",
+          "modifiers": []
+        },
+        "metric_provider": {
+          "level": "w",
+          "modifiers": []
+        },
+        "notifier": {
+          "level": "w",
+          "modifiers": []
+        },
+        "subscription": {
+          "level": "w",
+          "modifiers": []
+        },
+        "watchdog": {
+          "level": "w",
+          "modifiers": []
+        },
+        "status": {
+          "level": "w",
+          "modifiers": []
+        },
+        "semantic": {
+          "level": "w",
+          "modifiers": []
+        },
+        "reason": {
+          "level": "r",
+          "modifiers": []
+        },
+        "event": {
+          "level": "r",
+          "modifiers": []
+        },
+        "run_log": {
+          "level": "w",
+          "modifiers": []
+        },
+        "timeline": {
+          "level": "r",
+          "modifiers": []
+        },
+        "invitation": {
+          "level": "w",
+          "modifiers": []
+        },
+        "request_log": {
+          "level": "r",
+          "modifiers": []
+        },
+        "context": {
+          "level": "w",
+          "modifiers": []
+        },
+        "single_sign_on": {
+          "level": "w",
+          "modifiers": []
+        },
+        "privacy_control": {
+          "level": "w",
+          "modifiers": []
+        },
+        "embed": {
+          "level": "w",
+          "modifiers": []
+        },
+        "design_and_branding": {
+          "level": "w",
+          "modifiers": []
+        },
+        "status_page": {
+          "level": "w",
+          "modifiers": []
+        }
+      },
+      "_links": {
+        "self": {
+          "href": "https://status.example.com/api/v1/api_keys/5ec6e3f58fbb6545cc9dba5a"
+        },
+        "user": {
+          "href": "https://status.example.com/api/v1/users/5ad4fcb18fbb650f596df4a7"
+        }
+      }
+    }
+  ],
+  "has_more": false,
+  "_links": {
+    "self": {
+      "href": "https://status.example.com/api/v1/api_keys?limit=10&user=5ad4fcb18fbb650f596df4a7"
+    },
+    "prev": {
+      "href": "https://status.example.com/api/v1/api_keys?ending_before=62ba024b8fbb65b712f4d553&limit=10&user=5ad4fcb18fbb650f596df4a7"
+    },
+    "beginning": {
+      "href": "https://status.example.com/api/v1/api_keys?limit=10&user=5ad4fcb18fbb650f596df4a7"
+    }
+  }
+}

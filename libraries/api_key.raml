@@ -1,0 +1,9 @@
+#%RAML 1.0 Library
+
+usage: |
+  Defines ApiKey type and forms.
+
+types:
+  ApiKey: !include /types/state/api_key.raml
+  ApiKey/Form/Create: !include /types/state/api_key/form/create.raml
+  ApiKey/Form/Update: !include /types/state/api_key/form/update.raml

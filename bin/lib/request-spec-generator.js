@@ -116,7 +116,7 @@ class RequestSpecGenerator {
     return `
       it "${this.testCaseDescription(requestBodyInfo)}"${this.testCaseFlags(requestBodyInfo)} do
         ${bindings.join("\n")}
-        ${this.authorizationHeaders(response)}
+        ${this.authorizationHeaders(endPoint, response)}
         ${operation.method.value()} "${this.basePath}${this.endPointPath(endPoint, idBindings)}"${this.requestOptions(operation, bindings[0])}
 
         expect(response).to have_http_status(${code})
@@ -180,8 +180,10 @@ class RequestSpecGenerator {
     }).join("\n\n")
   }
 
-  authorizationHeaders(response) {
-    const authStrategy = util.findCustomDomainProperty(response, "specs.authStrategy")?.extension?.value?.value()
+  authorizationHeaders(endPoint, response) {
+    const authStrategy =
+      util.findCustomDomainProperty(response, "specs.authStrategy")?.extension?.value?.value() ||
+      util.findCustomDomainProperty(endPoint, "specs.authStrategy")?.extension?.value?.value()
 
     if (authStrategy === "session") {
       return `

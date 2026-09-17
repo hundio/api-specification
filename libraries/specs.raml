@@ -16,7 +16,7 @@ annotationTypes:
       `api_key` strategy is used, which provides an API key to the `Authorization`
       header. When set to `session`, uses a User session and the `Authorization: Session`
       header.
-    allowedTargets: Response
+    allowedTargets: [Resource, Response]
     type: string
     enum: [api_key, session]
     default: api_key

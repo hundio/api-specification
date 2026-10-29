@@ -18,7 +18,12 @@ class RequestSpecGenerator {
   }
 
   requestBindings(operation, response, requestBodyInfo) {
-    if (!this.supportsRequestBody(operation)) return []
+    if (!this.supportsRequestBody(operation)) {
+      var query = response.customDomainProperties.find(d => d.name.value() == "specs.queryParams")?.extension?.value?.value()
+      if (!query) return []
+
+      return [`params = ${query}`]
+    }
 
     var paramsBinding, headersBinding = 'headers["content-type"] = "application/json"'
 
@@ -51,8 +56,8 @@ class RequestSpecGenerator {
     return [paramsBinding, paramsBinding && headersBinding]
   }
 
-  requestOptions(operation, params) {
-    if (!this.supportsRequestBody(operation) || !params) return ", headers: headers"
+  requestOptions(_operation, params) {
+    if (!params) return ", headers: headers"
 
     return ", params: params, headers: headers"
   }

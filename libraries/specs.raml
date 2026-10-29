@@ -56,6 +56,13 @@ annotationTypes:
       constructions. In any case, it will be converted to JSON via `#to_json`.
     allowedTargets: Response
     type: string
+  queryParams:
+    description: |
+      A string which will be interpreted as a query string for a GET call. The
+      string can be a Ruby hash or other code, which will be assigned to params
+      and then converted to a query string within the test.
+    allowedTargets: Response
+    type: string
   exhaustiveRequestBodies:
     description: |
       An object configuring a series of exhaustive request bodies to test against

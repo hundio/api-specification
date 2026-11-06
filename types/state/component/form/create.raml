@@ -3,6 +3,7 @@
 uses:
   prelude: /libraries/prelude.raml
   core: /libraries/core.raml
+  notification: /libraries/notification.raml
   watchdog: /libraries/watchdog.raml
 
 (prelude.common):
@@ -22,4 +23,5 @@ properties:
   group?: core.ObjectId
   components?: core.ObjectId[]
   dependents?: core.ObjectId[]
+  notification_options?: notification.Notification/ComponentOptions/Form
   watchdog: watchdog.Watchdog/Form/Create

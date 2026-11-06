@@ -4,6 +4,7 @@ uses:
   prelude: /libraries/prelude.raml
   core: /libraries/core.raml
   component_graphable: /libraries/component_graphable.raml
+  notification: /libraries/notification.raml
 
 (prelude.common):
 (core.fieldDescriptions): !include /documentation/fieldDescriptions/component.yml
@@ -21,6 +22,7 @@ properties:
   last_job_run_at: core.maybe-timestamp
   percent_uptime: number
   dependents: core.ObjectId[]
+  notification_options: notification.Notification/ComponentOptions
   _links?:
     properties:
       self: core.HAL/Link

@@ -50,3 +50,8 @@ dependents: |
   Component affects, and is embedded within. Changing this list of IDs will also
   change the Groups, EmbeddedGroups, or Components that this Component will appear
   within.
+notification_options: |
+  An object describing whether Notifier/User defaults either include or exclude
+  this component. This object can also be altered to change such defaults, as
+  well as existing Subscription and User preferences with respect to this
+  Component.

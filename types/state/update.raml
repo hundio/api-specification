@@ -14,7 +14,7 @@ description: |
   have their own bodies and label, and can also change the current state override
   of the Issue. Updates are also responsible for resolving/reopening Issues, as
   well as adding addendums/postmortems to the end of an Issue.
-type: [core.TypedObject, core.Timestamps, issue_contentable.IssueContentable, core.HAL/Linkable]
+type: [core.TypedObject, core.Timestamps, issue_contentable.IssueContentable, core.IssuePreviewable, core.HAL/Linkable]
 properties:
   id: core.ObjectId
   type:

@@ -440,6 +440,18 @@ types:
       notification_exclusions?: ObjectId[]
       locale?: maybe-string
 
+  Previewable:
+    type: object
+    properties:
+      _preview?: object
+
+  IssuePreviewable:
+    type: Previewable
+    properties:
+      _preview?:
+        properties:
+          event_kind: string
+
   # Objects
 
   TypedObject: prelude.TypedObject

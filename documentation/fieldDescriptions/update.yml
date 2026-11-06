@@ -39,3 +39,8 @@ effective: |
 template: |
   The IssueTemplateApplication that this Update is applied against, which controls
   the values of `body`, and `label` when set.
+_preview: |
+  When non-null, denotes that this Update is only a preview, created via
+  the preview endpoint, implying that this Update, and its ID, do not actually
+  exist. Other preview information, such as the event kind that would be generated,
+  is also contained within this object.

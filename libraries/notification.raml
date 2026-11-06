@@ -1,0 +1,77 @@
+#%RAML 1.0 Library
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+usage: |
+  Defines types dealing with notifications, including options and counting objects.
+
+types:
+  Notification/ComponentOptions:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/notification/component_options.yml
+    type: object
+    additionalProperties: false
+    properties:
+      opt_in_notifiables: core.maybe-boolean
+
+  Notification/ComponentOptions/Form:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/notification/component_options.yml
+    type: core.Form
+    properties:
+      opt_in_notifiables?: boolean
+      force?:
+        type: boolean
+        default: false
+
+  Notification/Count/Subcount:
+    type: core.TypedObject
+    properties:
+      count: core.nonnegative-integer
+
+  Notification/Count/Notifier:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/notification/count/notifier.yml
+    type: Notification/Count/Subcount
+    properties:
+      type:
+        enum: [notification/count/notifier]
+      notifier: core.ObjectId
+      channel_type: string
+      subscribable: boolean
+
+  Notification/Count/User:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/notification/count/user.yml
+    type: Notification/Count/Subcount
+    properties:
+      type:
+        enum: [notification/count/user]
+
+  Notification/Count/Base:
+    type: Notification/Count/Subcount
+    properties:
+      notifiers: Notification/Count/Notifier[]
+
+  Notification/Count/SharedContext:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/notification/count/shared_context.yml
+    type: Notification/Count/Base
+    properties:
+      type:
+        enum: [notification/count/shared_context]
+      name: string
+      context: core.ObjectId
+
+  Notification/Count:
+    (prelude.common):
+    (core.fieldDescriptions): !include /documentation/fieldDescriptions/notification/count.yml
+    type: Notification/Count/Base
+    properties:
+      type:
+        enum: [notification/count]
+      total: core.nonnegative-integer
+      users: Notification/Count/User
+      shared_contexts: Notification/Count/SharedContext[]

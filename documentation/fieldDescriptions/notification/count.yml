@@ -1,0 +1,18 @@
+count: |
+  The number of notifications that would be sent to objects within the current
+  context, and `users`. This amount does not include notifications that may be
+  sent from `shared_contexts`, due to shared Components, if any.
+total: |
+  The grand total of notifications that would be sent by the given parameters,
+  across all contexts on your account.
+shared_contexts: |
+  Additional contexts that would also send notifications to subscribers, usually
+  due to the presence of a shared Component in the given parameters.
+users: |
+  An object describing the number of Users on your account that would be sent
+  notifications from the given parameters. Note that Users are *global* to your
+  account, and thus this count will only appear here, and not within any
+  `shared_contexts`.
+notifiers: |
+  A list of notifiers that would send notifications due to the given parameters,
+  each with a respective count.

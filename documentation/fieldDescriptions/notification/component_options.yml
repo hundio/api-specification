@@ -1,0 +1,29 @@
+opt_in_notifiables: |
+  When true, denotes that all preference defaults across this Context's Notifier's
+  `notification_exclusions`, including the Context-level default
+  `notifiers_create_default_notification_exclusions`, as well as the global User
+  default `users_create_default_notification_exclusions` will each *include* this
+  Component in the preference defaults.
+
+  When false, denotes that all the aforementioned preference defaults will each
+  *exclude* this Component.
+
+  When null, denotes that the aforementioned preference defaults have mixed
+  inclusion/exclusion for this Component.
+
+  This field can be set to true or false, in order to modify all the aforementioned
+  preference fields within the Context(s) of this Component.
+
+  **Note:** Modifying this field only changes *defaults*. Thus, new Subscriptions
+  new Notifiers, and new Users will take on these settings upon their creation,
+  but *existing* ones will *not* be modified, unless the `force` option is also
+  set to true.
+force: |
+  When true, forces *existing* Subscriptions, Notifiers, and Users to either
+  include or exclude this Component from notification preferences.
+
+  This field will perform the modification based on the value of `opt_in_notifiables`.
+  That is, if `opt_in_notifiables` is true, then `force: true` will forcibly add
+  this Component to the preferences of all Subscriptions, Notifiers, and Users.
+  Likewise, if `opt_in_notifiables` is false, then `force: true` will forcibly
+  remove the Component from all existing preferences.

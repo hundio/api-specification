@@ -1,0 +1,10 @@
+notifiers: |
+  A list of notifiers from this context that would send notifications due to the
+  given parameters, each with a respective count.
+name: |
+  The name of this context, usually the StatusPage name.
+context: |
+  The ObjectId of this context, usually the ID of a StatusPage.
+count: |
+  The total number of notifications that would be sent from this context, across
+  its `notifiers`.

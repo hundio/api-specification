@@ -29,6 +29,7 @@ uses:
   metric_provider: /libraries/metric_provider.raml
   metric_definition: /libraries/metric_definition.raml
   notifier: /libraries/notifier.raml
+  notification: /libraries/notification.raml
   reason-expansionary: /libraries/reason/expansionary.raml
   request_log: /libraries/request_log.raml
   run_log: /libraries/run_log.raml
@@ -92,6 +93,8 @@ securitySchemes:
     x-displayName: Notifiers
   - name: subscription
     x-displayName: Subscriptions
+  - name: notification
+    x-displayName: Notifications
   - name: event
     description: |
       Events are immutable objects representing various things that have happened
@@ -142,7 +145,7 @@ securitySchemes:
   - name: Incident Reporting
     tags: [issue, update, issue_template]
   - name: Communication
-    tags: [notifier, subscription]
+    tags: [notifier, subscription, notification]
   - name: History
     tags: [event, run_log, timeline]
   - name: Administration
@@ -1480,6 +1483,59 @@ securitySchemes:
               subscription: auto:dummy
           403:
             description: Not authorized to write Subscriptions.
+
+/notifications/simulate:
+  (core.tags): [notification]
+  get:
+    is:
+    - core.validation-failable:
+        errorExample: !include /examples/notifications/error/validation.json
+    - core.not-authorized-failable:
+        permissionLevel: read
+        errorNotAuthorizedExample: !include /examples/notifications/error/notAuthorized.json
+    displayName: Simulate Notification Counts
+    description: |
+      Counts the number of Subscriptions, Users, and non-subscribable Notifiers
+      that would receive a notification, given one or more Components, and/or an
+      event kind. This can be used to count the number of notifications that would
+      be sent upon creating or updating an Issue, or to count the total number
+      of current subscribers for a set of Components.
+    queryParameters:
+      components[]?:
+        description: |
+          One or more Components to count the total subscribers over. The counts
+          will represent the number of subscribers that listen to *any* of the
+          given Components.
+        type: core.ObjectId[]
+      event?:
+        description: |
+          An event kind to count the total subscribers upon. The counts will
+          only include subscribers that have a `listens_to` that includes this event.
+        type: string
+      notifier?:
+        description: |
+          When given, returns only a count for the Subscriptions on this Notifier.
+
+          If the Notifier is non-subscribable, then it will return a 0 or 1 count,
+          depending upon whether the notifier if configured to listen to the given
+          event and/or components.
+    responses:
+      200:
+        (specs.queryParams): '{ event: "degraded" }'
+        description: |
+          Successfully simulated notification counts.
+        body:
+          application/hal+json:
+            examples:
+              "GET /notifications/simulate (200)": !include /examples/notifications/simulate/getResponse.json
+            type: notification.Notification/Count
+      400:
+        (specs.queryParams): '{ event: "invalid" }'
+        description: |
+          Simulation options are invalid.
+      403:
+        description: |
+          Not authorized to simulate notifications.
 
 /events:
   (core.tags): [event]

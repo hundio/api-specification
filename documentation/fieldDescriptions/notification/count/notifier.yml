@@ -1,0 +1,12 @@
+count: |
+  The total number of notifications that would be sent from this Notifier, due to
+  the given parameters. When `subscribable` is true, then this is the number of
+  Subscriptions. Otherwise, this count will simply be 1 if the notifier is
+  non-subscribable, and would trigger a notification.
+notifier: |
+  The ObjectId of this notifier.
+channel_type: |
+  The `channel.type` of this notifier.
+subscribable: |
+  Whether this notifier is subscribable. When this field is true, then `count`
+  represents the total number of Subscriptions that would receive a notification.

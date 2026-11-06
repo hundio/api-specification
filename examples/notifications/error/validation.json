@@ -1,0 +1,14 @@
+{
+  "type": "api/error/validation_failed",
+  "logref": "01a18e3c-8498-7cc3-923f-9363e81446b9",
+  "message": "Validation failed.",
+  "_embedded": {
+    "errors": [
+      {
+        "type": "api/error/validation_failed/embedded",
+        "path": "/event",
+        "message": "`event` is not included in the list"
+      }
+    ]
+  }
+}

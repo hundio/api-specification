@@ -1,0 +1,112 @@
+{
+  "type": "notification/count",
+  "count": 12,
+  "total": 15,
+  "users": {
+    "type": "notification/count/user",
+    "count": 1
+  },
+  "notifiers": [
+    {
+      "type": "notification/count/notifier",
+      "notifier": "5c81682c8fbb652388b9fdb9",
+      "count": 4,
+      "channel_type": "email",
+      "subscribable": true
+    },
+    {
+      "type": "notification/count/notifier",
+      "notifier": "5c818d848fbb653d83671b3c",
+      "count": 1,
+      "channel_type": "webhook",
+      "subscribable": true
+    },
+    {
+      "type": "notification/count/notifier",
+      "notifier": "5d2621e08fbb6579925131ee",
+      "count": 4,
+      "channel_type": "slack",
+      "subscribable": true
+    },
+    {
+      "type": "notification/count/notifier",
+      "notifier": "5d2fcf198fbb6523cbf73375",
+      "count": 1,
+      "channel_type": "sns",
+      "subscribable": true
+    },
+    {
+      "type": "notification/count/notifier",
+      "notifier": "5d2fd0d28fbb6523cbf73377",
+      "count": 0,
+      "channel_type": "twitter",
+      "subscribable": false
+    },
+    {
+      "type": "notification/count/notifier",
+      "notifier": "5e2604d88fbb65980272e640",
+      "count": 0,
+      "channel_type": "push",
+      "subscribable": true
+    },
+    {
+      "type": "notification/count/notifier",
+      "notifier": "62d9d65b8fbb6588a979f980",
+      "count": 0,
+      "channel_type": "ms_teams",
+      "subscribable": true
+    },
+    {
+      "type": "notification/count/notifier",
+      "notifier": "6a8386f2fc90bda3d740f25e",
+      "count": 1,
+      "channel_type": "feed",
+      "subscribable": false
+    }
+  ],
+  "shared_contexts": [
+    {
+      "type": "notification/count/shared_context",
+      "notifiers": [
+        {
+          "type": "notification/count/notifier",
+          "notifier": "5d5ee9368fbb651eda077b93",
+          "count": 2,
+          "channel_type": "email",
+          "subscribable": true
+        },
+        {
+          "type": "notification/count/notifier",
+          "notifier": "5d5ee9388fbb651eda077b96",
+          "count": 1,
+          "channel_type": "feed",
+          "subscribable": false
+        },
+        {
+          "type": "notification/count/notifier",
+          "notifier": "5d5ee93e8fbb651eda077b98",
+          "count": 0,
+          "channel_type": "push",
+          "subscribable": true
+        },
+        {
+          "type": "notification/count/notifier",
+          "notifier": "5d5ee9438fbb651eda077b9a",
+          "count": 0,
+          "channel_type": "webhook",
+          "subscribable": true
+        },
+        {
+          "type": "notification/count/notifier",
+          "notifier": "5d5ee9508fbb651eda077b9c",
+          "count": 0,
+          "channel_type": "slack",
+          "subscribable": true
+        }
+      ],
+      "context": "5d5c6b1a8fbb657b390c5403",
+      "name": "Status Page 2",
+      "count": 3
+    }
+  ]
+}

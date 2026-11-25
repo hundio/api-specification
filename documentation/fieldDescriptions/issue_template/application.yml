@@ -17,6 +17,13 @@ variables: |
 
   If the associated IssueTemplate marks a variable as `required`, then it must appear
   here with an appropriate value.
+external_variables: |
+  An object of variable assignments that are external to any variables declared
+  by `schema`, but are still given to the template for potential usage.
+
+  Typically, these are third-party structures that are given to a template through
+  some other means, such as the variables from a PagerDuty or New Relic watchdog,
+  or some other third-party source.
 schema: |
   An object defining a set of typed variables that can be provided in `variables`.
   The variables can be accessed from any field in the IssueTemplate supporting

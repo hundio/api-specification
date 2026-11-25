@@ -372,7 +372,7 @@ securitySchemes:
 
             **Note:** this field is ignored when `watchdog` is given.
           type: string
-          enum: [pingdom, pagerduty, updown]
+          enum: [pingdom, pagerduty, updown, newrelic]
       body:
         application/json:
           type: service.Form/Services/Options
@@ -384,7 +384,7 @@ securitySchemes:
           (specs.exhaustiveRequestBodies):
             source: "."
             factory: service
-            vcr: [pingdom, pagerduty, updown]
+            vcr: [pingdom, pagerduty, updown, newrelic]
             excludeBaseCase: true
           description: |
             Successfully enumerated Watchdog service options.

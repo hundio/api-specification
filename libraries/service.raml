@@ -26,6 +26,8 @@ types:
   Newrelic: !include /types/state/service/newrelic.raml
   Newrelic/Form/Create: !include /types/state/service/newrelic/form/create.raml
   Newrelic/Form/Update: !include /types/state/service/newrelic/form/update.raml
+  Newrelic/Form/Options: !include /types/state/service/newrelic/form/options.raml
+  Newrelic/Options: !include /types/state/service/newrelic/options.raml
 
   Pagerduty: !include /types/state/service/pagerduty.raml
   Pagerduty/Form/Create: !include /types/state/service/pagerduty/form/create.raml
@@ -74,6 +76,6 @@ types:
   Services/Watchdog: Manual | Updown | Uptimerobot/Watchdog | Webhook/Watchdog | Pingdom/Watchdog | PingdomLegacyV2 | Cloudwatch | Newrelic | Pagerduty | Native
   Services/MetricProvider: Builtin | Updown | Uptimerobot | Webhook | Pingdom | PingdomLegacyV2 | Native
 
-  Form/Services/Options: Pingdom/Form/Options | Pagerduty/Form/Options | Updown/Form/Options
+  Form/Services/Options: Pingdom/Form/Options | Pagerduty/Form/Options | Updown/Form/Options | Newrelic/Form/Options
 
-  Services/Options: Pingdom/Options | Pagerduty/Options | Updown/Options
+  Services/Options: Pingdom/Options | Pagerduty/Options | Updown/Options | Newrelic/Options

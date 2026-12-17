@@ -1,0 +1,19 @@
+{
+  "type": "metric/latest",
+  "points": [
+    {
+      "watchdog": "6b06176bb00e81b5554489f1",
+      "metric_provider": "6b2442f0be37858ff2a32937",
+      "slug": "percent_uptime",
+      "y": 100,
+      "x": 1797538550
+    },
+    {
+      "watchdog": "6b06176bb00e81b5554489f1",
+      "metric_provider": "6b06176bb00e81b5554489f6",
+      "slug": "res",
+      "y": 209,
+      "x": 1797538260
+    }
+  ]
+}

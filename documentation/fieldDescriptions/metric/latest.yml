@@ -1,0 +1,3 @@
+points: |
+  An array of the requested latest points. Each point also contains the metric
+  slug, and metric provider and watchdog IDs, for identification.

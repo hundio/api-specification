@@ -1,0 +1,137 @@
+{
+  "type": "paged_array",
+  "total_count": 3,
+  "data": [
+    {
+      "id": "6b2443bcbe37858ff2a32945",
+      "type": "metric/aggregation",
+      "created_at": 1797538748,
+      "updated_at": 1797538740,
+      "slug": "res",
+      "watchdog": "6b06176bb00e81b5554489f1",
+      "metric_provider": "6b06176bb00e81b5554489f6",
+      "aggregate_by": [],
+      "aggregation": "average",
+      "granularity": 60,
+      "timespan": {
+        "relative": 86400
+      },
+      "points": [
+        {
+          "y": 238,
+          "x": 1797537660
+        },
+        {
+          "y": 191,
+          "x": 1797537960
+        },
+        {
+          "y": 209,
+          "x": 1797538320
+        },
+        {
+          "y": 189,
+          "x": 1797538620
+        }
+      ],
+      "_links": {
+        "self": {
+          "href": "https://status.example.com/api/v1/metrics/6b2443bcbe37858ff2a32945"
+        },
+        "watchdog": {
+          "href": "https://status.example.com/api/v1/watchdogs/6b06176bb00e81b5554489f1"
+        },
+        "metric_provider": {
+          "href": "https://status.example.com/api/v1/metric_providers/6b06176bb00e81b5554489f6"
+        }
+      }
+    },
+    {
+      "id": "6b2443bcbe37858ff2a32944",
+      "type": "metric/aggregation",
+      "created_at": 1797538748,
+      "updated_at": 1797538740,
+      "slug": "incidents_reported",
+      "watchdog": "6b06176bb00e81b5554489f1",
+      "metric_provider": "6b2442f0be37858ff2a32937",
+      "aggregate_by": [],
+      "aggregation": "average",
+      "granularity": 60,
+      "timespan": {
+        "relative": 86400
+      },
+      "points": [],
+      "_links": {
+        "self": {
+          "href": "https://status.example.com/api/v1/metrics/6b2443bcbe37858ff2a32944"
+        },
+        "watchdog": {
+          "href": "https://status.example.com/api/v1/watchdogs/6b06176bb00e81b5554489f1"
+        },
+        "metric_provider": {
+          "href": "https://status.example.com/api/v1/metric_providers/6b2442f0be37858ff2a32937"
+        }
+      }
+    },
+    {
+      "id": "6b2443bcbe37858ff2a32943",
+      "type": "metric/aggregation",
+      "created_at": 1797538748,
+      "updated_at": 1797538740,
+      "slug": "percent_uptime",
+      "watchdog": "6b06176bb00e81b5554489f1",
+      "metric_provider": "6b2442f0be37858ff2a32937",
+      "aggregate_by": [],
+      "aggregation": "average",
+      "granularity": 60,
+      "timespan": {
+        "relative": 86400
+      },
+      "points": [
+        {
+          "y": 100,
+          "x": 1797538500
+        },
+        {
+          "y": 100,
+          "x": 1797538560
+        },
+        {
+          "y": 100,
+          "x": 1797538620
+        },
+        {
+          "y": 100,
+          "x": 1797538680
+        },
+        {
+          "y": 100,
+          "x": 1797538740
+        }
+      ],
+      "_links": {
+        "self": {
+          "href": "https://status.example.com/api/v1/metrics/6b2443bcbe37858ff2a32943"
+        },
+        "watchdog": {
+          "href": "https://status.example.com/api/v1/watchdogs/6b06176bb00e81b5554489f1"
+        },
+        "metric_provider": {
+          "href": "https://status.example.com/api/v1/metric_providers/6b2442f0be37858ff2a32937"
+        }
+      }
+    }
+  ],
+  "has_more": false,
+  "_links": {
+    "self": {
+      "href": "https://status.example.com/api/v1/metrics?component=6b06176bb00e81b5554489f0&granularity=60&limit=10"
+    },
+    "prev": {
+      "href": "https://status.example.com/api/v1/metrics?component=6b06176bb00e81b5554489f0&ending_before=6b2443bcbe37858ff2a32945&granularity=60&limit=10"
+    },
+    "beginning": {
+      "href": "https://status.example.com/api/v1/metrics?component=6b06176bb00e81b5554489f0&granularity=60&limit=10"
+    }
+  }
+}

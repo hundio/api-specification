@@ -1,0 +1,29 @@
+#%RAML 1.0 DataType
+
+uses:
+  prelude: /libraries/prelude.raml
+  core: /libraries/core.raml
+
+(prelude.common):
+(core.fieldDescriptions): !include /documentation/fieldDescriptions/metric/aggregation.yml
+displayName: Metric Aggregation
+description: |
+  An aggregated view of a specific Metric by slug.
+type: [core.TypedObject, core.Timestamps, core.HAL/Linkable]
+properties:
+  id: core.ObjectId
+  type:
+    enum: [metric/aggregation]
+  slug: string
+  metric_provider: core.ObjectId
+  watchdog: core.ObjectId
+  granularity: core.nonnegative-integer
+  aggregation: core.METRIC_AGGREGATION
+  aggregate_by: string[]
+  timespan: core.METRIC_TIMESPAN
+  points: core.METRIC_POINT[]
+  _links?:
+    properties:
+      self: core.HAL/Link
+      watchdog: core.HAL/Link
+      metric_provider: core.HAL/Link

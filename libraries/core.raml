@@ -55,6 +55,43 @@ types:
     (prelude.common):
     type: string
     enum: [sum, average, first, last, max, min]
+  METRIC_TIMESPAN_RELATIVE:
+    (prelude.common):
+    type: object
+    additionalProperties: false
+    properties:
+      relative: nonnegative-integer
+  METRIC_TIMESPAN_ABSOLUTE:
+    (prelude.common):
+    type: object
+    additionalProperties: false
+    properties:
+      absolute:
+        type: object
+        additionalProperties: false
+        properties:
+          begins_at: timestamp
+          ends_at: timestamp
+  METRIC_TIMESPAN:
+    (prelude.common):
+    type: METRIC_TIMESPAN_RELATIVE | METRIC_TIMESPAN_ABSOLUTE
+  METRIC_POINT:
+    (prelude.common):
+    type: object
+    additionalProperties: false
+    properties:
+      y: number
+      x: number | timestamp
+      t?: timestamp
+      c?: string
+      r?: string
+  METRIC_POINT_QUALIFIED:
+    (prelude.common):
+    type: METRIC_POINT
+    properties:
+      slug: namespaced-slug
+      watchdog: ObjectId
+      metric_provider: ObjectId
 
   ISSUE_PRIORITY:
     (prelude.common):

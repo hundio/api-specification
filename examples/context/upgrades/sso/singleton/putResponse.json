@@ -3,6 +3,7 @@
   "type": "upgrade/sso",
   "created_at": 1554316634,
   "updated_at": 1554316634,
+  "enforce": false,
   "new_user_default_roles": [
     "5b4d1c188fbb652e9d438ef6"
   ],

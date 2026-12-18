@@ -1,0 +1,5 @@
+{
+  "type": "api/error/not_found",
+  "logref": "01a2859c-cf28-737a-9338-644ec32a65a1",
+  "message": "Aggregation not found."
+}

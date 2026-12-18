@@ -1,0 +1,48 @@
+{
+  "id": "6b2443bcbe37858ff2a32945",
+  "type": "metric/aggregation",
+  "created_at": 1797538748,
+  "updated_at": 1797538980,
+  "slug": "res",
+  "watchdog": "6b06176bb00e81b5554489f1",
+  "metric_provider": "6b06176bb00e81b5554489f6",
+  "aggregate_by": [],
+  "aggregation": "average",
+  "granularity": 60,
+  "timespan": {
+    "relative": 86400
+  },
+  "points": [
+    {
+      "y": 238,
+      "x": 1797537660
+    },
+    {
+      "y": 191,
+      "x": 1797537960
+    },
+    {
+      "y": 209,
+      "x": 1797538320
+    },
+    {
+      "y": 189,
+      "x": 1797538620
+    },
+    {
+      "y": 191,
+      "x": 1797538920
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "https://status.example.com/api/v1/metrics/6b2443bcbe37858ff2a32945"
+    },
+    "watchdog": {
+      "href": "https://status.example.com/api/v1/watchdogs/6b06176bb00e81b5554489f1"
+    },
+    "metric_provider": {
+      "href": "https://status.example.com/api/v1/metric_providers/6b06176bb00e81b5554489f6"
+    }
+  }
+}

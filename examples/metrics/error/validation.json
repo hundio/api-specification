@@ -1,0 +1,12 @@
+{
+  "type": "api/error/validation_failed",
+  "logref": "01a2859d-8466-7844-b8d7-48129509655e",
+  "message": "Validation failed.",
+  "errors": [
+    {
+      "type": "api/error/validation_failed/embedded",
+      "path": "/granularity",
+      "message": "`granularity` must be greater than or equal to 60"
+    }
+  ]
+}

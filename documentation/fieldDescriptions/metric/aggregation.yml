@@ -1,0 +1,38 @@
+id: |
+  The ObjectId of this Metric Aggregation.
+created_at: |
+  The UNIX timestamp at which this Aggregation was created.
+updated_at: |
+  The UNIX timestamp at which this Aggregation was last updated.
+slug: |
+  The specific metric whose data underlies this Aggregation.
+metric_provider: |
+  The MetricProvider that produced the data for `slug`.
+watchdog: |
+  The Watchdog that owns the `metric_provider` that produced the data for `slug`.
+aggregation: |
+  The method used to aggregate the data in `points` (e.g. sum, average, etc.).
+timespan: |
+  The relative/absolute timespan (in seconds) of the aggregation.
+
+  A relative timespan (e.g. past day, past week, etc.) aggregates new data
+  within the span. An absolute timespan aggregates over a specific window of time,
+  represented by the `begins_at` and `ends_at` timestamps.
+granularity: |
+  The size of the windows (in seconds) over which data is aggregated. For example,
+  a value of 300 implies that each point in `points` is aggregated over 5 minutes
+  of data, according to the method denoted by `aggregation`.
+aggregate_by: |
+  A list of zero or more axes that this aggregation preserves in `points`. Typically,
+  categorical axes like `c` are preserved where appropriate, such as the
+  "Incidents Reported" bar graph, where each data point has a category `c` denoting
+  the kind of incident (e.g. Outage, Degraded, Issue, etc.).
+
+  Axes that are present in the data, but not present in this list, will not appear
+  in `points`, implying the additional data is aggregated away according to `aggregation`.
+points: |
+  The aggregated data points of this metric aggregation. Each point is an object
+  containing one or more axes. Typically, `y` is some measurement, and `x` represents
+  time via a UNIX timestamp in seconds. If `x` is also a measurement, then `t`
+  is used as a time axis. The categorical axes `c` and `r` may also be present,
+  depending on the value of `aggregate_by`.

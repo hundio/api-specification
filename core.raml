@@ -26,6 +26,7 @@ uses:
   issue: /libraries/issue.raml
   issue_template: /libraries/issue_template.raml
   invitation: /libraries/invitation.raml
+  metric: /libraries/metric.raml
   metric_provider: /libraries/metric_provider.raml
   metric_definition: /libraries/metric_definition.raml
   notifier: /libraries/notifier.raml
@@ -81,6 +82,14 @@ securitySchemes:
     x-displayName: MetricProviders
   - name: metric_definition
     x-displayName: MetricDefinitions
+  - name: metric
+    description: |
+      Metrics represent the data provided by MetricProviders, and described by
+      MetricDefinitions and the `instances` of a MetricProvider.
+
+      These resources can be used to both aggregate metrics from your providers,
+      or get the latest data.
+    x-displayName: Metrics
   - name: group
     x-displayName: Groups
   - name: issue
@@ -141,7 +150,7 @@ securitySchemes:
 
 (core.tagGroups):
   - name: Monitoring
-    tags: [component, group, metric_provider, metric_definition, watchdog, status, reason, semantic]
+    tags: [component, group, metric_provider, metric_definition, metric, watchdog, status, reason, semantic]
   - name: Incident Reporting
     tags: [issue, update, issue_template]
   - name: Communication
@@ -170,6 +179,7 @@ securitySchemes:
                   self: core.HAL/Link
                   components: core.HAL/Link
                   groups: core.HAL/Link
+                  metrics: core.HAL/Link
                   metric_providers: core.HAL/Link
                   metric_definitions: core.HAL/Link
                   issues: core.HAL/Link
@@ -837,6 +847,191 @@ securitySchemes:
         403:
           (specs.bindIds):
             metric_definition: auto
+
+/metrics:
+  (core.tags): [metric]
+  type:
+    core.read-collection:
+      getResponseExample: !include /examples/metrics/collection.json
+      itemType: metric.Metric/Aggregation
+  get:
+    is:
+    - core.validation-failable:
+        errorExample: !include /examples/metrics/error/validation.json
+    queryParameters:
+      metric_provider?:
+        description: |
+          Return aggregations for all metrics provided by the given MetricProvider.
+        type: core.ObjectId
+      watchdog?:
+        description: |
+          Return aggregations for all metrics provided by *any* of this Watchdog's MetricProviders.
+        type: core.ObjectId
+      component?:
+        description: |
+          Return aggregations for the metrics *enabled* on the given Component.
+        type: core.ObjectId
+      slugs[]?:
+        description: |
+          Return aggregations only for the given metric slugs.
+        type: string[]
+      timespan.relative?:
+        description: |
+          Return aggregations over the given timespan in seconds.
+        type: integer
+      timespan.absolute.begins_at?:
+        description: |
+          Return aggregations over an absolute timeframe, beginning at this UNIX
+          timestamp.
+        type: core.timestamp
+      timespan.absolute.ends_at?:
+        description: |
+          Return aggregations over an absolute timeframe, ending at this UNIX
+          timestamp.
+        type: core.timestamp
+      aggregation?:
+        description: |
+          Aggregate metrics using the given aggregation method (average, sum, etc.).
+        type: core.METRIC_AGGREGATION
+      aggregation.slug[SLUG]?:
+        description: |
+          Aggregate a specific slug using the given aggregation method.
+
+          **Note**: Replace `SLUG` with the slug of a metric to use this parameter.
+        type: core.METRIC_AGGREGATION
+      granularity?:
+        description: |
+          Aggregate metrics over the given granularity in seconds.
+        type: integer
+      granularity.slug[SLUG]?:
+        description: |
+          Aggregate a specific slug over the given granularity in seconds.
+
+          **Note**: Replace `SLUG` with the slug of a metric to use this parameter.
+        type: integer
+      aggregate_by_c?:
+        description: |
+          Aggregate metrics by the categorical axis `c`.
+        type: boolean
+      aggregate_by_c.slug[SLUG]?:
+        description: |
+          Aggregate a specific metric by the categorical axis `c`.
+
+          **Note**: Replace `SLUG` with the slug of a metric to use this parameter.
+        type: boolean
+      aggregate_by_r?:
+        description: |
+          Aggregate metrics by the categorical axis `r`.
+        type: boolean
+      aggregate_by_r.slug[SLUG]?:
+        description: |
+          Aggregate a specific metric by the categorical axis `r`.
+
+          **Note**: Replace `SLUG` with the slug of a metric to use this parameter.
+        type: boolean
+    displayName: Aggregate Metrics
+    description: |
+      Aggregate a set of metrics according to the given parameters. Returns a
+      PagedArray of aggregations.
+
+      By default, this resource will return aggregations for all metrics that set
+      `top_level_enabled` to true. That is, all "top-level" metrics that would
+      normally be shown on your StatusPage's home will be returned.
+
+      If a parameter such as `component`, `metric_provider`, or `watchdog` is given,
+      then metrics available from those objects will be returned.
+
+      Passing explicit slugs via `slugs[]` parameter will return aggregations for
+      existing metrics, regardless of whether they are enabled.
+    responses:
+      200:
+        (specs.beforeHook): 'op_create(:metric_provider, params: { instances: [{definition_slug: "some_measurement", top_level_enabled: true}] })'
+        (specs.createModels):
+          metric:
+            count: 0
+        description: |
+          Successfully aggregated metrics.
+      400:
+        (specs.queryParams): '{aggregation: "invalid"}'
+        description: |
+          Aggregation options are invalid.
+  /{aggregation_id}:
+    (core.tags): [metric]
+    type:
+      core.read-collection-item:
+        errorNotFoundExample: !include /examples/metrics/error/notFound.json
+        getResponseExample: !include /examples/metrics/collection-item.json
+        idPrefix: aggregation
+        itemType: metric.Metric/Aggregation
+    get:
+      displayName: Get an Existing Aggregation
+      description: |
+        Get an existing metric aggregation by ID. If an aggregation object no longer
+        exists, and returns a 404 via this resource, then you should retrieve a
+        new version of it using the `/metrics` aggregator.
+      responses:
+        200:
+          (specs.bindIds):
+            metric_provider: auto
+            aggregation: '#{State::Metric::Operations::Aggregate.(params: {metric_provider: metric_provider_id})[:model].first.id}'
+          description: |
+            Successfully retrieved aggregation.
+        404:
+          (specs.bindIds):
+            aggregation: nonexistent
+          description: |
+            Aggregation not found.
+  /latest:
+    (core.tags): [metric]
+    get:
+      queryParameters:
+        metric_provider?:
+          description: |
+            Return latest points for all metrics provided by the given MetricProvider.
+          type: core.ObjectId
+        watchdog?:
+          description: |
+            Return latest points for all metrics provided by *any* of this Watchdog's MetricProviders.
+          type: core.ObjectId
+        component?:
+          description: |
+            Return latest points for the metrics *enabled* on the given Component.
+          type: core.ObjectId
+        slugs[]?:
+          description: |
+            Return latest points only for the given metric slugs.
+          type: string[]
+        latest_for_r?:
+          description: |
+            Return latest points that have the given value for the categorical axis
+            `r`. If a metric has multiple latest points, each with a different `r`,
+            then this can be used to get the latest point for a specific `r`. To
+            return latest points for *every* value of `r`, set this field to
+            the special value `*`.
+
+            **Note**: When this field is not given, only one latest point will
+            be returned per metric, regardless of `r`. Metrics with multiple `r`
+            are not aggregated, and only one `r` will be returned.
+          type: string
+      displayName: Get Latest Points
+      description: |
+        Get the latest data points for a set of metrics. The returned points are
+        *not aggregated*, and contain all reported axes. This resource will always
+        return the very latest point for any given metric.
+      responses:
+        200:
+          (specs.bindIds):
+            metric_provider: auto
+          (specs.beforeHook): |
+            State::Metric.record State::MetricProvider.find(metric_provider_id).provide_metrics
+          (specs.queryParams): '{metric_provider: metric_provider_id}'
+          description: |
+            Successfully retrieved latest data.
+          body:
+            application/hal+json:
+              examples:
+                "GET /metrics/latest (200)": !include /examples/metrics/latest.json
+              type: metric.Metric/Latest
 
 /issues:
   (core.tags): [issue]

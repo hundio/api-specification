@@ -214,7 +214,7 @@ uses:
 
 /notifiers:
   /oauth_url:
-    (core.tags): [internal]
+    (core.tags): [internal, notifier_oauth_url]
     post:
       displayName: Generate an OAuth URL
       description: |
@@ -331,7 +331,7 @@ uses:
       400:
         (specs.requestBody): '{ "name": "" }'
   /switch:
-    (core.tags): [internal]
+    (core.tags): [internal, context_switch]
     type:
       core.read-collection:
         getResponseExample:

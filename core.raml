@@ -2515,7 +2515,7 @@ securitySchemes:
             request_log: auto
 
 /api_keys:
-  (core.tags): [internal]
+  (core.tags): [internal, api_key]
   (specs.authStrategy): session
   type:
     core.collection:
@@ -2547,7 +2547,7 @@ securitySchemes:
       403:
         (specs.authStrategy): api_key
   /{api_key_id}:
-    (core.tags): [internal]
+    (core.tags): [internal, api_key]
     (specs.authStrategy): session
     type:
       core.collection-item:
